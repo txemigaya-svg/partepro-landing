@@ -1,0 +1,199 @@
+---
+import Logo from './Logo.astro'
+import { textos } from '../i18n'
+import { ruta, type Idioma, type Pagina } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+  pagina: Pagina
+}
+const { idioma, pagina } = Astro.props
+const t = textos(idioma).nav
+const altre: Idioma = idioma === 'es' ? 'ca' : 'es'
+const inici = ruta('inici', idioma)
+const enllacos = [
+  { href: `${inici}#passos`, text: t.partes },
+  { href: `${inici}#comptabilitat`, text: t.comptabilitat },
+  { href: ruta('preus', idioma), text: t.preus },
+  { href: `${inici}#preguntes`, text: t.preguntes },
+]
+// L'app, fins que app.partepro.com apunti a l'app nova
+const APP = 'https://comptabilitat.vercel.app/login'
+---
+
+<header class="capcalera">
+  <div class="contenidor barra">
+    <a href={inici} class="marca" aria-label="PartePro">
+      <Logo />
+    </a>
+
+    <nav class="nav" id="nav" aria-label="PartePro">
+      <ul>
+        {enllacos.map((e) => (
+          <li>
+            <a href={e.href}>{e.text}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="accions">
+        <a href={ruta(pagina, altre)} hreflang={altre} lang={altre} class="idioma">{textos(idioma).altreIdioma}</a>
+        <a href={APP} class="entrar">{t.entrar}</a>
+        <a href={ruta('demo', idioma)} class="boto boto-principal">{t.demo}</a>
+      </div>
+    </nav>
+
+    <button class="obrir" type="button" aria-controls="nav" aria-expanded="false" data-obrir>
+      <span class="visualment-amagat" data-text-obrir={t.menu} data-text-tancar={t.tancar}>{t.menu}</span>
+      <span class="hamburguesa" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const boto = document.querySelector<HTMLButtonElement>('[data-obrir]')
+  const nav = document.getElementById('nav')
+  boto?.addEventListener('click', () => {
+    const obert = boto.getAttribute('aria-expanded') === 'true'
+    boto.setAttribute('aria-expanded', String(!obert))
+    nav?.classList.toggle('oberta', !obert)
+    const etiqueta = boto.querySelector<HTMLElement>('.visualment-amagat')
+    if (etiqueta) etiqueta.textContent = (obert ? etiqueta.dataset.textObrir : etiqueta.dataset.textTancar) ?? ''
+  })
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => boto?.getAttribute('aria-expanded') === 'true' && boto.click()))
+</script>
+
+<style>
+  .capcalera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linia);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+    gap: 1.5rem;
+  }
+  .marca {
+    text-decoration: none;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav ul {
+    display: flex;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav a:not(.boto) {
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--tinta);
+  }
+  .nav a:not(.boto):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .accions {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+  .idioma {
+    font-size: 0.9rem;
+    color: var(--suau) !important;
+  }
+  .accions .boto {
+    min-height: 2.6rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+  }
+  .obrir {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .hamburguesa,
+  .hamburguesa::before,
+  .hamburguesa::after {
+    display: block;
+    width: 1.4rem;
+    height: 2px;
+    margin-inline: auto;
+    background: var(--tinta);
+    transition: transform 0.2s ease;
+  }
+  .hamburguesa {
+    position: relative;
+  }
+  .hamburguesa::before,
+  .hamburguesa::after {
+    content: '';
+    position: absolute;
+  }
+  .hamburguesa::before {
+    top: -7px;
+  }
+  .hamburguesa::after {
+    top: 7px;
+  }
+  [aria-expanded='true'] .hamburguesa {
+    background: transparent;
+  }
+  [aria-expanded='true'] .hamburguesa::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+  [aria-expanded='true'] .hamburguesa::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (max-width: 960px) {
+    .obrir {
+      display: block;
+    }
+    .nav {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.25rem;
+      padding: 1.25rem var(--gutter) 1.75rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--linia);
+    }
+    .nav.oberta {
+      display: flex;
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav ul a {
+      display: block;
+      padding: 0.75rem 0;
+      font-size: 1.1rem;
+      border-bottom: 1px solid var(--linia);
+    }
+    .accions {
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .accions .boto {
+      width: 100%;
+      min-height: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,245 @@
+---
+/** Els tres plans amb el selector mensual/anual. A la portada en versió curta; a /precios, amb tot. */
+import { PREUS, eur } from '../config'
+import { textos } from '../i18n'
+import { ruta, type Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+  complet?: boolean
+}
+const { idioma, complet = false } = Astro.props
+const t = textos(idioma).preus
+// El número gran va sense el símbol: el € es posa a part, enganxat
+const nomesXifra = (v: number) => eur(v).replace(/\s€$/, '')
+const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ clau, ...t.plans[clau], preu: PREUS[clau] }))
+---
+
+<div class="preus" data-preus data-periode="mensual">
+  <div class="periode" role="group" aria-label={`${t.mensual} / ${t.anual}`}>
+    <button type="button" data-periode-boto="mensual" aria-pressed="true">{t.mensual}</button>
+    <button type="button" data-periode-boto="anual" aria-pressed="false">{t.anual} <span class="estalvi">−17 %</span></button>
+  </div>
+
+  <div class="plans">
+    {plans.map((p) => (
+      <article class:list={['pla', { destacat: p.clau === 'complet' }]}>
+        {p.clau === 'complet' && <span class="etiqueta">{t.recomanat}</span>}
+        <h3>{p.nom}</h3>
+        <p class="per-qui">{p.perQui}</p>
+        <p class="import">
+          <span class="xifra num" data-mensual={nomesXifra(p.preu.mensual)} data-anual={nomesXifra(p.preu.anual)}>
+            {nomesXifra(p.preu.mensual)}
+          </span>
+          <span class="euro">€</span>
+          <span class="unitat">{t.perMes}</span>
+        </p>
+        <p class="nota-anual xifra" data-nomes="anual">{t.anualNota(eur(p.preu.anualTotal))}</p>
+        <ul>
+          {p.inclou.map((i) => <li>{i}</li>)}
+        </ul>
+        <a href={ruta('demo', idioma)} class:list={['boto', p.clau === 'complet' ? 'boto-principal' : 'boto-secundari']}>
+          {t.cta}
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <p class="complet-nota">{t.completNota}</p>
+
+  {complet ? (
+    <div class="extres">
+      <div>
+        <h3>{t.fundadorTitol}</h3>
+        <p>{t.fundadorText(PREUS.placesFundador, eur(PREUS.partepro.fundador), eur(PREUS.complet.fundador))}</p>
+      </div>
+      <div>
+        <h3>{t.migracioTitol}</h3>
+        <p>{t.migracioText(eur(PREUS.migracio.normal), eur(PREUS.migracio.reduida))}</p>
+      </div>
+    </div>
+  ) : (
+    <p class="mes">
+      <a href={ruta('preus', idioma)}>{t.veureTot} →</a>
+    </p>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-preus]').forEach((bloc) => {
+    const botons = bloc.querySelectorAll<HTMLButtonElement>('[data-periode-boto]')
+    botons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const periode = b.dataset.periodeBoto as 'mensual' | 'anual'
+        bloc.dataset.periode = periode
+        botons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+        bloc.querySelectorAll<HTMLElement>('[data-mensual]').forEach((n) => (n.textContent = n.dataset[periode] ?? ''))
+      })
+    )
+  })
+</script>
+
+<style>
+  .periode {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--linia);
+    border-radius: 999px;
+    background: var(--blanc);
+  }
+  .periode button {
+    min-height: 2.5rem;
+    padding: 0.4rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    color: var(--suau);
+    cursor: pointer;
+  }
+  .periode button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .estalvi {
+    font-family: var(--f-xifra);
+    font-size: 0.78rem;
+    color: var(--verd-fosc);
+  }
+  [aria-pressed='true'] .estalvi {
+    color: var(--verd);
+  }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .pla {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  .destacat {
+    border: 2px solid var(--tinta);
+    box-shadow: 0 20px 40px -24px rgb(19 42 82 / 0.45);
+  }
+  .etiqueta {
+    position: absolute;
+    top: -0.8rem;
+    left: 1.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--verd);
+    font-family: var(--f-xifra);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-fosc);
+  }
+  .pla h3 {
+    font-size: 1.3rem;
+  }
+  .per-qui {
+    margin-top: 0.4rem;
+    min-height: 2.8em;
+    font-size: 0.95rem;
+    color: var(--suau);
+  }
+  .import {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    margin-top: 1.2rem;
+  }
+  .num {
+    font-size: 2.6rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--tinta);
+  }
+  .euro {
+    margin-left: -0.15rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .unitat {
+    color: var(--suau);
+  }
+  .nota-anual {
+    min-height: 1.4em;
+    font-size: 0.82rem;
+    color: var(--suau);
+    visibility: hidden;
+  }
+  [data-periode='anual'] .nota-anual {
+    visibility: visible;
+  }
+  .pla ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1.2rem 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.96rem;
+  }
+  .pla li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .pla li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.45em;
+    width: 0.75rem;
+    height: 0.4rem;
+    border-left: 2.5px solid var(--verd-fosc);
+    border-bottom: 2.5px solid var(--verd-fosc);
+    transform: rotate(-45deg);
+  }
+  .pla .boto {
+    margin-top: auto;
+  }
+  .complet-nota {
+    max-width: 44rem;
+    margin-top: 1.5rem;
+    color: var(--suau);
+  }
+  .mes {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .extres {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .extres > div {
+    padding: 1.5rem;
+    border-radius: var(--radi);
+    background: var(--blanc);
+    border: 1px dashed var(--linia-forta);
+  }
+  .extres h3 {
+    margin-bottom: 0.5rem;
+  }
+  @media (max-width: 900px) {
+    .plans,
+    .extres {
+      grid-template-columns: 1fr;
+    }
+    .per-qui {
+      min-height: 0;
+    }
+  }
+</style>

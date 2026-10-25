@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro'
+import { TITULAR } from '../config'
+import { textos } from '../i18n'
+import { DATA_LEGAL, textosLegals, type DocLegal } from '../i18n/legal'
+import type { Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+  doc: DocLegal
+}
+const { idioma, doc } = Astro.props
+const t = textos(idioma)
+const titols: Record<DocLegal, string> = {
+  avisLegal: t.legal.titolAvis,
+  privacitat: t.legal.titolPrivacitat,
+  cookies: t.legal.titolCookies,
+  condicions: t.legal.titolCondicions,
+}
+const seccions = textosLegals(idioma, TITULAR, t.legal.pendent)[doc]
+---
+
+<Base idioma={idioma} pagina={doc} titol={`${titols[doc]} · PartePro`} descripcio={`${titols[doc]} de PartePro.`}>
+  <article class="seccio">
+    <div class="contenidor text">
+      <h1>{titols[doc]}</h1>
+      <p class="data xifra">{t.legal.actualitzat}: {DATA_LEGAL}</p>
+      {seccions.map((s) => (
+        <section>
+          <h2>{s.titol}</h2>
+          <p>{s.text}</p>
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .text {
+    max-width: 46rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+  .data {
+    margin: 1rem 0 2.5rem;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  section + section {
+    margin-top: 2rem;
+  }
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-stretch: 105%;
+  }
+  p {
+    color: #334866;
+  }
+</style>

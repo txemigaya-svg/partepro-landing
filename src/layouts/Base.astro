@@ -1,0 +1,45 @@
+---
+import '../styles/global.css'
+import Capcalera from '../components/Capcalera.astro'
+import Peu from '../components/Peu.astro'
+import { textos } from '../i18n'
+import { IDIOMES, ruta, type Idioma, type Pagina } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+  pagina: Pagina
+  titol: string
+  descripcio: string
+}
+const { idioma, pagina, titol, descripcio } = Astro.props
+const t = textos(idioma)
+const site = Astro.site ?? new URL('https://partepro.com')
+const canonica = new URL(ruta(pagina, idioma), site).href
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titol}</title>
+    <meta name="description" content={descripcio} />
+    <link rel="canonical" href={canonica} />
+    {IDIOMES.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(pagina, l), site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(ruta(pagina, 'es'), site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1E3A6E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titol} />
+    <meta property="og:description" content={descripcio} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content={t.lang.replace('-', '_')} />
+  </head>
+  <body>
+    <Capcalera idioma={idioma} pagina={pagina} />
+    <main id="contingut">
+      <slot />
+    </main>
+    <Peu idioma={idioma} />
+  </body>
+</html>

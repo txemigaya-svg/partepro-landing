@@ -1,0 +1,57 @@
+---
+import { textos } from '../i18n'
+import type { Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const t = textos(Astro.props.idioma).faq
+---
+
+<div class="faq">
+  {t.items.map((i) => (
+    <details>
+      <summary>{i.q}</summary>
+      <p>{i.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--linia-forta);
+  }
+  details {
+    border-bottom: 1px solid var(--linia-forta);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    flex: none;
+    font-family: var(--f-xifra);
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--suau);
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    max-width: 44rem;
+    padding-bottom: 1.3rem;
+    color: var(--suau);
+  }
+</style>

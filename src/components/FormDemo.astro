@@ -1,0 +1,177 @@
+---
+/** Formulari de demo. Funciona sense JavaScript (envia i torna a /demo) i, amb JavaScript, sense sortir de la pàgina. */
+import { TITULAR } from '../config'
+import { textos } from '../i18n'
+import { ruta, type Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+  fosc?: boolean
+}
+const { idioma, fosc = false } = Astro.props
+const t = textos(idioma).form
+---
+
+<form class:list={['form', { fosc }]} method="post" action="/api/demo" data-form-demo data-ok={t.ok} data-error={t.error} data-falta={t.faltaCamps}>
+  <input type="hidden" name="idioma" value={idioma} />
+  <!-- Parany per a robots: les persones no el veuen -->
+  <label class="parany" aria-hidden="true">Web<input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+
+  <div class="camps">
+    <label>
+      {t.nom}
+      <input name="nom" required autocomplete="name" />
+    </label>
+    <label>
+      {t.ofici}
+      <input name="ofici" required placeholder={t.oficiPlaceholder} />
+    </label>
+    <label>
+      {t.telefon}
+      <input name="telefon" type="tel" required autocomplete="tel" inputmode="tel" />
+    </label>
+    <label>
+      {t.poblacio}
+      <input name="poblacio" autocomplete="address-level2" />
+    </label>
+    <label class="ample">
+      {t.correu}
+      <input name="correu" type="email" autocomplete="email" />
+    </label>
+    <label class="ample">
+      {t.missatge}
+      <textarea name="missatge" rows="3"></textarea>
+    </label>
+  </div>
+
+  <label class="privacitat">
+    <input type="checkbox" name="privacitat" required />
+    <span>
+      {t.privacitat} <a href={ruta('privacitat', idioma)} target="_blank">{t.privacitatEnllac}</a>
+    </span>
+  </label>
+
+  <button class="boto boto-principal" type="submit" data-enviant={t.enviant}>{t.enviar}</button>
+  <p class="estat" role="status" aria-live="polite" data-correu={TITULAR.email}></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-form-demo]').forEach((form) => {
+    const estat = form.querySelector<HTMLElement>('.estat')!
+    const boto = form.querySelector<HTMLButtonElement>('button[type=submit]')!
+    const textBoto = boto.textContent
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (!form.checkValidity()) {
+        estat.textContent = form.dataset.falta ?? ''
+        estat.dataset.tipus = 'error'
+        form.reportValidity()
+        return
+      }
+      boto.disabled = true
+      boto.textContent = boto.dataset.enviant ?? '…'
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        if (!r.ok) throw new Error(String(r.status))
+        form.reset()
+        estat.textContent = form.dataset.ok ?? ''
+        estat.dataset.tipus = 'ok'
+      } catch {
+        estat.textContent = `${form.dataset.error} ${estat.dataset.correu}`
+        estat.dataset.tipus = 'error'
+      }
+      boto.disabled = false
+      boto.textContent = textBoto
+    })
+  })
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .camps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .ample {
+    grid-column: 1 / -1;
+  }
+  input:not([type='checkbox']),
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--linia-forta);
+    border-radius: 10px;
+    background: var(--blanc);
+    font: inherit;
+    font-weight: 400;
+    color: var(--tinta);
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--tinta);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(46 204 113 / 0.35);
+  }
+  .privacitat {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-weight: 400;
+  }
+  .privacitat input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.15rem;
+    accent-color: var(--verd-fosc);
+  }
+  .form .boto {
+    justify-self: start;
+  }
+  .estat:empty {
+    display: none;
+  }
+  .estat {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .estat[data-tipus='ok'] {
+    background: rgb(46 204 113 / 0.16);
+  }
+  .estat[data-tipus='error'] {
+    background: #fde8e6;
+    color: #8c241b;
+  }
+  .parany {
+    position: absolute;
+    left: -9999px;
+  }
+  .fosc label {
+    color: #e3eaf5;
+  }
+  .fosc .privacitat a {
+    color: var(--verd);
+  }
+  .fosc .estat[data-tipus='ok'] {
+    color: #fff;
+  }
+  @media (max-width: 640px) {
+    .camps {
+      grid-template-columns: 1fr;
+    }
+    .form .boto {
+      justify-self: stretch;
+    }
+  }
+</style>

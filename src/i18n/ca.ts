@@ -1,0 +1,204 @@
+import type { Textos } from './es'
+
+/** Textos en català. Ha de tenir exactament les mateixes claus que el castellà. */
+export const ca: Textos = {
+  lang: 'ca-ES',
+  nomIdioma: 'Català',
+  altreIdioma: 'Castellano',
+
+  meta: {
+    titolInici: 'PartePro · Partes de treball, factures i comptabilitat per a autònoms',
+    descInici:
+      'Fes el parte al mòbil, que el client el firmi amb el dit i converteix-lo en factura amb un clic. I si vols, també la comptabilitat: despeses amb IA, 303 i 130.',
+    titolPreus: 'Preus · PartePro',
+    descPreus: 'PartePro i Comptabilitat Essencial a 12 €/mes, Complet a 24 €/mes. 30 dies gratis, sense targeta i sense permanència.',
+    titolDemo: 'Demana una demo · PartePro',
+    descDemo: 'Et mostrem PartePro en 15 minuts amb els teus partes i les teves factures. Deixa’ns el telèfon i et truquem.',
+  },
+
+  nav: {
+    partes: 'Partes',
+    comptabilitat: 'Comptabilitat',
+    preus: 'Preus',
+    preguntes: 'Preguntes',
+    entrar: 'Entrar',
+    demo: 'Demana una demo',
+    menu: 'Menú',
+    tancar: 'Tancar',
+  },
+
+  hero: {
+    pretitol: 'Per a electricistes, lampistes, instal·ladors i reformes',
+    titol1: 'El parte, firmat',
+    titol2: 'al mòbil.',
+    titol3: 'La factura, feta.',
+    sub: 'Apuntes hores i material a l’obra, el client firma amb el dit i PartePro converteix el parte en factura. I si vols, també et porta la comptabilitat.',
+    cta: 'Demana una demo',
+    cta2: 'Veure els preus',
+    nota: '30 dies gratis · sense targeta · sense permanència',
+  },
+
+  parte: {
+    titol: 'PARTE DE TREBALL',
+    num: 'T-2026-014',
+    client: 'Client',
+    clientNom: 'Comunitat Av. Prat de la Riba, 12',
+    feina: 'Feina',
+    feinaText: 'Canvi de quadre elèctric i diferencial',
+    dia: 'Dia',
+    hores: 'Hores',
+    material: 'Material',
+    linies: [
+      { a: 'Mà d’obra', b: '3,5 h × 38 €', c: '133,00 €' },
+      { a: 'Diferencial 40 A', b: '1 × 42,60 €', c: '42,60 €' },
+      { a: 'Desplaçament', b: '', c: '15,00 €' },
+    ],
+    total: 'Total amb IVA',
+    totalValor: '230,63 €',
+    firma: 'Firma del client',
+    segell1: 'Facturat',
+    segell2: 'Cobrat',
+    descr: 'Exemple de parte: tres línies, la firma del client i el segell de facturat i cobrat.',
+  },
+
+  passos: {
+    titol: 'Del parte al cobrament, sense passar per l’oficina',
+    sub: 'El que abans era una llibreta, una nit amb l’Excel i una trucada incòmoda per cobrar.',
+    items: [
+      { t: 'Apuntes a l’obra', d: 'Hores de cada dia, material amb el seu preu, desplaçament i fotos de la feina. Des del mòbil, en un minut.' },
+      { t: 'El client firma', d: 'Amb el dit, a la teva pantalla. Queden el nom, el DNI i l’hora, i el parte ja no es pot tocar.' },
+      { t: 'Li envies el PDF', d: 'Per WhatsApp o per correu, amb el teu logo, el detall d’hores i material, la firma i les fotos.' },
+      { t: 'Factures amb un clic', d: 'El parte firmat es converteix en factura amb els venciments. Veus què et deuen i quan venç.' },
+    ],
+  },
+
+  abans: {
+    titol: 'El que deixes de fer',
+    abansTitol: 'Ara',
+    araTitol: 'Amb PartePro',
+    files: [
+      { a: 'Partes en paper que es mullen o es perden a la furgoneta', b: 'Cada parte al mòbil, amb fotos i firma' },
+      { a: 'Passar els partes a la factura de nit, a casa', b: 'La factura surt del parte firmat' },
+      { a: '«Jo no vaig firmar això»', b: 'Firma, nom, DNI i hora a cada parte' },
+      { a: 'No saber qui et deu diners', b: 'Factures pendents amb el seu venciment' },
+      { a: 'Portar a la gestoria una capsa de tiquets', b: 'Despeses llegides amb IA i llibres a punt per a la gestoria' },
+    ],
+  },
+
+  oficis: {
+    titol: 'Fet per a oficis',
+    sub: 'Els partes d’un electricista no són els d’un pintor. Per això cadascú apunta el que és seu.',
+    items: [
+      { t: 'Electricistes', d: 'Canvis de quadre, avaries urgents, manteniments de comunitats.' },
+      { t: 'Lampistes', d: 'Reparacions, escalfadors, instal·lacions amb diversos dies d’obra.' },
+      { t: 'Climatització', d: 'Instal·lacions, revisions i manteniments periòdics.' },
+      { t: 'Reformes', d: 'Obres de diversos dies amb material, ajudants i fotos de cada fase.' },
+    ],
+    altres: 'Un altre ofici? Si fas partes i factures, també et serveix.',
+  },
+
+  comptabilitat: {
+    pretitol: 'Per a qualsevol autònom',
+    titol: 'I si vols, també la comptabilitat',
+    sub: 'Amb el pla Complet, les factures dels teus partes entren soles a la comptabilitat. I si no ets d’ofici, la comptabilitat sola també es ven a part.',
+    items: [
+      { t: 'Despeses llegides amb IA', d: 'Puges la factura del proveïdor en PDF o foto i s’apunta sola: proveïdor, NIF, base i IVA.' },
+      { t: '303, 130 i 349 calculats', d: 'Amb comprovacions, i un calendari que t’avisa del que toca presentar.' },
+      { t: 'Banc conciliat', d: 'Puges l’extracte i l’app el quadra amb les teves factures i despeses.' },
+      { t: 'La teva gestoria, a dins', d: 'Hi entra amb el seu accés i es descarrega els llibres en format d’Hisenda.' },
+    ],
+  },
+
+  preus: {
+    titol: 'Preus clars',
+    sub: 'Sense IVA. 30 dies gratis del pla Complet, sense targeta i sense permanència.',
+    mensual: 'Mensual',
+    anual: 'Anual',
+    perMes: '/mes',
+    anualNota: (total: string) => `${total} l’any`,
+    recomanat: 'Ho té tot',
+    plans: {
+      partepro: {
+        nom: 'PartePro',
+        perQui: 'Per a oficis que ja tenen gestoria',
+        inclou: ['Partes amb hores, material, fotos i firma', 'PDF per WhatsApp o correu', 'Pressupostos i factures il·limitats', 'Factura a partir del parte firmat', 'Control de cobraments i venciments'],
+      },
+      essencial: {
+        nom: 'Comptabilitat Essencial',
+        perQui: 'Per a autònoms que porten els seus comptes',
+        inclou: ['Pressupostos i factures il·limitats', 'Despeses llegides amb IA (50 al mes)', '303, 130 i 349 calculats', 'Llibres registre en format d’Hisenda', 'Calendari fiscal amb avisos'],
+      },
+      complet: {
+        nom: 'Complet',
+        perQui: 'Partes i comptabilitat, tot en un',
+        inclou: ['Tot PartePro', 'Tota la Comptabilitat Essencial', 'Despeses amb IA sense límit', 'Conciliació bancària', 'Accés per a la teva gestoria', 'Marques il·limitades'],
+      },
+    },
+    completNota: 'Costa el mateix que PartePro i Essencial junts, i a més hi suma el banc, la gestoria i la IA sense límit.',
+    fundadorTitol: 'Preu de fundador',
+    fundadorText: (places: number, a: string, b: string) =>
+      `Els ${places} primers clients paguen ${a}/mes PartePro o Essencial i ${b}/mes el Complet. Per sempre, mentre mantinguin la subscripció.`,
+    migracioTitol: 'Ja portes l’any començat?',
+    migracioText: (a: string, b: string) =>
+      `Ens envies els llibres, les factures i els models presentats i t’ho deixem tot a dins, quadrat amb el que vas declarar. ${a} un sol cop, o ${b} si pagues l’any o ets fundador.`,
+    cta: 'Comença amb una demo',
+    veureTot: 'Veure tots els detalls',
+  },
+
+  faq: {
+    titol: 'Preguntes freqüents',
+    items: [
+      { q: 'Cal saber d’informàtica?', a: 'No. Si saps enviar un WhatsApp, saps fer un parte. I a la demo t’ho deixem tot preparat: els teus clients, el teu logo i els teus preus.' },
+      { q: 'El client ha d’instal·lar res?', a: 'No. Firma amb el dit al teu mòbil i rep el PDF per WhatsApp o per correu.' },
+      { q: 'Funciona a iPhone i Android?', a: 'Sí, i a l’ordinador. S’obre al navegador i es pot instal·lar a la pantalla d’inici del mòbil.' },
+      { q: 'Què passa amb la meva gestoria?', a: 'Pots continuar amb ella. Amb el pla Complet hi entra amb el seu accés i es descarrega els llibres sense haver-te de demanar res.' },
+      { q: 'I si ja faig servir un altre programa?', a: 'Et passem les dades de l’any: clients, factures i despeses, quadrats amb el que ja has presentat a Hisenda.' },
+      { q: 'Hi ha permanència?', a: 'No. Et dones de baixa quan vulguis i et descarregues totes les dades, també els llibres en format d’Hisenda.' },
+      { q: 'Què passa després dels 30 dies de prova?', a: 'Tries un pla i continues amb tot el que hi has posat. Si no en tries cap, el compte queda aturat i les dades es guarden 60 dies.' },
+    ],
+  },
+
+  demoBloc: {
+    titol: 'T’ho ensenyem amb els teus partes',
+    sub: 'Quinze minuts, en persona o per videotrucada. Deixa’ns el telèfon i et truquem per quedar.',
+    puntos: ['Sense compromís', 'T’ho deixem configurat', 'Si vols, passem les teves dades'],
+  },
+
+  form: {
+    nom: 'Nom',
+    ofici: 'Ofici o activitat',
+    oficiPlaceholder: 'Electricista, lampista, dissenyador…',
+    telefon: 'Telèfon',
+    poblacio: 'Població',
+    correu: 'Correu (opcional)',
+    missatge: 'Alguna cosa que hàgim de saber? (opcional)',
+    privacitat: 'He llegit la',
+    privacitatEnllac: 'política de privacitat',
+    enviar: 'Vull la demo',
+    enviant: 'Enviant…',
+    ok: 'Rebut. Et truquem en un dia feiner per quedar.',
+    error: 'No s’ha pogut enviar. Torna-ho a provar o escriu-nos a',
+    faltaCamps: 'Omple el nom, l’ofici i el telèfon, i accepta la política de privacitat.',
+  },
+
+  peu: {
+    lema: 'Partes de treball, factures i comptabilitat per a autònoms.',
+    producte: 'Producte',
+    legal: 'Legal',
+    contacte: 'Contacte',
+    avisLegal: 'Avís legal',
+    privacitat: 'Privacitat',
+    cookies: 'Galetes',
+    condicions: 'Condicions',
+    drets: 'Lleida',
+  },
+
+  legal: {
+    actualitzat: 'Última actualització',
+    titolAvis: 'Avís legal',
+    titolPrivacitat: 'Política de privacitat',
+    titolCookies: 'Política de galetes',
+    titolCondicions: 'Condicions d’ús',
+    pendent: 'pendent de completar',
+  },
+}

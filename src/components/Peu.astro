@@ -1,0 +1,107 @@
+---
+import Logo from './Logo.astro'
+import { TITULAR } from '../config'
+import { textos } from '../i18n'
+import { ruta, type Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const t = textos(idioma)
+const inici = ruta('inici', idioma)
+---
+
+<footer class="peu">
+  <div class="contenidor graella">
+    <div class="marca">
+      <Logo clar />
+      <p>{t.peu.lema}</p>
+    </div>
+    <nav aria-label={t.peu.producte}>
+      <h3>{t.peu.producte}</h3>
+      <ul>
+        <li><a href={`${inici}#passos`}>{t.nav.partes}</a></li>
+        <li><a href={`${inici}#comptabilitat`}>{t.nav.comptabilitat}</a></li>
+        <li><a href={ruta('preus', idioma)}>{t.nav.preus}</a></li>
+        <li><a href={ruta('demo', idioma)}>{t.nav.demo}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={t.peu.legal}>
+      <h3>{t.peu.legal}</h3>
+      <ul>
+        <li><a href={ruta('avisLegal', idioma)}>{t.peu.avisLegal}</a></li>
+        <li><a href={ruta('privacitat', idioma)}>{t.peu.privacitat}</a></li>
+        <li><a href={ruta('cookies', idioma)}>{t.peu.cookies}</a></li>
+        <li><a href={ruta('condicions', idioma)}>{t.peu.condicions}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>{t.peu.contacte}</h3>
+      <ul>
+        <li><a href={`mailto:${TITULAR.email}`}>{TITULAR.email}</a></li>
+        <li>{t.peu.drets}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenidor legal">
+    <p>© {new Date().getFullYear()} PartePro · {TITULAR.nom}{TITULAR.nif && ` · NIF ${TITULAR.nif}`}</p>
+  </div>
+</footer>
+
+<style>
+  .peu {
+    padding-block: 4rem 2rem;
+    background: var(--tinta-fosc);
+    color: #c9d4e6;
+  }
+  .graella {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+  .marca p {
+    max-width: 18rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  h3 {
+    margin-bottom: 0.9rem;
+    font-family: var(--f-xifra);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8fa2c2;
+  }
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .legal {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    font-size: 0.85rem;
+    color: #8fa2c2;
+  }
+  @media (max-width: 760px) {
+    .graella {
+      grid-template-columns: 1fr 1fr;
+    }
+    .marca {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

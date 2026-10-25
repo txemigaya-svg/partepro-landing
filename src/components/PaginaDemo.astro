@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro'
+import FormDemo from './FormDemo.astro'
+import { TITULAR } from '../config'
+import { textos } from '../i18n'
+import type { Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const t = textos(idioma)
+---
+
+<Base idioma={idioma} pagina="demo" titol={t.meta.titolDemo} descripcio={t.meta.descDemo}>
+  <section class="seccio">
+    <div class="contenidor graella">
+      <div>
+        <h1>{t.demoBloc.titol}</h1>
+        <p class="entradeta">{t.demoBloc.sub}</p>
+        <ul class="punts">
+          {t.demoBloc.puntos.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <div class="targeta">
+        <!-- Sense JavaScript, el formulari torna aquí amb ?enviat=1 o ?error=1 -->
+        <p class="avis ok" data-si="enviat" hidden>{t.form.ok}</p>
+        <p class="avis error" data-si="error" hidden>{t.form.error} {TITULAR.email}</p>
+        <FormDemo idioma={idioma} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const params = new URLSearchParams(location.search)
+  document.querySelectorAll<HTMLElement>('[data-si]').forEach((el) => {
+    if (params.has(el.dataset.si ?? '')) el.hidden = false
+  })
+</script>
+
+<style>
+  .graella {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+  }
+  .punts {
+    display: grid;
+    gap: 0.6rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .punts li {
+    position: relative;
+    padding-left: 1.7rem;
+    font-weight: 600;
+  }
+  .punts li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.42em;
+    width: 0.75rem;
+    height: 0.4rem;
+    border-left: 2.5px solid var(--verd-fosc);
+    border-bottom: 2.5px solid var(--verd-fosc);
+    transform: rotate(-45deg);
+  }
+  .targeta {
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  .avis {
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .ok {
+    background: rgb(46 204 113 / 0.16);
+  }
+  .error {
+    background: #fde8e6;
+    color: #8c241b;
+  }
+  @media (max-width: 960px) {
+    .graella {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro'
+import Faq from './Faq.astro'
+import Preus from './Preus.astro'
+import { textos } from '../i18n'
+import type { Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const t = textos(idioma)
+---
+
+<Base idioma={idioma} pagina="preus" titol={t.meta.titolPreus} descripcio={t.meta.descPreus}>
+  <section class="seccio">
+    <div class="contenidor">
+      <h1>{t.preus.titol}</h1>
+      <p class="entradeta">{t.preus.sub}</p>
+      <div class="bloc">
+        <Preus idioma={idioma} complet />
+      </div>
+    </div>
+  </section>
+  <section class="seccio faq">
+    <div class="contenidor graella">
+      <h2>{t.faq.titol}</h2>
+      <Faq idioma={idioma} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+  }
+  .bloc {
+    margin-top: 2.5rem;
+  }
+  .faq {
+    background: var(--blanc);
+    border-top: 1px solid var(--linia);
+  }
+  .graella {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+  @media (max-width: 960px) {
+    .graella {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

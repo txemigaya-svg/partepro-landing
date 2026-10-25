@@ -1,0 +1,399 @@
+---
+import Base from '../layouts/Base.astro'
+import Faq from './Faq.astro'
+import FormDemo from './FormDemo.astro'
+import ParteAnimat from './ParteAnimat.astro'
+import Preus from './Preus.astro'
+import { textos } from '../i18n'
+import { ruta, type Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const t = textos(idioma)
+---
+
+<Base idioma={idioma} pagina="inici" titol={t.meta.titolInici} descripcio={t.meta.descInici}>
+  <section class="hero">
+    <div class="contenidor hero-graella">
+      <div class="hero-text">
+        <span class="pretitol">{t.hero.pretitol}</span>
+        <h1>
+          <span>{t.hero.titol1}</span>
+          <span>{t.hero.titol2}</span>
+          <span class="verd">{t.hero.titol3}</span>
+        </h1>
+        <p class="entradeta">{t.hero.sub}</p>
+        <div class="hero-accions">
+          <a href={ruta('demo', idioma)} class="boto boto-principal">{t.hero.cta}</a>
+          <a href={ruta('preus', idioma)} class="boto boto-secundari">{t.hero.cta2}</a>
+        </div>
+        <p class="hero-nota xifra">{t.hero.nota}</p>
+      </div>
+      <div class="hero-parte">
+        <ParteAnimat idioma={idioma} />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccio" id="passos">
+    <div class="contenidor">
+      <h2>{t.passos.titol}</h2>
+      <p class="entradeta">{t.passos.sub}</p>
+      <ol class="passos">
+        {t.passos.items.map((p, i) => (
+          <li>
+            <span class="pas-num xifra">{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccio abans-seccio">
+    <div class="contenidor">
+      <h2>{t.abans.titol}</h2>
+      <div class="abans" role="table" aria-label={t.abans.titol}>
+        <div class="fila cap-fila" role="row">
+          <span role="columnheader">{t.abans.abansTitol}</span>
+          <span role="columnheader">{t.abans.araTitol}</span>
+        </div>
+        {t.abans.files.map((f) => (
+          <div class="fila" role="row">
+            <span class="vell" role="cell">{f.a}</span>
+            <span class="nou" role="cell">{f.b}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccio oficis-seccio">
+    <div class="contenidor">
+      <h2>{t.oficis.titol}</h2>
+      <p class="entradeta">{t.oficis.sub}</p>
+      <ul class="oficis">
+        {t.oficis.items.map((o) => (
+          <li>
+            <h3>{o.t}</h3>
+            <p>{o.d}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="altres">{t.oficis.altres}</p>
+    </div>
+  </section>
+
+  <section class="seccio compta" id="comptabilitat">
+    <div class="contenidor">
+      <span class="pretitol">{t.comptabilitat.pretitol}</span>
+      <h2>{t.comptabilitat.titol}</h2>
+      <p class="entradeta">{t.comptabilitat.sub}</p>
+      <ul class="compta-llista">
+        {t.comptabilitat.items.map((c) => (
+          <li>
+            <h3>{c.t}</h3>
+            <p>{c.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccio" id="preus">
+    <div class="contenidor">
+      <h2>{t.preus.titol}</h2>
+      <p class="entradeta">{t.preus.sub}</p>
+      <div class="preus-bloc">
+        <Preus idioma={idioma} />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccio preguntes" id="preguntes">
+    <div class="contenidor preguntes-graella">
+      <h2>{t.faq.titol}</h2>
+      <Faq idioma={idioma} />
+    </div>
+  </section>
+
+  <section class="seccio demo" id="demo">
+    <div class="contenidor demo-graella">
+      <div>
+        <h2>{t.demoBloc.titol}</h2>
+        <p class="entradeta">{t.demoBloc.sub}</p>
+        <ul class="punts">
+          {t.demoBloc.puntos.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <FormDemo idioma={idioma} fosc />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Portada ---------- */
+  .hero {
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
+    overflow: hidden;
+  }
+  .hero-graella {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  h1 {
+    display: grid;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-stretch: 116%;
+    line-height: 0.98;
+  }
+  .verd {
+    margin-top: 0.12em;
+    color: var(--verd-fosc);
+  }
+  .hero .entradeta {
+    margin-top: 1.6rem;
+  }
+  .hero-accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .hero-nota {
+    margin-top: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--suau);
+  }
+  .hero-parte {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---------- Del parte al cobrament: és una seqüència, per això va numerada ---------- */
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pas;
+  }
+  .passos li {
+    position: relative;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--tinta);
+  }
+  .pas-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--blanc);
+    font-size: 0.95rem;
+  }
+  .passos li:last-child .pas-num {
+    background: var(--verd);
+    color: var(--tinta-fosc);
+  }
+  .passos p {
+    margin-top: 0.5rem;
+    color: var(--suau);
+  }
+
+  /* ---------- Abans / ara ---------- */
+  .abans-seccio {
+    background: var(--blanc);
+    border-block: 1px solid var(--linia);
+  }
+  .abans {
+    margin-top: 2.5rem;
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--linia);
+    font-size: 1.05rem;
+  }
+  .cap-fila {
+    padding-top: 0;
+    font-family: var(--f-xifra);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--suau);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .vell {
+    color: var(--suau);
+    text-decoration: line-through;
+    text-decoration-color: rgb(200 55 45 / 0.55);
+    text-decoration-thickness: 1.5px;
+  }
+  .nou {
+    position: relative;
+    padding-left: 1.6rem;
+    font-weight: 600;
+  }
+  .nou::before {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.42em;
+    width: 0.75rem;
+    height: 0.4rem;
+    border-left: 2.5px solid var(--verd-fosc);
+    border-bottom: 2.5px solid var(--verd-fosc);
+    transform: rotate(-45deg);
+  }
+
+  /* ---------- Oficis ---------- */
+  .oficis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .oficis li {
+    padding: 1.5rem;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  .oficis h3 {
+    font-size: 1.3rem;
+  }
+  .oficis p {
+    margin-top: 0.6rem;
+    color: var(--suau);
+  }
+  .altres {
+    margin-top: 1.5rem;
+    color: var(--suau);
+  }
+
+  /* ---------- Comptabilitat: banda fosca ---------- */
+  .compta {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .compta .pretitol,
+  .compta .entradeta {
+    color: #b9c8e2;
+  }
+  .compta-llista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    background: rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: var(--radi);
+    overflow: hidden;
+  }
+  .compta-llista li {
+    padding: 1.75rem;
+    background: var(--tinta);
+  }
+  .compta-llista p {
+    margin-top: 0.5rem;
+    color: #c9d4e6;
+  }
+
+  .preus-bloc {
+    margin-top: 2.5rem;
+  }
+
+  /* ---------- Preguntes ---------- */
+  .preguntes {
+    background: var(--blanc);
+    border-top: 1px solid var(--linia);
+  }
+  .preguntes-graella {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+
+  /* ---------- Demo ---------- */
+  .demo {
+    background: var(--tinta-fosc);
+    color: var(--blanc);
+  }
+  .demo .entradeta {
+    color: #b9c8e2;
+  }
+  .demo-graella {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .punts {
+    display: grid;
+    gap: 0.6rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .punts li {
+    position: relative;
+    padding-left: 1.7rem;
+    font-weight: 600;
+  }
+  .punts li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.42em;
+    width: 0.75rem;
+    height: 0.4rem;
+    border-left: 2.5px solid var(--verd);
+    border-bottom: 2.5px solid var(--verd);
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 960px) {
+    .hero-graella,
+    .preguntes-graella,
+    .demo-graella {
+      grid-template-columns: 1fr;
+    }
+    .passos,
+    .oficis {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .passos,
+    .oficis,
+    .compta-llista {
+      grid-template-columns: 1fr;
+    }
+    .fila {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+    .cap-fila {
+      display: none;
+    }
+    .hero-accions .boto {
+      flex: 1 1 100%;
+    }
+  }
+</style>
