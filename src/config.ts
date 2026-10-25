@@ -1,12 +1,11 @@
 /**
  * Dades del titular de la web (LSSI, art. 10) i preus. Un sol lloc per canviar-les.
- * TODO abans de publicar: NIF i adreça professional completa del titular.
  */
 export const TITULAR = {
   nom: 'Josep Maria Gaya Casabon',
-  nif: '',
-  adreca: '',
-  poblacio: 'Lleida',
+  nif: '43714271B',
+  adreca: 'Av. Ciutat Jardí, 87',
+  poblacio: '25199 Lleida',
   email: 'hola@partepro.com',
 }
 
