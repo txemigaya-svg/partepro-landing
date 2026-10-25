@@ -6,7 +6,7 @@ export const TITULAR = {
   nif: '43714271B',
   adreca: 'Av. Ciutat Jardí, 87',
   poblacio: '25199 Lleida',
-  email: 'hola@partepro.com',
+  email: 'info@partepro.com',
 }
 
 /** Preus sense IVA (tancats el 25/10/2026). */
