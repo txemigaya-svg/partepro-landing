@@ -67,7 +67,7 @@ export const ca: Textos = {
     items: [
       { t: 'Apuntes a l’obra', d: 'Hores de cada dia, material amb el seu preu, desplaçament i fotos de la feina. Des del mòbil, en un minut.' },
       { t: 'El client firma', d: 'Amb el dit, a la teva pantalla. Queden el nom, el DNI i l’hora, i el parte ja no es pot tocar.' },
-      { t: 'Li envies el PDF', d: 'Per WhatsApp o per correu, amb el teu logo, el detall d’hores i material, la firma i les fotos.' },
+      { t: 'Li envies el PDF', d: 'Per WhatsApp o per correu, amb les teves dades, el detall d’hores i material, la firma i les fotos.' },
       { t: 'Factures amb un clic', d: 'El parte firmat es converteix en factura amb els venciments. Veus què et deuen i quan venç.' },
     ],
   },
@@ -92,7 +92,7 @@ export const ca: Textos = {
       { t: 'Electricistes', d: 'Canvis de quadre, avaries urgents, manteniments de comunitats.' },
       { t: 'Lampistes', d: 'Reparacions, escalfadors, instal·lacions amb diversos dies d’obra.' },
       { t: 'Climatització', d: 'Instal·lacions, revisions i manteniments periòdics.' },
-      { t: 'Reformes', d: 'Obres de diversos dies amb material, ajudants i fotos de cada fase.' },
+      { t: 'Reformes', d: 'Obres de diversos dies amb les hores de cada jornada, el material i fotos de cada fase.' },
     ],
     altres: 'Un altre ofici? Si fas partes i factures, també et serveix.',
   },
@@ -103,9 +103,9 @@ export const ca: Textos = {
     sub: 'Amb el pla Complet, les factures dels teus partes entren soles a la comptabilitat. I si no ets d’ofici, la comptabilitat sola també es ven a part.',
     items: [
       { t: 'Despeses llegides amb IA', d: 'Puges la factura del proveïdor en PDF o foto i s’apunta sola: proveïdor, NIF, base i IVA.' },
-      { t: '303, 130 i 349 calculats', d: 'Amb comprovacions, i un calendari que t’avisa del que toca presentar.' },
+      { t: '303, 130 i 349 calculats', d: 'Amb comprovacions, i un calendari amb el que toca presentar i els dies que queden.' },
       { t: 'Banc conciliat', d: 'Puges l’extracte i l’app el quadra amb les teves factures i despeses.' },
-      { t: 'La teva gestoria, a dins', d: 'Hi entra amb el seu accés i es descarrega els llibres en format d’Hisenda.' },
+      { t: 'Comences amb l’any començat', d: 'Importes els llibres d’Hisenda i els PDF de les teves factures i models, i l’app els quadra amb el que ja vas presentar.' },
     ],
   },
 
@@ -126,15 +126,15 @@ export const ca: Textos = {
       essencial: {
         nom: 'Comptabilitat Essencial',
         perQui: 'Per a autònoms que porten els seus comptes',
-        inclou: ['Pressupostos i factures il·limitats', 'Despeses llegides amb IA (50 al mes)', '303, 130 i 349 calculats', 'Llibres registre en format d’Hisenda', 'Calendari fiscal amb avisos'],
+        inclou: ['Pressupostos i factures il·limitats', 'Despeses llegides amb IA (50 al mes)', '303, 130 i 349 calculats', 'Llibres registre en format d’Hisenda', 'Calendari fiscal: què toca i quan'],
       },
       complet: {
         nom: 'Complet',
         perQui: 'Partes i comptabilitat, tot en un',
-        inclou: ['Tot PartePro', 'Tota la Comptabilitat Essencial', 'Despeses amb IA sense límit', 'Conciliació bancària', 'Accés per a la teva gestoria', 'Marques il·limitades'],
+        inclou: ['Tot PartePro', 'Tota la Comptabilitat Essencial', 'Despeses amb IA sense límit', 'Conciliació bancària', 'Marques il·limitades'],
       },
     },
-    completNota: 'Costa el mateix que PartePro i Essencial junts, i a més hi suma el banc, la gestoria i la IA sense límit.',
+    completNota: 'Costa el mateix que PartePro i Essencial junts, i a més hi suma el banc, les marques i la IA sense límit.',
     fundadorTitol: 'Preu de fundador',
     fundadorText: (places: number, a: string, b: string) =>
       `Els ${places} primers clients paguen ${a}/mes PartePro o Essencial i ${b}/mes el Complet. Per sempre, mentre mantinguin la subscripció.`,
@@ -148,12 +148,12 @@ export const ca: Textos = {
   faq: {
     titol: 'Preguntes freqüents',
     items: [
-      { q: 'Cal saber d’informàtica?', a: 'No. Si saps enviar un WhatsApp, saps fer un parte. I a la demo t’ho deixem tot preparat: els teus clients, el teu logo i els teus preus.' },
+      { q: 'Cal saber d’informàtica?', a: 'No. Si saps enviar un WhatsApp, saps fer un parte. I a la demo t’ho deixem tot preparat: els teus clients, els teus preus i les teves dades.' },
       { q: 'El client ha d’instal·lar res?', a: 'No. Firma amb el dit al teu mòbil i rep el PDF per WhatsApp o per correu.' },
-      { q: 'Funciona a iPhone i Android?', a: 'Sí, i a l’ordinador. S’obre al navegador i es pot instal·lar a la pantalla d’inici del mòbil.' },
-      { q: 'Què passa amb la meva gestoria?', a: 'Pots continuar amb ella. Amb el pla Complet hi entra amb el seu accés i es descarrega els llibres sense haver-te de demanar res.' },
+      { q: 'Funciona a iPhone i Android?', a: 'Sí, i a l’ordinador. S’obre al navegador, sense instal·lar res.' },
+      { q: 'Què passa amb la meva gestoria?', a: 'Pots continuar amb ella. Li passes els llibres registre en el format oficial d’Hisenda, a punt per carregar.' },
       { q: 'I si ja faig servir un altre programa?', a: 'Et passem les dades de l’any: clients, factures i despeses, quadrats amb el que ja has presentat a Hisenda.' },
-      { q: 'Hi ha permanència?', a: 'No. Et dones de baixa quan vulguis i et descarregues totes les dades, també els llibres en format d’Hisenda.' },
+      { q: 'Hi ha permanència?', a: 'No. Et dones de baixa quan vulguis i et descarregues els llibres registre en format d’Hisenda.' },
       { q: 'Què passa després dels 30 dies de prova?', a: 'Tries un pla i continues amb tot el que hi has posat. Si no en tries cap, el compte queda aturat i les dades es guarden 60 dies.' },
     ],
   },

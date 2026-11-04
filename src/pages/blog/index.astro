@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro'
+import { ARTICLES, dataLlarga } from '../../blog'
+---
+
+<Base
+  idioma="es"
+  pagina="inici"
+  cami="/blog/"
+  titol="Blog · PartePro"
+  descripcio="Guías para autónomos de oficios: partes de trabajo, firma del cliente, cobros y domiciliación SEPA."
+>
+  <section class="seccio">
+    <div class="contenidor text">
+      <h1>Blog</h1>
+      <p class="sub">Guías cortas para autónomos de oficios: partes, firmas y cobros.</p>
+      <ul class="llista">
+        {ARTICLES.map((a) => (
+          <li>
+            <a href={`/blog/${a.slug}/`}>
+              <span class="data xifra">{dataLlarga(a.data)}</span>
+              <h2>{a.titol}</h2>
+              <p>{a.resum}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .text {
+    max-width: 44rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+  .sub {
+    margin: 0.75rem 0 2.5rem;
+    color: var(--suau);
+    font-size: 1.1rem;
+  }
+  .llista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .llista a {
+    display: block;
+    padding: 1.5rem;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+    color: inherit;
+    text-decoration: none;
+  }
+  .llista a:hover {
+    border-color: var(--linia-forta);
+  }
+  .data {
+    font-size: 0.8rem;
+    color: var(--suau);
+  }
+  h2 {
+    margin: 0.35rem 0;
+    font-size: 1.25rem;
+    color: var(--tinta);
+  }
+  .llista p {
+    color: #334866;
+  }
+</style>

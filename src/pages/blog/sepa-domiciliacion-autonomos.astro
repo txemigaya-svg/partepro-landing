@@ -1,0 +1,79 @@
+---
+import PaginaArticle from '../../components/PaginaArticle.astro'
+---
+
+<PaginaArticle slug="sepa-domiciliacion-autonomos">
+  <p>
+    La domiciliación SEPA es el sistema con el que te cobran la luz o el teléfono: el que cobra pasa el recibo y el
+    banco del cliente lo paga, con su autorización previa. Un autónomo también puede usarlo con sus clientes de siempre.
+  </p>
+
+  <h2>Qué es SEPA</h2>
+  <p>
+    SEPA es la zona única de pagos en euros: la Unión Europea y algunos países más, como Noruega, Suiza o Andorra. La
+    domiciliación SEPA permite que tú, el acreedor, cobres directamente de la cuenta de tu cliente, el deudor, si él lo
+    ha autorizado.
+  </p>
+
+  <h2>El mandato: la autorización del cliente</h2>
+  <p>La pieza clave es el mandato, el documento en el que el cliente te autoriza a pasarle recibos. Debe llevar:</p>
+  <ul>
+    <li>La <strong>referencia única del mandato</strong>, que lo identifica.</li>
+    <li>Tus datos como acreedor, incluido tu <strong>identificador de acreedor</strong>, que te da el banco.</li>
+    <li>Los datos del cliente: nombre e <strong>IBAN</strong> de la cuenta en la que se cargará.</li>
+    <li>Si es un pago único o recurrente.</li>
+    <li>La fecha y la <strong>firma del cliente</strong>.</li>
+    <li>El texto con sus derechos de devolución.</li>
+  </ul>
+  <p class="nota">
+    Guarda el mandato mientras lo uses y, como mínimo, 13 meses después del último recibo: es tu prueba si el cliente
+    dice que no lo autorizó. Si pasan 36 meses sin cobrar ningún recibo con un mandato, caduca y necesitarás uno nuevo.
+  </p>
+
+  <h2>Qué necesitas del banco</h2>
+  <ol>
+    <li>Un <strong>contrato de adeudos</strong> (o de remesas) con tu banco, que te dará tu identificador de acreedor.</li>
+    <li>Saber cómo enviar los recibos: casi todos los bancos dejan subir una remesa desde la banca en línea.</li>
+    <li>Preguntar las comisiones: cada banco cobra por recibo y por devolución, y varía mucho.</li>
+  </ol>
+
+  <h2>Los derechos del cliente</h2>
+  <ul>
+    <li><strong>Aviso previo:</strong> tienes que avisar al cliente del importe y la fecha antes de pasar el recibo. Por defecto son 14 días, pero podéis pactar menos; una factura con su vencimiento suele cumplir esa función.</li>
+    <li><strong>Devolución en 8 semanas:</strong> en el esquema básico, el cliente puede devolver un recibo autorizado durante las 8 semanas siguientes, sin dar motivos.</li>
+    <li><strong>Devolución en 13 meses:</strong> si el recibo no estaba autorizado, porque no hay mandato válido.</li>
+  </ul>
+  <p>
+    Con clientes que son empresas existe un esquema propio, el B2B, sin devolución de recibos autorizados. Pero el banco
+    del cliente tiene que tener registrado el mandato, y no todos los clientes lo hacen.
+  </p>
+
+  <h2>Domiciliación, transferencia o tarjeta</h2>
+  <div class="taula">
+    <table>
+      <thead>
+        <tr><th></th><th>Transferencia</th><th>Tarjeta</th><th>Domiciliación</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Quién inicia el pago</td><td>El cliente</td><td>El cliente</td><td>Tú</td></tr>
+        <tr><td>Hay que recordarle que pague</td><td>Sí</td><td>Sí</td><td>No</td></tr>
+        <tr><td>El cliente puede devolverlo</td><td>No</td><td>Con contracargo</td><td>Sí, en 8 semanas</td></tr>
+        <tr><td>Va bien para</td><td>Pagos puntuales</td><td>Cobrar en el momento</td><td>Clientes de siempre</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>¿Para quién vale la pena?</h2>
+  <p>
+    Para quien tiene clientes que se repiten: contratos de mantenimiento de climatización, revisiones periódicas,
+    comunidades de vecinos o empresas a las que facturas cada mes. Para un trabajo suelto, la transferencia o el Bizum
+    son más sencillos.
+  </p>
+
+  <h2>Y en PartePro</h2>
+  <p>
+    En la ficha del cliente guardas su IBAN y los datos del mandato. En la factura eliges la domiciliación como forma de
+    pago, con su vencimiento. Y si tienes cuotas fijas, como un mantenimiento mensual, puedes dejar la factura
+    recurrente preparada. El recibo, de momento, lo pasas tú desde tu banco.
+  </p>
+</PaginaArticle>

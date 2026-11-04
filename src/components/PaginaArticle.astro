@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro'
+import { ARTICLES, article, dataLlarga } from '../blog'
+import { ruta } from '../i18n/rutes'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+const a = article(slug)
+const altres = ARTICLES.filter((x) => x.slug !== slug)
+---
+
+<Base idioma="es" pagina="inici" cami={`/blog/${slug}/`} titol={`${a.titol} · PartePro`} descripcio={a.descripcio}>
+  <article class="seccio">
+    <div class="contenidor text">
+      <p class="pretitol xifra"><a href="/blog/">Blog</a> · {dataLlarga(a.data)}</p>
+      <h1>{a.titol}</h1>
+      <div class="cos">
+        <slot />
+      </div>
+
+      <aside class="crida">
+        <h2>Te lo enseñamos con tus partes</h2>
+        <p>Quince minutos, en persona o por videollamada. Déjanos tu teléfono y te llamamos para quedar.</p>
+        <a href={ruta('demo', 'es')} class="boto boto-principal">Pide una demo</a>
+      </aside>
+
+      <nav class="relacionats" aria-label="Otros artículos">
+        <h2>Otros artículos</h2>
+        <ul>
+          {altres.map((x) => (
+            <li>
+              <a href={`/blog/${x.slug}/`}>{x.titol}</a>
+              <span>{x.resum}</span>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .text {
+    max-width: 44rem;
+  }
+  .pretitol {
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  .pretitol a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+  }
+  .cos {
+    margin-top: 2rem;
+    color: #334866;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .cos :global(h2) {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.4rem;
+    color: var(--tinta);
+    line-height: 1.25;
+  }
+  .cos :global(h3) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.1rem;
+    color: var(--tinta);
+  }
+  .cos :global(p),
+  .cos :global(ul),
+  .cos :global(ol) {
+    margin-bottom: 1rem;
+  }
+  .cos :global(ul),
+  .cos :global(ol) {
+    padding-left: 1.25rem;
+  }
+  .cos :global(li + li) {
+    margin-top: 0.35rem;
+  }
+  .cos :global(.nota) {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--verd);
+    background: var(--blanc);
+    border-radius: 0 var(--radi) var(--radi) 0;
+  }
+  .cos :global(table) {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .cos :global(th),
+  .cos :global(td) {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--linia);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cos :global(.taula) {
+    overflow-x: auto;
+  }
+  .crida {
+    margin-top: 3rem;
+    padding: 2rem;
+    border-radius: var(--radi);
+    background: var(--tinta);
+    color: #dfe7f3;
+  }
+  .crida h2 {
+    color: var(--blanc);
+    font-size: 1.4rem;
+  }
+  .crida p {
+    margin: 0.5rem 0 1.25rem;
+  }
+  .relacionats {
+    margin-top: 3rem;
+  }
+  .relacionats h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .relacionats ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .relacionats a {
+    display: block;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  .relacionats span {
+    color: var(--suau);
+    font-size: 0.95rem;
+  }
+</style>

@@ -66,7 +66,7 @@ export const es = {
     items: [
       { t: 'Apuntas en la obra', d: 'Horas de cada día, material con su precio, desplazamiento y fotos del trabajo. Desde el móvil, en un minuto.' },
       { t: 'Firma el cliente', d: 'Con el dedo, en tu pantalla. Queda el nombre, el DNI y la hora, y el parte ya no se puede tocar.' },
-      { t: 'Le envías el PDF', d: 'Por WhatsApp o por correo, con tu logo, el detalle de horas y material, la firma y las fotos.' },
+      { t: 'Le envías el PDF', d: 'Por WhatsApp o por correo, con tus datos, el detalle de horas y material, la firma y las fotos.' },
       { t: 'Facturas en un clic', d: 'El parte firmado se convierte en factura con sus vencimientos. Ves qué te deben y cuándo vence.' },
     ],
   },
@@ -91,7 +91,7 @@ export const es = {
       { t: 'Electricistas', d: 'Cambios de cuadro, averías urgentes, mantenimientos de comunidades.' },
       { t: 'Fontaneros', d: 'Reparaciones, calentadores, instalaciones con varios días de obra.' },
       { t: 'Climatización', d: 'Instalaciones, revisiones y mantenimientos periódicos.' },
-      { t: 'Reformas', d: 'Obras de varios días con material, ayudantes y fotos de cada fase.' },
+      { t: 'Reformas', d: 'Obras de varios días con las horas de cada jornada, el material y fotos de cada fase.' },
     ],
     altres: '¿Otro oficio? Si haces partes y facturas, también te sirve.',
   },
@@ -102,9 +102,9 @@ export const es = {
     sub: 'Con el plan Completo, las facturas de tus partes entran solas en tu contabilidad. Y si no eres de oficio, la contabilidad sola también se vende aparte.',
     items: [
       { t: 'Gastos leídos con IA', d: 'Subes la factura del proveedor en PDF o foto y se apunta sola: proveedor, NIF, base e IVA.' },
-      { t: '303, 130 y 349 calculados', d: 'Con comprobaciones, y un calendario que te avisa de lo que toca presentar.' },
+      { t: '303, 130 y 349 calculados', d: 'Con comprobaciones, y un calendario con lo que toca presentar y los días que quedan.' },
       { t: 'Banco conciliado', d: 'Subes el extracto y la app lo cuadra con tus facturas y gastos.' },
-      { t: 'Tu gestoría, dentro', d: 'Entra con su propio acceso y se descarga los libros en formato de Hacienda.' },
+      { t: 'Empiezas con el año empezado', d: 'Importas los libros de Hacienda y los PDF de tus facturas y modelos, y la app los cuadra con lo que ya presentaste.' },
     ],
   },
 
@@ -125,15 +125,15 @@ export const es = {
       essencial: {
         nom: 'Contabilidad Esencial',
         perQui: 'Para autónomos que llevan sus cuentas',
-        inclou: ['Presupuestos y facturas ilimitados', 'Gastos leídos con IA (50 al mes)', '303, 130 y 349 calculados', 'Libros registro en formato de Hacienda', 'Calendario fiscal con avisos'],
+        inclou: ['Presupuestos y facturas ilimitados', 'Gastos leídos con IA (50 al mes)', '303, 130 y 349 calculados', 'Libros registro en formato de Hacienda', 'Calendario fiscal: qué toca y cuándo'],
       },
       complet: {
         nom: 'Completo',
         perQui: 'Partes y contabilidad, todo en uno',
-        inclou: ['Todo PartePro', 'Toda la Contabilidad Esencial', 'Gastos con IA sin límite', 'Conciliación bancaria', 'Acceso para tu gestoría', 'Marcas ilimitadas'],
+        inclou: ['Todo PartePro', 'Toda la Contabilidad Esencial', 'Gastos con IA sin límite', 'Conciliación bancaria', 'Marcas ilimitadas'],
       },
     },
-    completNota: 'Cuesta lo mismo que PartePro y Esencial juntos, y además suma el banco, la gestoría y la IA sin límite.',
+    completNota: 'Cuesta lo mismo que PartePro y Esencial juntos, y además suma el banco, las marcas y la IA sin límite.',
     fundadorTitol: 'Precio de fundador',
     fundadorText: (places: number, a: string, b: string) =>
       `Los ${places} primeros clientes pagan ${a}/mes PartePro o Esencial y ${b}/mes el Completo. Para siempre, mientras mantengan la suscripción.`,
@@ -147,12 +147,12 @@ export const es = {
   faq: {
     titol: 'Preguntas frecuentes',
     items: [
-      { q: '¿Necesito saber de informática?', a: 'No. Si sabes mandar un WhatsApp, sabes hacer un parte. Y en la demo te lo dejamos todo preparado: tus clientes, tu logo y tus precios.' },
+      { q: '¿Necesito saber de informática?', a: 'No. Si sabes mandar un WhatsApp, sabes hacer un parte. Y en la demo te lo dejamos todo preparado: tus clientes, tus precios y tus datos.' },
       { q: '¿El cliente tiene que instalar algo?', a: 'No. Firma con el dedo en tu móvil y recibe el PDF por WhatsApp o por correo.' },
-      { q: '¿Funciona en iPhone y Android?', a: 'Sí, y en el ordenador. Se abre en el navegador y se puede instalar en la pantalla de inicio del móvil.' },
-      { q: '¿Qué pasa con mi gestoría?', a: 'Puedes seguir con ella. Con el plan Completo entra con su propio acceso y se descarga los libros sin tener que pedirte nada.' },
+      { q: '¿Funciona en iPhone y Android?', a: 'Sí, y en el ordenador. Se abre en el navegador, sin instalar nada.' },
+      { q: '¿Qué pasa con mi gestoría?', a: 'Puedes seguir con ella. Le pasas los libros registro en el formato oficial de Hacienda, listos para cargar.' },
       { q: '¿Y si ya uso otro programa?', a: 'Te pasamos los datos del año: clientes, facturas y gastos, cuadrados con lo que ya has presentado a Hacienda.' },
-      { q: '¿Hay permanencia?', a: 'No. Te das de baja cuando quieras y te descargas todos tus datos, también los libros en formato de Hacienda.' },
+      { q: '¿Hay permanencia?', a: 'No. Te das de baja cuando quieras y te descargas los libros registro en formato de Hacienda.' },
       { q: '¿Qué pasa después de los 30 días de prueba?', a: 'Eliges un plan y sigues con todo lo que has puesto. Si no eliges ninguno, la cuenta queda parada y tus datos se guardan 60 días.' },
     ],
   },

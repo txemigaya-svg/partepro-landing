@@ -10,11 +10,13 @@ interface Props {
   pagina: Pagina
   titol: string
   descripcio: string
+  /** Pàgines que només existeixen en un idioma (el blog): la seva adreça, sense hreflang. */
+  cami?: string
 }
-const { idioma, pagina, titol, descripcio } = Astro.props
+const { idioma, pagina, titol, descripcio, cami } = Astro.props
 const t = textos(idioma)
 const site = Astro.site ?? new URL('https://partepro.com')
-const canonica = new URL(ruta(pagina, idioma), site).href
+const canonica = new URL(cami ?? ruta(pagina, idioma), site).href
 ---
 
 <!doctype html>
@@ -25,11 +27,11 @@ const canonica = new URL(ruta(pagina, idioma), site).href
     <title>{titol}</title>
     <meta name="description" content={descripcio} />
     <link rel="canonical" href={canonica} />
-    {IDIOMES.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(pagina, l), site).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(ruta(pagina, 'es'), site).href} />
+    {!cami && IDIOMES.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(pagina, l), site).href} />)}
+    {!cami && <link rel="alternate" hreflang="x-default" href={new URL(ruta(pagina, 'es'), site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1E3A6E" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={cami ? 'article' : 'website'} />
     <meta property="og:title" content={titol} />
     <meta property="og:description" content={descripcio} />
     <meta property="og:url" content={canonica} />

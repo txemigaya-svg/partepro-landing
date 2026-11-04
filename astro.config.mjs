@@ -10,4 +10,12 @@ export default defineConfig({
     locales: ['es', 'ca'],
     routing: { prefixDefaultLocale: false },
   },
+  // Adreces de la web antiga (abril de 2026) que ja no existeixen: que no donin error
+  redirects: {
+    '/funcionalidades': '/#passos',
+    '/electricistas': '/',
+    '/cobros': '/#passos',
+    '/empresa': '/precios/',
+    '/faq': '/#preguntes',
+  },
 })
