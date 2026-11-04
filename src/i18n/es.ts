@@ -92,14 +92,24 @@ export const es = {
 
   oficis: {
     titol: 'Hecho para oficios',
-    sub: 'Los partes de un electricista no son los de un pintor. Por eso cada uno apunta lo suyo.',
-    items: [
-      { t: 'Electricistas', d: 'Cambios de cuadro, averías urgentes, mantenimientos de comunidades.' },
-      { t: 'Fontaneros', d: 'Reparaciones, calentadores, instalaciones con varios días de obra.' },
-      { t: 'Climatización', d: 'Instalaciones, revisiones y mantenimientos periódicos.' },
-      { t: 'Reformas', d: 'Obras de varios días con las horas de cada jornada, el material y fotos de cada fase.' },
-    ],
+    sub: 'Elige tu oficio y cambia las horas o el material: el total se calcula solo, como en la app.',
     altres: '¿Otro oficio? Si haces partes y facturas, también te sirve.',
+    triar: 'Elige un oficio',
+    exemple: 'Ejemplo con precios inventados',
+    maObra: 'Mano de obra',
+    desplacament: 'Desplazamiento',
+    hores: 'horas',
+    menys: 'Menos',
+    mes: 'Más',
+    base: 'Base',
+    iva: 'IVA',
+    total: 'Total',
+    items: [
+      { t: 'Electricistas', feina: 'Cambio de cuadro eléctrico en una comunidad', preuHora: 38, despl: 15, hores: 3.5, materials: [{ a: 'Diferencial 40 A', q: 1, p: 42.6 }, { a: 'Magnetotérmico 16 A', q: 4, p: 12.4 }] },
+      { t: 'Fontaneros', feina: 'Cambio de calentador y reparación de una fuga', preuHora: 36, despl: 15, hores: 4, materials: [{ a: 'Calentador de gas 11 l', q: 1, p: 289 }, { a: 'Latiguillo inox', q: 2, p: 8.5 }] },
+      { t: 'Climatización', feina: 'Revisión anual de un equipo de aire', preuHora: 40, despl: 20, hores: 1.5, materials: [{ a: 'Filtro de aire', q: 2, p: 14.9 }, { a: 'Limpiador de batería', q: 1, p: 11.5 }] },
+      { t: 'Reformas', feina: 'Alicatado de un baño, varios días de obra', preuHora: 30, despl: 25, hores: 16, materials: [{ a: 'Azulejo (m²)', q: 18, p: 19.5 }, { a: 'Cemento cola (saco)', q: 6, p: 11.2 }] },
+    ],
   },
 
   comptabilitat: {

@@ -73,7 +73,7 @@ const t = textos(Astro.props.idioma).parte
     --vermell-imprès: #c8372d;
     position: relative;
     margin: 0;
-    width: min(100%, 27rem);
+    width: min(100%, 23.5rem);
     background-color: var(--carbo);
     background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgb(30 58 110 / 0.13) 31px 32px);
     background-position: 0 92px;
@@ -128,10 +128,10 @@ const t = textos(Astro.props.idioma).parte
   }
   dt {
     font-family: var(--f-xifra);
-    font-size: 0.68rem;
+    font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #7c7348;
+    color: #5f5730;
   }
   dd {
     margin: 0;
@@ -157,8 +157,8 @@ const t = textos(Astro.props.idioma).parte
   }
   .detall {
     font-family: var(--f-xifra);
-    font-size: 0.78rem;
-    color: #7c7348;
+    font-size: 0.8125rem;
+    color: #5f5730;
   }
   .import {
     font-family: var(--f-xifra);
@@ -196,25 +196,26 @@ const t = textos(Astro.props.idioma).parte
     display: block;
     margin-top: 0.3rem;
     font-family: var(--f-xifra);
-    font-size: 0.68rem;
+    font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #7c7348;
+    color: #5f5730;
   }
   /* El segell: l'única cosa verda del full */
   .segell {
     position: absolute;
-    right: 1.1rem;
-    bottom: 1.6rem;
+    right: 0.9rem;
+    bottom: 3.9rem;
     display: flex;
-    gap: 0.4rem;
-    padding: 0.45rem 0.75rem;
+    gap: 0.35rem;
+    padding: 0.35rem 0.6rem;
+    white-space: nowrap;
     border: 3px solid var(--verd-fosc);
     border-radius: 8px;
     font-family: var(--f-titol);
     font-stretch: 118%;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--verd-fosc);
@@ -309,8 +310,8 @@ const t = textos(Astro.props.idioma).parte
       display: none;
     }
     .segell {
-      bottom: 1.3rem;
-      font-size: 0.75rem;
+      bottom: 3.6rem;
+      font-size: 0.6875rem;
     }
   }
 </style>

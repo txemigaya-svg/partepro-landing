@@ -93,14 +93,24 @@ export const ca: Textos = {
 
   oficis: {
     titol: 'Fet per a oficis',
-    sub: 'Els partes d’un electricista no són els d’un pintor. Per això cadascú apunta el que és seu.',
-    items: [
-      { t: 'Electricistes', d: 'Canvis de quadre, avaries urgents, manteniments de comunitats.' },
-      { t: 'Lampistes', d: 'Reparacions, escalfadors, instal·lacions amb diversos dies d’obra.' },
-      { t: 'Climatització', d: 'Instal·lacions, revisions i manteniments periòdics.' },
-      { t: 'Reformes', d: 'Obres de diversos dies amb les hores de cada jornada, el material i fotos de cada fase.' },
-    ],
+    sub: 'Tria el teu ofici i canvia les hores o el material: el total es calcula sol, com a l’app.',
     altres: 'Un altre ofici? Si fas partes i factures, també et serveix.',
+    triar: 'Tria un ofici',
+    exemple: 'Exemple amb preus inventats',
+    maObra: 'Mà d’obra',
+    desplacament: 'Desplaçament',
+    hores: 'hores',
+    menys: 'Menys',
+    mes: 'Més',
+    base: 'Base',
+    iva: 'IVA',
+    total: 'Total',
+    items: [
+      { t: 'Electricistes', feina: 'Canvi de quadre elèctric en una comunitat', preuHora: 38, despl: 15, hores: 3.5, materials: [{ a: 'Diferencial 40 A', q: 1, p: 42.6 }, { a: 'Magnetotèrmic 16 A', q: 4, p: 12.4 }] },
+      { t: 'Lampistes', feina: 'Canvi d’escalfador i reparació d’una fuita', preuHora: 36, despl: 15, hores: 4, materials: [{ a: 'Escalfador de gas 11 l', q: 1, p: 289 }, { a: 'Flexo inox', q: 2, p: 8.5 }] },
+      { t: 'Climatització', feina: 'Revisió anual d’un equip d’aire', preuHora: 40, despl: 20, hores: 1.5, materials: [{ a: 'Filtre d’aire', q: 2, p: 14.9 }, { a: 'Netejador de bateria', q: 1, p: 11.5 }] },
+      { t: 'Reformes', feina: 'Enrajolat d’un bany, diversos dies d’obra', preuHora: 30, despl: 25, hores: 16, materials: [{ a: 'Rajola (m²)', q: 18, p: 19.5 }, { a: 'Ciment cola (sac)', q: 6, p: 11.2 }] },
+    ],
   },
 
   comptabilitat: {

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'
 import Faq from './Faq.astro'
 import FormDemo from './FormDemo.astro'
 import ParteAnimat from './ParteAnimat.astro'
+import ParteOfici from './ParteOfici.astro'
 import Preus from './Preus.astro'
 import VideoDemo from './VideoDemo.astro'
 import { textos } from '../i18n'
@@ -17,23 +18,29 @@ const t = textos(idioma)
 
 <Base idioma={idioma} pagina="inici" titol={t.meta.titolInici} descripcio={t.meta.descInici}>
   <section class="hero">
-    <div class="contenidor hero-graella">
-      <div class="hero-text">
-        <span class="pretitol">{t.hero.pretitol}</span>
-        <h1>
-          <span>{t.hero.titol1}</span>
-          <span>{t.hero.titol2}</span>
-          <span class="verd">{t.hero.titol3}</span>
-        </h1>
-        <p class="entradeta">{t.hero.sub}</p>
-        <div class="hero-accions">
-          <a href={ruta('demo', idioma)} class="boto boto-principal">{t.hero.cta}</a>
-          <a href={ruta('preus', idioma)} class="boto boto-secundari">{t.hero.cta2}</a>
+    <div class="contenidor">
+      <h1>
+        <span>{t.hero.titol1}</span>{' '}
+        <span>{t.hero.titol2}</span>
+        <span class="verd">{t.hero.titol3}</span>
+      </h1>
+      <div class="hero-graella">
+        <div class="hero-text">
+          <p class="pretitol">{t.hero.pretitol}</p>
+          <p class="entradeta">{t.hero.sub}</p>
+          <div class="hero-accions">
+            <a href={ruta('demo', idioma)} class="boto boto-principal">{t.hero.cta}</a>
+            <a href={ruta('preus', idioma)} class="boto boto-secundari">{t.hero.cta2}</a>
+          </div>
+          <p class="hero-nota">{t.hero.nota}</p>
         </div>
-        <p class="hero-nota xifra">{t.hero.nota}</p>
-      </div>
-      <div class="hero-parte">
-        <ParteAnimat idioma={idioma} />
+        <div class="hero-parte">
+          <ParteAnimat idioma={idioma} />
+        </div>
+        <div class="video-partes">
+          <VideoDemo src="/video/partes.mp4" poster="/video/partes.jpg" amplada={390} alcada={844} format="mobil" descripcio={t.videos.partes} />
+          <p class="video-nota">{t.videos.nota}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -42,21 +49,15 @@ const t = textos(idioma)
     <div class="contenidor">
       <h2>{t.passos.titol}</h2>
       <p class="entradeta">{t.passos.sub}</p>
-      <div class="passos-graella">
-        <ol class="passos">
-          {t.passos.items.map((p, i) => (
-            <li>
-              <span class="pas-num xifra">{i + 1}</span>
-              <h3>{p.t}</h3>
-              <p>{p.d}</p>
-            </li>
-          ))}
-        </ol>
-        <div class="video-partes">
-          <VideoDemo src="/video/partes.mp4" poster="/video/partes.jpg" amplada={390} alcada={844} format="mobil" descripcio={t.videos.partes} />
-          <p class="video-nota">{t.videos.nota}</p>
-        </div>
-      </div>
+      <ol class="passos">
+        {t.passos.items.map((p, i) => (
+          <li>
+            <span class="pas-num xifra">{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -79,18 +80,13 @@ const t = textos(idioma)
   </section>
 
   <section class="seccio oficis-seccio">
-    <div class="contenidor">
-      <h2>{t.oficis.titol}</h2>
-      <p class="entradeta">{t.oficis.sub}</p>
-      <ul class="oficis">
-        {t.oficis.items.map((o) => (
-          <li>
-            <h3>{o.t}</h3>
-            <p>{o.d}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="altres">{t.oficis.altres}</p>
+    <div class="contenidor oficis-graella">
+      <div>
+        <h2>{t.oficis.titol}</h2>
+        <p class="entradeta">{t.oficis.sub}</p>
+        <p class="altres">{t.oficis.altres}</p>
+      </div>
+      <ParteOfici idioma={idioma} />
     </div>
   </section>
 
@@ -148,62 +144,63 @@ const t = textos(idioma)
 <style>
   /* ---------- Portada ---------- */
   .hero {
-    padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(4rem, 8vw, 7rem);
     overflow: hidden;
+  }
+  /* Dues línies a l'ordinador: la mida surt de l'amplada, perquè la primera frase hi càpiga just */
+  h1 {
+    font-size: clamp(2.6rem, calc((100vw - 4rem) / 16.4), 4.25rem);
+    font-stretch: 116%;
+    line-height: 1;
+  }
+  .verd {
+    display: block;
+    margin-top: 0.08em;
+    color: var(--verd-fosc);
   }
   .hero-graella {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
+    grid-template-columns: 1fr 23.5rem 15rem;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
   }
-  h1 {
-    display: grid;
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
-    font-stretch: 116%;
-    line-height: 0.98;
-  }
-  .verd {
-    margin-top: 0.12em;
-    color: var(--verd-fosc);
+  .hero .pretitol {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: var(--tinta);
   }
   .hero .entradeta {
-    margin-top: 1.6rem;
+    margin-top: 0.75rem;
   }
   .hero-accions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
   .hero-nota {
-    margin-top: 1.1rem;
-    font-size: 0.82rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
     color: var(--suau);
   }
   .hero-parte {
     display: flex;
     justify-content: center;
-  }
-
-  /* ---------- Del parte al cobrament: és una seqüència, per això va numerada ---------- */
-  .passos-graella {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
-    margin-top: 3rem;
+    padding-top: 1.25rem;
   }
   .video-partes {
     display: grid;
     justify-items: center;
   }
+
+  /* ---------- Del parte al cobrament: és una seqüència, per això va numerada ---------- */
   .video-compta {
     margin-top: 3rem;
   }
   .video-nota {
     margin-top: 0.75rem;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     color: var(--suau);
     text-align: center;
   }
@@ -212,10 +209,9 @@ const t = textos(idioma)
   }
   .passos {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 2.5rem;
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
-    margin: 0;
+    margin: 3rem 0 0;
     padding: 0;
     list-style: none;
     counter-reset: pas;
@@ -234,7 +230,7 @@ const t = textos(idioma)
     border-radius: 50%;
     background: var(--tinta);
     color: var(--blanc);
-    font-size: 0.95rem;
+    font-size: 1.0625rem;
   }
   .passos li:last-child .pas-num {
     background: var(--verd);
@@ -259,14 +255,12 @@ const t = textos(idioma)
     gap: 2rem;
     padding: 1.1rem 0;
     border-bottom: 1px solid var(--linia);
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
   }
   .cap-fila {
     padding-top: 0;
-    font-family: var(--f-xifra);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 600;
     color: var(--suau);
     border-bottom: 2px solid var(--tinta);
   }
@@ -293,27 +287,12 @@ const t = textos(idioma)
     transform: rotate(-45deg);
   }
 
-  /* ---------- Oficis ---------- */
-  .oficis {
+  /* ---------- Oficis: el parte d'exemple es pot tocar ---------- */
+  .oficis-graella {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .oficis li {
-    padding: 1.5rem;
-    border: 1px solid var(--linia);
-    border-radius: var(--radi);
-    background: var(--blanc);
-  }
-  .oficis h3 {
-    font-size: 1.3rem;
-  }
-  .oficis p {
-    margin-top: 0.6rem;
-    color: var(--suau);
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
   }
   .altres {
     margin-top: 1.5rem;
@@ -403,21 +382,39 @@ const t = textos(idioma)
     transform: rotate(-45deg);
   }
 
+  @media (max-width: 1180px) {
+    .hero-graella {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+    }
+    .hero-text {
+      grid-column: 1 / -1;
+    }
+  }
   @media (max-width: 960px) {
-    .passos-graella,
-    .hero-graella,
+    /* Tres línies, sempre senceres: la mida s'ajusta a la frase més llarga */
+    h1 {
+      font-size: clamp(1.8rem, 9.2vw, 3.75rem);
+    }
+    h1 span {
+      display: block;
+      white-space: nowrap;
+    }
     .preguntes-graella,
-    .demo-graella {
+    .demo-graella,
+    .oficis-graella {
       grid-template-columns: 1fr;
     }
-    .passos,
-    .oficis {
+    .passos {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .hero-graella {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 600px) {
     .passos,
-    .oficis,
     .compta-llista {
       grid-template-columns: 1fr;
     }

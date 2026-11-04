@@ -17,7 +17,7 @@
   --carbo: #fff3b8;
   --carbo-linia: #e7d68a;
   --grafit: #26344f;
-  --suau: #56667c;
+  --suau: #46566c;
   --linia: #dbe2ed;
   --linia-forta: #b9c6d9;
 
@@ -79,7 +79,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-stretch: 105%;
   font-weight: 700;
   line-height: 1.2;
@@ -103,20 +103,16 @@ p {
 }
 
 .pretitol {
-  display: inline-block;
+  display: block;
   margin-bottom: 1rem;
-  font-family: var(--f-xifra);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--suau);
 }
 
 .entradeta {
   max-width: 38rem;
   margin-top: 1rem;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   color: var(--suau);
 }
 
@@ -131,7 +127,7 @@ p {
   border: 2px solid transparent;
   border-radius: 999px;
   font-family: var(--f-text);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -167,8 +163,8 @@ p {
   border-radius: 6px;
 }
 
+/* Xifres: la lletra de text amb números alineats. La monoespaiada només la porta el parte, que imita un imprès */
 .xifra {
-  font-family: var(--f-xifra);
   font-variant-numeric: tabular-nums;
 }
 
