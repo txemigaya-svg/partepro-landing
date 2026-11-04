@@ -72,6 +72,12 @@ export const ca: Textos = {
     ],
   },
 
+  videos: {
+    partes: 'Vídeo d’un minut: un electricista fa un parte al mòbil, el client el firma amb el dit, en surt el PDF i la factura.',
+    comptabilitat: 'Vídeo de 50 segons: la IA llegeix la factura d’un proveïdor, l’extracte del banc es quadra amb les factures, i els models 303, 130 i 349 surten calculats.',
+    nota: 'Gravat a la demo, amb dades inventades. L’app també és en català.',
+  },
+
   abans: {
     titol: 'El que deixes de fer',
     abansTitol: 'Ara',

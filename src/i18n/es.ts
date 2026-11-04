@@ -71,6 +71,12 @@ export const es = {
     ],
   },
 
+  videos: {
+    partes: 'Vídeo de un minuto: un electricista hace un parte en el móvil, el cliente lo firma con el dedo, sale el PDF y la factura.',
+    comptabilitat: 'Vídeo de 50 segundos: la IA lee la factura de un proveedor, el extracto del banco se cuadra con las facturas, y los modelos 303, 130 y 349 salen calculados.',
+    nota: 'Grabado en la demo, con datos inventados.',
+  },
+
   abans: {
     titol: 'Lo que dejas de hacer',
     abansTitol: 'Ahora',

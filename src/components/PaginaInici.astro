@@ -4,6 +4,7 @@ import Faq from './Faq.astro'
 import FormDemo from './FormDemo.astro'
 import ParteAnimat from './ParteAnimat.astro'
 import Preus from './Preus.astro'
+import VideoDemo from './VideoDemo.astro'
 import { textos } from '../i18n'
 import { ruta, type Idioma } from '../i18n/rutes'
 
@@ -41,15 +42,21 @@ const t = textos(idioma)
     <div class="contenidor">
       <h2>{t.passos.titol}</h2>
       <p class="entradeta">{t.passos.sub}</p>
-      <ol class="passos">
-        {t.passos.items.map((p, i) => (
-          <li>
-            <span class="pas-num xifra">{i + 1}</span>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="passos-graella">
+        <ol class="passos">
+          {t.passos.items.map((p, i) => (
+            <li>
+              <span class="pas-num xifra">{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="video-partes">
+          <VideoDemo src="/video/partes.mp4" poster="/video/partes.jpg" amplada={390} alcada={844} format="mobil" descripcio={t.videos.partes} />
+          <p class="video-nota">{t.videos.nota}</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -100,6 +107,10 @@ const t = textos(idioma)
           </li>
         ))}
       </ul>
+      <div class="video-compta">
+        <VideoDemo src="/video/comptabilitat.mp4" poster="/video/comptabilitat.jpg" amplada={1280} alcada={720} format="ordinador" descripcio={t.videos.comptabilitat} />
+        <p class="video-nota">{t.videos.nota}</p>
+      </div>
     </div>
   </section>
 
@@ -176,11 +187,35 @@ const t = textos(idioma)
   }
 
   /* ---------- Del parte al cobrament: és una seqüència, per això va numerada ---------- */
+  .passos-graella {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .video-partes {
+    display: grid;
+    justify-items: center;
+  }
+  .video-compta {
+    margin-top: 3rem;
+  }
+  .video-nota {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--suau);
+    text-align: center;
+  }
+  .compta .video-nota {
+    color: #b9c8e2;
+  }
   .passos {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.5rem;
     gap: 1.5rem;
-    margin: 3rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: pas;
@@ -369,6 +404,7 @@ const t = textos(idioma)
   }
 
   @media (max-width: 960px) {
+    .passos-graella,
     .hero-graella,
     .preguntes-graella,
     .demo-graella {

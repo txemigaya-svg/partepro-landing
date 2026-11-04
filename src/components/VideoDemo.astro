@@ -1,0 +1,91 @@
+---
+/**
+ * Vídeo de demostració de l'app (gravat a la demo amb dades inventades).
+ * Sense so: es reprodueix sol quan es veu a la pantalla, i no ho fa si l'usuari ha demanat menys moviment.
+ * preload="none": no es baixa res fins que s'acosta a la pantalla.
+ */
+interface Props {
+  src: string
+  poster: string
+  amplada: number
+  alcada: number
+  format: 'mobil' | 'ordinador'
+  descripcio: string
+}
+const { src, poster, amplada, alcada, format, descripcio } = Astro.props
+---
+
+<figure class:list={['video', format]}>
+  <video
+    src={src}
+    poster={poster}
+    width={amplada}
+    height={alcada}
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+    aria-label={descripcio}
+    data-video-demo
+  ></video>
+</figure>
+
+<script>
+  const menysMoviment = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-video-demo]')
+  if (!menysMoviment && 'IntersectionObserver' in window) {
+    const observador = new IntersectionObserver(
+      (entrades) => {
+        for (const e of entrades) {
+          const v = e.target as HTMLVideoElement
+          if (e.isIntersecting) v.play().catch(() => {})
+          else v.pause()
+        }
+      },
+      { threshold: 0.5 }
+    )
+    videos.forEach((v) => observador.observe(v))
+  }
+</script>
+
+<style>
+  .video {
+    margin: 0;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--paper);
+  }
+  /* Mòbil: marc de telèfon */
+  .mobil {
+    width: min(100%, 300px);
+    padding: 10px;
+    border-radius: 36px;
+    background: var(--tinta-fosc);
+    box-shadow: 0 24px 50px -20px rgb(19 42 82 / 0.45);
+  }
+  .mobil video {
+    border-radius: 27px;
+  }
+  /* Ordinador: finestra amb barra */
+  .ordinador {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radi);
+    background: #0e1f3d;
+    box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.55);
+  }
+  .ordinador::before {
+    content: '';
+    display: block;
+    height: 26px;
+    background:
+      radial-gradient(circle at 16px 13px, #ff5f57 5px, transparent 6px),
+      radial-gradient(circle at 34px 13px, #febc2e 5px, transparent 6px),
+      radial-gradient(circle at 52px 13px, #28c840 5px, transparent 6px),
+      #0e1f3d;
+  }
+</style>
