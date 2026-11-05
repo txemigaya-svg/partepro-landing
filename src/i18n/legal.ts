@@ -4,7 +4,7 @@ type Titular = { nom: string; nif: string; adreca: string; poblacio: string; ema
 type Seccio = { titol: string; text: string }
 export type DocLegal = 'avisLegal' | 'privacitat' | 'cookies' | 'condicions'
 
-export const DATA_LEGAL = '25/10/2026'
+export const DATA_LEGAL = '05/11/2026'
 
 /**
  * Textos legals de la web (LSSI, RGPD) i del servei. Els de l'app són a l'app de comptabilitat
@@ -15,8 +15,8 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
   const adreca = r.adreca ? `${r.adreca}, ${r.poblacio}` : `[${pendent}], ${r.poblacio}`
   const proveidors =
     idioma === 'ca'
-      ? 'Supabase (base de dades i autenticació, servidors a Irlanda), Vercel (allotjament de la web i de l’app, a Dublín), Anthropic (lectura de justificants amb IA, sense entrenar models amb les teves dades), Resend (enviament de correus) i Stripe (cobrament de les subscripcions). Tots tenen contracte d’encarregat del tractament i, quan hi ha transferències fora de la UE, clàusules contractuals tipus o el Marc de Privadesa de Dades UE-EUA.'
-      : 'Supabase (base de datos y autenticación, servidores en Irlanda), Vercel (alojamiento de la web y de la app, en Dublín), Anthropic (lectura de justificantes con IA, sin entrenar modelos con tus datos), Resend (envío de correos) y Stripe (cobro de las suscripciones). Todos tienen contrato de encargado del tratamiento y, cuando hay transferencias fuera de la UE, cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.'
+      ? 'Supabase (base de dades i autenticació, servidors a Irlanda), Vercel (allotjament de la web i de l’app, a Dublín), Anthropic (lectura de justificants amb IA, sense entrenar models amb les teves dades), Resend (enviament de correus), DonDominio (bústies de correu de partepro.com, on arriben les sol·licituds de demo) i Stripe (cobrament amb targeta, si tries aquesta forma de pagament). Tots tenen contracte d’encarregat del tractament i, quan hi ha transferències fora de la UE, clàusules contractuals tipus o el Marc de Privadesa de Dades UE-EUA.'
+      : 'Supabase (base de datos y autenticación, servidores en Irlanda), Vercel (alojamiento de la web y de la app, en Dublín), Anthropic (lectura de justificantes con IA, sin entrenar modelos con tus datos), Resend (envío de correos), DonDominio (buzones de correo de partepro.com, donde llegan las solicitudes de demo) y Stripe (cobro con tarjeta, si eliges esta forma de pago). Todos tienen contrato de encargado del tratamiento y, cuando hay transferencias fuera de la UE, cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.'
 
   if (idioma === 'ca') {
     return {
@@ -42,7 +42,7 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
       condicions: [
         { titol: 'Servei', text: 'PartePro és un programa en línia per fer partes de treball, pressupostos i factures, controlar els cobraments i, segons el pla, portar la comptabilitat i preparar els impostos d’autònoms.' },
         { titol: 'Prova i plans', text: 'Pots provar el pla Complet 30 dies sense targeta. Després tries un pla (PartePro, Comptabilitat Essencial o Complet), amb pagament mensual o anual. Si no en tries cap, el compte queda aturat i les dades es guarden 60 dies perquè les puguis descarregar.' },
-        { titol: 'Pagament i baixa', text: 'El cobrament es fa amb Stripe. Sense permanència: et pots donar de baixa quan vulguis i el servei continua fins al final del període pagat. Els canvis de pla s’apliquen al període següent. Tots els preus són sense IVA.' },
+        { titol: 'Pagament i baixa', text: 'El pagament es fa per transferència, domiciliació o targeta, segons el que acordem. Sense permanència: et pots donar de baixa quan vulguis i el servei continua fins al final del període pagat. Els canvis de pla s’apliquen al període següent. Tots els preus són sense IVA.' },
         { titol: 'Responsabilitat fiscal', text: 'L’app calcula i proposa; tu ets responsable de revisar les dades i de les declaracions que presentis. No substitueix l’assessorament d’una gestoria o d’un assessor fiscal.' },
         { titol: 'Compte i seguretat', text: 'Has de mantenir la contrasenya en secret i avisar-nos de qualsevol accés no autoritzat.' },
         { titol: 'Dades de tercers', text: 'Per a les dades personals de tercers que hi introdueixis, actuem com a encarregats del tractament (article 28 del RGPD): només les tractem per prestar-te el servei, amb mesures de seguretat adequades i els proveïdors indicats a la política de privacitat, i te les retornem o les esborrem quan acabi.' },
@@ -74,7 +74,7 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
     condicions: [
       { titol: 'Servicio', text: 'PartePro es un programa en línea para hacer partes de trabajo, presupuestos y facturas, controlar los cobros y, según el plan, llevar la contabilidad y preparar los impuestos de autónomos.' },
       { titol: 'Prueba y planes', text: 'Puedes probar el plan Completo 30 días sin tarjeta. Después eliges un plan (PartePro, Contabilidad Esencial o Completo), con pago mensual o anual. Si no eliges ninguno, la cuenta queda parada y los datos se guardan 60 días para que puedas descargarlos.' },
-      { titol: 'Pago y baja', text: 'El cobro se hace con Stripe. Sin permanencia: puedes darte de baja cuando quieras y el servicio sigue hasta el final del periodo pagado. Los cambios de plan se aplican al periodo siguiente. Todos los precios son sin IVA.' },
+      { titol: 'Pago y baja', text: 'El pago se hace por transferencia, domiciliación o tarjeta, según lo que acordemos. Sin permanencia: puedes darte de baja cuando quieras y el servicio sigue hasta el final del periodo pagado. Los cambios de plan se aplican al periodo siguiente. Todos los precios son sin IVA.' },
       { titol: 'Responsabilidad fiscal', text: 'La app calcula y propone; tú eres responsable de revisar los datos y de las declaraciones que presentes. No sustituye el asesoramiento de una gestoría o asesor fiscal.' },
       { titol: 'Cuenta y seguridad', text: 'Debes mantener la contraseña en secreto y avisarnos de cualquier acceso no autorizado.' },
       { titol: 'Datos de terceros', text: 'Para los datos personales de terceros que introduzcas, actuamos como encargados del tratamiento (artículo 28 del RGPD): solo los tratamos para prestarte el servicio, con medidas de seguridad adecuadas y los proveedores indicados en la política de privacidad, y te los devolvemos o los borramos al terminar.' },
