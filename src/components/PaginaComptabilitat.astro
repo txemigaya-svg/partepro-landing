@@ -1,0 +1,1208 @@
+---
+/**
+ * Pàgina de la comptabilitat (/contabilidad/, /ca/comptabilitat/): per a qualsevol autònom, sigui o no d'ofici.
+ * Tot és visual i fet amb HTML i CSS: la factura que llegeix la IA, la pantalla dels models, el banc i el calendari.
+ */
+import Base from '../layouts/Base.astro'
+import FormDemo from './FormDemo.astro'
+import VideoDemo from './VideoDemo.astro'
+import { PREUS, eur } from '../config'
+import { textos } from '../i18n'
+import { ruta, type Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const tt = textos(idioma)
+const t = tt.pagCompta
+const f = t.factura
+const m = t.models
+const articleLlei = '/blog/iva-autonomos-85000-euros-decreto-2026/'
+---
+
+<Base idioma={idioma} pagina="comptabilitat" titol={t.titol} descripcio={t.desc}>
+  <!-- ---------- Portada: la factura que llegeix la IA ---------- -->
+  <section class="hero">
+    <div class="contenidor hero-graella">
+      <div class="hero-text">
+        <p class="pretitol">{t.hero.pretitol}</p>
+        <h1>
+          <span>{t.hero.titol1}</span>
+          <span>{t.hero.titol2}</span>
+          <span class="verd">{t.hero.titol3}</span>
+        </h1>
+        <p class="entradeta">{t.hero.sub}</p>
+        <div class="accions">
+          <a href="#demo" class="boto boto-principal">{t.hero.cta}</a>
+          <a href={ruta('preus', idioma)} class="boto boto-secundari">{t.hero.cta2}</a>
+        </div>
+        <p class="nota">{t.hero.nota}</p>
+      </div>
+
+      <figure class="escena" role="img" aria-label={f.descr}>
+        <div class="full" aria-hidden="true">
+          <div class="full-cap">
+            <span class="full-titol">{f.titol}</span>
+            <span class="full-num">{f.num}</span>
+          </div>
+          <p class="full-prov">{f.proveidor}</p>
+          <ul class="full-linies">
+            {f.linies.map((l) => (
+              <li>
+                <span>{l}</span>
+                <span class="barra"></span>
+              </li>
+            ))}
+          </ul>
+          <div class="full-total">
+            <span></span>
+            <span class="xifra">378,00 €</span>
+          </div>
+          <span class="escaner"></span>
+        </div>
+
+        <div class="lectura" aria-hidden="true">
+          <p class="lectura-cap">
+            <span class="espurna">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="currentColor"></path></svg>
+            </span>
+            <span class="estat-lectura">
+              <span class="llegint">{f.llegint}</span>
+              <span class="llegida">{f.llegida}</span>
+            </span>
+          </p>
+          <dl>
+            {f.camps.map((c, i) => (
+              <div class={`camp c${i + 1}`}>
+                <dt>{c.a}</dt>
+                <dd class="xifra">{c.b}</dd>
+              </div>
+            ))}
+          </dl>
+          <span class="segell">✓ {f.segell}</span>
+        </div>
+        <figcaption>{f.exemple}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ---------- Quatre passos amb icona ---------- -->
+  <section class="seccio passos-seccio">
+    <div class="contenidor">
+      <h2 class="anim">{t.passos.titol}</h2>
+      <p class="entradeta anim">{t.passos.sub}</p>
+      <ol class="passos">
+        {t.passos.items.map((p, i) => (
+          <li class="anim" style={`--retard:${i * 120}ms`}>
+            <span class="icona" aria-hidden="true">
+              {i === 0 && (
+                <svg viewBox="0 0 48 48"><path d="M13 5h16l8 8v30H13z" /><path d="M29 5v8h8" /><path d="M18 22h14M18 28h14M18 34h9" /></svg>
+              )}
+              {i === 1 && (
+                <svg viewBox="0 0 48 48"><path d="M24 6l3.6 10.4L38 20l-10.4 3.6L24 34l-3.6-10.4L10 20l10.4-3.6z" /><path d="M37 31l1.5 4.5L43 37l-4.5 1.5L37 43l-1.5-4.5L31 37l4.5-1.5z" /></svg>
+              )}
+              {i === 2 && (
+                <svg viewBox="0 0 48 48"><path d="M6 18L24 7l18 11" /><path d="M9 18h30" /><path d="M12 22v14M20 22v14M28 22v14M36 22v14" /><path d="M7 41h34" /></svg>
+              )}
+              {i === 3 && (
+                <svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="37" rx="3" /><path d="M16 15h16M16 21h16" /><path d="M17 31l5 5 9-10" /></svg>
+              )}
+            </span>
+            <span class="pas-num xifra">{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ---------- La pantalla dels impostos ---------- -->
+  <section class="seccio models-seccio">
+    <div class="contenidor">
+      <span class="pretitol anim">{m.pretitol}</span>
+      <h2 class="anim">{m.titol}</h2>
+      <p class="entradeta anim">{m.sub}</p>
+
+      <figure class="finestra anim" role="img" aria-label={m.exemple}>
+        <div class="finestra-barra" aria-hidden="true">
+          <span class="punts-finestra"><i></i><i></i><i></i></span>
+          <span class="finestra-titol">{m.finestra}</span>
+          <span class="compte">
+            <strong>{m.queden}</strong>
+            <span>{m.termini}</span>
+          </span>
+        </div>
+        <div class="finestra-cos" aria-hidden="true">
+          <div class="model">
+            <h3>{m.m303}</h3>
+            <table>
+              <tbody>
+                {m.files303.map((r) => (
+                  <tr>
+                    <td>{r.a}</td>
+                    <td class="xifra">{r.b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="resultat">
+              <span>{m.resultat303.a}</span>
+              <strong class="xifra">{m.resultat303.b}</strong>
+            </p>
+          </div>
+          <div class="model">
+            <h3>{m.m130}</h3>
+            <table>
+              <tbody>
+                {m.files130.map((r) => (
+                  <tr>
+                    <td>{r.a}</td>
+                    <td class="xifra">{r.b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="resultat">
+              <span>{m.resultat130.a}</span>
+              <strong class="xifra">{m.resultat130.b}</strong>
+            </p>
+          </div>
+          <div class="grafica">
+            <h3>{m.grafica}</h3>
+            <div class="barres">
+              {m.trimestres.map((q, i) => (
+                <div class="grup" style={`--retard:${i * 110}ms`}>
+                  <span class="b ing" style={`--h:${q.i}%`}></span>
+                  <span class="b des" style={`--h:${q.d}%`}></span>
+                  <span class="eix xifra">{q.t}</span>
+                </div>
+              ))}
+            </div>
+            <p class="llegenda">
+              <span><i class="ing"></i>{m.ingressos}</span>
+              <span><i class="des"></i>{m.despeses}</span>
+            </p>
+          </div>
+        </div>
+        <figcaption>{m.exemple}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ---------- El banc ---------- -->
+  <section class="seccio banc-seccio">
+    <div class="contenidor banc-graella">
+      <div>
+        <span class="pretitol anim">{t.banc.pretitol}</span>
+        <h2 class="anim">{t.banc.titol}</h2>
+        <p class="entradeta anim">{t.banc.sub}</p>
+      </div>
+      <ul class="moviments" aria-label={t.banc.titol}>
+        {t.banc.moviments.map((mv, i) => (
+          <li class:list={['anim', { pendent: !mv.amb }]} style={`--retard:${i * 140}ms`}>
+            <span class="mv-data xifra">{mv.data}</span>
+            <span class="mv-concepte">{mv.concepte}</span>
+            <span class:list={['mv-import', 'xifra', { positiu: mv.import.startsWith('+') }]}>{mv.import}</span>
+            <span class="mv-amb">
+              {mv.amb ? (
+                <>
+                  <span class="estat ok">✓ {t.banc.quadrat}</span>
+                  <span class="lligat">{mv.amb}</span>
+                </>
+              ) : (
+                <span class="estat falta">! {t.banc.pendent}</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------- Calendari fiscal ---------- -->
+  <section class="seccio calendari-seccio">
+    <div class="contenidor">
+      <span class="pretitol anim">{t.calendari.pretitol}</span>
+      <h2 class="anim">{t.calendari.titol}</h2>
+      <p class="entradeta anim">{t.calendari.sub}</p>
+      <ol class="calendari">
+        {t.calendari.items.map((c, i) => (
+          <li class="anim" style={`--retard:${i * 120}ms`}>
+            <span class="node xifra">{c.t}</span>
+            <strong>{c.d}</strong>
+            <span class="xifra">{t.calendari.models}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ---------- Al dia amb la llei ---------- -->
+  <section class="llei-seccio">
+    <div class="contenidor">
+      <a href={articleLlei} class="llei anim">
+        <span class="llei-etiqueta">{t.llei.etiqueta}</span>
+        <span class="llei-text">
+          <strong>{t.llei.titol}</strong>
+          <span>{t.llei.text}</span>
+        </span>
+        <span class="llei-enllac">{t.llei.enllac} →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ---------- Vídeo ---------- -->
+  <section class="seccio video-seccio">
+    <div class="contenidor">
+      <h2 class="anim">{t.video.titol}</h2>
+      <div class="video anim">
+        <VideoDemo src="/video/comptabilitat.mp4" poster="/video/comptabilitat.jpg" amplada={1280} alcada={720} format="ordinador" descripcio={tt.videos.comptabilitat} />
+        <p class="video-nota">{tt.videos.nota}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Per a qui ---------- -->
+  <section class="seccio">
+    <div class="contenidor">
+      <h2 class="anim">{t.perQui.titol}</h2>
+      <div class="perqui">
+        {t.perQui.items.map((p, i) => {
+          const preu = PREUS[p.pla as 'essencial' | 'complet']
+          return (
+            <article class:list={['opcio', 'anim', { destacada: p.pla === 'complet' }]} style={`--retard:${i * 120}ms`}>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+              <p class="opcio-preu">
+                <span class="pla">{p.boto}</span>
+                <span>
+                  {t.perQui.desDe} <strong class="xifra">{eur(preu.anual)}</strong>
+                  {t.perQui.perMes}
+                </span>
+              </p>
+            </article>
+          )
+        })}
+      </div>
+      <p class="gestoria anim">{t.perQui.gestoria}</p>
+      <p class="anim veure-preus">
+        <a href={ruta('preus', idioma)} class="boto boto-secundari">{t.hero.cta2}</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- Demo ---------- -->
+  <section class="seccio demo" id="demo">
+    <div class="contenidor demo-graella">
+      <div>
+        <h2>{tt.demoBloc.titol}</h2>
+        <p class="entradeta">{tt.demoBloc.sub}</p>
+        <ul class="punts">
+          {tt.demoBloc.puntos.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <FormDemo idioma={idioma} fosc />
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Els blocs apareixen quan entren a la pantalla. Sense JavaScript o sense moviment, es veuen d'entrada.
+  const arrel = document.documentElement
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    arrel.classList.add('anim-ok')
+    const obs = new IntersectionObserver(
+      (entrades) => {
+        for (const e of entrades) {
+          if (e.isIntersecting) {
+            e.target.classList.add('vist')
+            obs.unobserve(e.target)
+          }
+        }
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+    )
+    document.querySelectorAll('.anim').forEach((el) => obs.observe(el))
+  }
+</script>
+
+<style>
+  /* ---------- Aparició en fer scroll ---------- */
+  :global(.anim-ok) .anim {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s ease var(--retard, 0ms),
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) var(--retard, 0ms);
+  }
+  :global(.anim-ok) .anim.vist {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Portada ---------- */
+  .hero {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 8vw, 6.5rem);
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .hero-graella {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hero .pretitol {
+    color: var(--verd-fosc);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.25rem);
+    font-stretch: 116%;
+    line-height: 1.02;
+  }
+  h1 span {
+    display: block;
+  }
+  .verd {
+    color: var(--verd-fosc);
+  }
+  .accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+
+  /* La factura i la lectura de la IA */
+  .escena {
+    position: relative;
+    margin: 0;
+    min-height: 27rem;
+  }
+  .full {
+    position: relative;
+    width: min(100%, 21rem);
+    padding: 1.4rem 1.5rem 1.6rem;
+    overflow: hidden;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-radius: 10px;
+    box-shadow: 0 24px 50px -24px rgb(19 42 82 / 0.45);
+    transform: rotate(-2deg);
+  }
+  .full-cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--tinta);
+  }
+  .full-titol {
+    font-family: var(--f-titol);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--tinta);
+  }
+  .full-num {
+    font-family: var(--f-xifra);
+    font-size: 0.78rem;
+    color: var(--suau);
+  }
+  .full-prov {
+    margin-top: 0.8rem;
+    font-weight: 700;
+    color: var(--grafit);
+  }
+  .full-linies {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  .full-linies li {
+    display: grid;
+    grid-template-columns: 1fr 3.5rem;
+    gap: 1rem;
+    align-items: center;
+  }
+  .barra {
+    height: 0.5rem;
+    border-radius: 99px;
+    background: var(--linia);
+  }
+  .full-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.7rem;
+    border-top: 2px solid var(--tinta);
+    font-family: var(--f-xifra);
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  /* La línia verda que escaneja el full */
+  .escaner {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3rem;
+    background: linear-gradient(to bottom, transparent, rgb(46 204 113 / 0.28) 85%, var(--verd) 100%);
+    opacity: 0;
+    animation: escanejar 1.6s 0.4s ease-in-out 2 both;
+  }
+  .lectura {
+    position: absolute;
+    right: 0;
+    bottom: 1.5rem;
+    width: min(88%, 19rem);
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--tinta);
+    color: var(--blanc);
+    border-radius: var(--radi);
+    box-shadow: 0 28px 60px -22px rgb(19 42 82 / 0.7);
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    animation: apareixer 0.5s 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+  }
+  .lectura-cap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--verd);
+  }
+  .espurna svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    display: block;
+    animation: girar 2s 1.2s ease-in-out 2;
+  }
+  .estat-lectura {
+    display: grid;
+  }
+  .estat-lectura > span {
+    grid-area: 1 / 1;
+  }
+  .lectura dl {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+  }
+  .camp {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    opacity: 0;
+    animation: escriure 0.35s ease-out forwards;
+  }
+  .camp:last-child {
+    border-bottom: 0;
+    font-weight: 700;
+  }
+  dt {
+    font-family: var(--f-xifra);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9fb2d1;
+  }
+  dd {
+    margin: 0;
+    font-size: 0.92rem;
+    text-align: right;
+  }
+  .c1 { animation-delay: 1.7s; }
+  .c2 { animation-delay: 2s; }
+  .c3 { animation-delay: 2.3s; }
+  .c4 { animation-delay: 2.6s; }
+  .c5 { animation-delay: 2.9s; }
+  .segell {
+    position: absolute;
+    top: -0.9rem;
+    right: 1rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 99px;
+    background: var(--verd);
+    color: var(--tinta-fosc);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: scale(1.5) rotate(-6deg);
+    animation: segellar 0.35s 3.4s cubic-bezier(0.2, 1.4, 0.5, 1) forwards;
+  }
+  .escena figcaption {
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    font-size: 0.8rem;
+    color: var(--suau);
+  }
+  /* Quan acaba de llegir, el text canvia */
+  .llegint {
+    animation: fosa 0.25s 3.4s forwards;
+  }
+  .llegida {
+    opacity: 0;
+    animation: apareixer 0.25s 3.4s forwards;
+  }
+
+  @keyframes escanejar {
+    0% { opacity: 0; transform: translateY(-3rem); }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(22rem); }
+  }
+  @keyframes apareixer {
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes escriure {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes segellar {
+    to { opacity: 1; transform: rotate(-6deg); }
+  }
+  @keyframes girar {
+    50% { transform: rotate(180deg) scale(1.2); }
+  }
+  @keyframes fosa {
+    to { opacity: 0; }
+  }
+
+  /* ---------- Passos ---------- */
+  .passos-seccio {
+    background: var(--blanc);
+    border-block: 1px solid var(--linia);
+  }
+  .passos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* La línia que uneix els passos */
+  .passos::before {
+    content: '';
+    position: absolute;
+    top: 2.25rem;
+    left: 2.25rem;
+    right: 12%;
+    border-top: 2px dashed var(--linia-forta);
+  }
+  .passos li {
+    position: relative;
+  }
+  .icona {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1px solid var(--linia);
+    color: var(--tinta);
+  }
+  .passos li:nth-child(2) .icona {
+    background: rgb(46 204 113 / 0.12);
+    border-color: rgb(46 204 113 / 0.35);
+    color: var(--verd-fosc);
+  }
+  .passos li:last-child .icona {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--verd);
+  }
+  .icona svg {
+    width: 2.3rem;
+    height: 2.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pas-num {
+    display: block;
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--verd-fosc);
+  }
+  .passos h3 {
+    margin-top: 0.25rem;
+  }
+  .passos p {
+    margin-top: 0.5rem;
+    color: var(--suau);
+  }
+
+  /* ---------- Pantalla dels models ---------- */
+  .models-seccio {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .models-seccio .pretitol {
+    color: var(--verd);
+  }
+  .models-seccio .entradeta {
+    color: #b9c8e2;
+  }
+  .finestra {
+    margin: 3rem 0 0;
+    background: var(--blanc);
+    color: var(--grafit);
+    border-radius: var(--radi);
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+  }
+  .finestra-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--linia);
+  }
+  .punts-finestra {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .punts-finestra i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--linia-forta);
+  }
+  .finestra-titol {
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  .compte {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+    padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+    border-radius: 99px;
+    background: rgb(46 204 113 / 0.14);
+    font-size: 0.85rem;
+  }
+  .compte strong {
+    padding: 0.15rem 0.6rem;
+    border-radius: 99px;
+    background: var(--verd);
+    color: var(--tinta-fosc);
+  }
+  .finestra-cos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: 1px;
+    background: var(--linia);
+  }
+  .finestra-cos > div {
+    padding: 1.4rem;
+    background: var(--blanc);
+  }
+  .finestra-cos h3 {
+    font-size: 1rem;
+    color: var(--tinta);
+  }
+  .model table {
+    width: 100%;
+    margin-top: 0.8rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .model td {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--linia);
+  }
+  .model td:last-child {
+    text-align: right;
+    font-family: var(--f-xifra);
+  }
+  .resultat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .resultat strong {
+    font-family: var(--f-xifra);
+    font-size: 1.15rem;
+    color: var(--verd);
+  }
+  .barres {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    height: 10rem;
+    margin-top: 1rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--linia-forta);
+  }
+  .grup {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .b {
+    width: 40%;
+    height: var(--h);
+    border-radius: 5px 5px 0 0;
+    transform-origin: bottom;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--retard, 0ms) + 300ms);
+  }
+  :global(.anim-ok) .finestra:not(.vist) .b {
+    transform: scaleY(0);
+  }
+  .b.ing,
+  .llegenda i.ing {
+    background: var(--verd);
+  }
+  .b.des,
+  .llegenda i.des {
+    background: var(--tinta);
+  }
+  .eix {
+    position: absolute;
+    bottom: -1.4rem;
+    font-size: 0.78rem;
+    color: var(--suau);
+  }
+  .llegenda {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.9rem;
+    font-size: 0.82rem;
+    color: var(--suau);
+  }
+  .llegenda span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .llegenda i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 3px;
+  }
+  .finestra figcaption {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.78rem;
+    color: var(--suau);
+    background: var(--paper);
+    border-top: 1px solid var(--linia);
+  }
+
+  /* ---------- Banc ---------- */
+  .banc-graella {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .banc-seccio .pretitol,
+  .calendari-seccio .pretitol {
+    color: var(--verd-fosc);
+  }
+  .moviments {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .moviments li {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    gap: 0.3rem 1rem;
+    align-items: baseline;
+    padding: 1rem 1.2rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-left: 4px solid var(--verd);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px -20px rgb(19 42 82 / 0.5);
+  }
+  .moviments li.pendent {
+    border-left-color: #e0a400;
+  }
+  .mv-data {
+    font-family: var(--f-xifra);
+    font-size: 0.82rem;
+    color: var(--suau);
+  }
+  .mv-concepte {
+    font-family: var(--f-xifra);
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mv-import {
+    font-family: var(--f-xifra);
+    font-weight: 600;
+  }
+  .mv-import.positiu {
+    color: var(--verd-fosc);
+  }
+  .mv-amb {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+  }
+  .estat {
+    padding: 0.1rem 0.55rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .estat.ok {
+    background: rgb(46 204 113 / 0.15);
+    color: var(--verd-fosc);
+  }
+  .estat.falta {
+    background: #fff1c2;
+    color: #8a6200;
+  }
+  .lligat {
+    color: var(--suau);
+  }
+
+  /* ---------- Calendari ---------- */
+  .calendari-seccio {
+    background: var(--blanc);
+    border-block: 1px solid var(--linia);
+  }
+  .calendari {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .calendari::before {
+    content: '';
+    position: absolute;
+    top: 1.6rem;
+    left: 1.6rem;
+    right: 1.6rem;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(to right, var(--verd), var(--tinta));
+  }
+  .calendari li {
+    position: relative;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .node {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: 0.6rem;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--blanc);
+    font-weight: 700;
+    box-shadow: 0 0 0 6px var(--blanc);
+  }
+  .calendari li:last-child .node {
+    background: var(--verd);
+    color: var(--tinta-fosc);
+  }
+  .calendari strong {
+    font-size: 1.15rem;
+  }
+  .calendari li > span:last-child {
+    font-family: var(--f-xifra);
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+
+  /* ---------- Llei ---------- */
+  .llei-seccio {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .llei {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radi);
+    background: linear-gradient(110deg, rgb(46 204 113 / 0.16), rgb(46 204 113 / 0.04));
+    border: 1px solid rgb(46 204 113 / 0.4);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .llei-etiqueta {
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    background: var(--verd);
+    color: var(--tinta-fosc);
+    font-family: var(--f-titol);
+    font-stretch: 118%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .llei-text {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .llei-text span {
+    color: var(--suau);
+  }
+  .llei-enllac {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--verd-fosc);
+  }
+  .llei:hover .llei-enllac {
+    text-decoration: underline;
+  }
+
+  /* ---------- Vídeo ---------- */
+  .video-seccio {
+    background: var(--tinta-fosc);
+    color: var(--blanc);
+  }
+  .video {
+    margin-top: 2.5rem;
+  }
+  .video-nota {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    text-align: center;
+    color: #b9c8e2;
+  }
+
+  /* ---------- Per a qui ---------- */
+  .perqui {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .opcio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+  }
+  .opcio.destacada {
+    border: 2px solid var(--verd);
+    box-shadow: 0 24px 50px -30px rgb(26 158 82 / 0.6);
+  }
+  .opcio > p:not(.opcio-preu) {
+    color: var(--suau);
+  }
+  .opcio-preu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linia);
+  }
+  .pla {
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  .opcio-preu strong {
+    font-size: 1.5rem;
+    color: var(--tinta);
+  }
+  .gestoria {
+    margin-top: 1.5rem;
+    color: var(--suau);
+  }
+  .veure-preus {
+    margin-top: 1.5rem;
+  }
+
+  /* ---------- Demo (com a la portada) ---------- */
+  .demo {
+    background: var(--tinta-fosc);
+    color: var(--blanc);
+  }
+  .demo .entradeta {
+    color: #b9c8e2;
+  }
+  .demo-graella {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .punts {
+    display: grid;
+    gap: 0.6rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .punts li {
+    position: relative;
+    padding-left: 1.7rem;
+    font-weight: 600;
+  }
+  .punts li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.42em;
+    width: 0.75rem;
+    height: 0.4rem;
+    border-left: 2.5px solid var(--verd);
+    border-bottom: 2.5px solid var(--verd);
+    transform: rotate(-45deg);
+  }
+
+  /* ---------- Sense moviment: tot surt acabat ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .escaner {
+      display: none;
+    }
+    .lectura,
+    .camp,
+    .segell {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .segell {
+      transform: rotate(-6deg);
+    }
+    .espurna svg {
+      animation: none;
+    }
+    .llegint {
+      animation: none;
+      opacity: 0;
+    }
+    .llegida {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero-graella,
+    .banc-graella,
+    .demo-graella {
+      grid-template-columns: 1fr;
+    }
+    .escena {
+      max-width: 26rem;
+    }
+    .finestra-cos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .grafica {
+      grid-column: 1 / -1;
+    }
+    .passos {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 2.5rem;
+    }
+    .passos::before {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .finestra-cos,
+    .perqui {
+      grid-template-columns: 1fr;
+    }
+    .calendari {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 2rem;
+    }
+    .calendari::before {
+      display: none;
+    }
+    .llei {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .compte {
+      margin-left: 0;
+    }
+    .accions .boto {
+      flex: 1 1 100%;
+    }
+    .escena {
+      min-height: 30rem;
+    }
+  }
+  @media (max-width: 460px) {
+    .passos {
+      grid-template-columns: 1fr;
+    }
+    .moviments li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 0.9rem 1rem;
+    }
+    .mv-data {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .mv-import {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .mv-concepte {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      white-space: normal;
+    }
+    .mv-amb {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+  }
+</style>

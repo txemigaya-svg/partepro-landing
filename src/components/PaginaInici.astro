@@ -103,6 +103,7 @@ const t = textos(idioma)
           </li>
         ))}
       </ul>
+      <a href={ruta('comptabilitat', idioma)} class="boto boto-principal compta-mes">{t.comptabilitat.veureMes} →</a>
       <div class="video-compta">
         <VideoDemo src="/video/comptabilitat.mp4" poster="/video/comptabilitat.jpg" amplada={1280} alcada={720} format="ordinador" descripcio={t.videos.comptabilitat} />
         <p class="video-nota">{t.videos.nota}</p>
@@ -197,6 +198,9 @@ const t = textos(idioma)
   /* ---------- Del parte al cobrament: és una seqüència, per això va numerada ---------- */
   .video-compta {
     margin-top: 3rem;
+  }
+  .compta-mes {
+    margin-top: 2rem;
   }
   .video-nota {
     margin-top: 0.75rem;

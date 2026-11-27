@@ -4,6 +4,7 @@ export type Idioma = (typeof IDIOMES)[number]
 /** Cada pàgina té la seva adreça en cada idioma (també serveix per al selector d'idioma i el hreflang). */
 export const RUTES = {
   inici: { es: '/', ca: '/ca/' },
+  comptabilitat: { es: '/contabilidad/', ca: '/ca/comptabilitat/' },
   preus: { es: '/precios/', ca: '/ca/preus/' },
   demo: { es: '/demo/', ca: '/ca/demo/' },
   avisLegal: { es: '/aviso-legal/', ca: '/ca/avis-legal/' },

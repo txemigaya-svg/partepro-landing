@@ -13,7 +13,7 @@ const altre: Idioma = idioma === 'es' ? 'ca' : 'es'
 const inici = ruta('inici', idioma)
 const enllacos = [
   { href: `${inici}#passos`, text: t.partes },
-  { href: `${inici}#comptabilitat`, text: t.comptabilitat },
+  { href: ruta('comptabilitat', idioma), text: t.comptabilitat },
   { href: ruta('preus', idioma), text: t.preus },
   { href: `${inici}#preguntes`, text: t.preguntes },
 ]

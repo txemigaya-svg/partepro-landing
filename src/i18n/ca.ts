@@ -11,7 +11,7 @@ export const ca: Textos = {
     descInici:
       'Fes el parte al mòbil, que el client el firmi amb el dit i converteix-lo en factura amb un clic. I si vols, també la comptabilitat: despeses amb IA, 303 i 130.',
     titolPreus: 'Preus · PartePro',
-    descPreus: 'PartePro i Comptabilitat Essencial a 12 €/mes, Complet a 24 €/mes. 30 dies gratis, sense targeta i sense permanència.',
+    descPreus: 'Partes i Comptabilitat Essencial a 12 €/mes, Complet a 24 €/mes. 30 dies gratis, sense targeta i sense permanència.',
     titolDemo: 'Demana una demo · PartePro',
     descDemo: 'Et mostrem PartePro en 15 minuts amb els teus partes i les teves factures. Deixa’ns el telèfon i et truquem.',
   },
@@ -115,6 +115,7 @@ export const ca: Textos = {
 
   comptabilitat: {
     pretitol: 'Per a qualsevol autònom',
+    veureMes: 'Veure la comptabilitat',
     titol: 'I si vols, també la comptabilitat',
     sub: 'Amb el pla Complet, les factures dels teus partes entren soles a la comptabilitat. I si no ets d’ofici, la comptabilitat sola també es ven a part.',
     items: [
@@ -123,6 +124,125 @@ export const ca: Textos = {
       { t: 'Banc conciliat', d: 'Puges l’extracte i l’app el quadra amb les teves factures i despeses.' },
       { t: 'Comences amb l’any començat', d: 'Importes els llibres d’Hisenda i els PDF de les teves factures i models, i l’app els quadra amb el que ja vas presentar.' },
     ],
+  },
+
+  pagCompta: {
+    titol: 'Comptabilitat per a autònoms: despeses amb IA, banc, 303 i 130 · PartePro',
+    desc: 'Puges la factura del proveïdor i la IA l’apunta, el banc es quadra sol i el 303 i el 130 surten calculats. Per a qualsevol autònom, des de 12 €/mes.',
+    hero: {
+      pretitol: 'Comptabilitat per a qualsevol autònom',
+      titol1: 'Els teus comptes,',
+      titol2: 'al dia.',
+      titol3: 'Sense capses de tiquets.',
+      sub: 'Puges la factura del proveïdor i la IA l’apunta. Puges l’extracte del banc i es quadra sol. I quan toca, el 303 i el 130 ja estan fets.',
+      cta: 'Demana una demo',
+      cta2: 'Veure preus',
+      nota: '30 dies gratis · sense targeta · sense permanència',
+    },
+    factura: {
+      descr: 'Exemple: la IA llegeix la factura d’un proveïdor i l’apunta amb la base, l’IVA i el total.',
+      titol: 'FACTURA',
+      num: 'Núm. A-2026/0871',
+      proveidor: 'Subministraments Segre, SL',
+      linies: ['Cable 2,5 mm² (100 m)', 'Mecanismes sèrie blanca', 'Tub corrugat 20 mm'],
+      llegint: 'Llegint amb IA…',
+      llegida: 'Llegida amb IA',
+      camps: [
+        { a: 'Proveïdor', b: 'Subministraments Segre, SL' },
+        { a: 'NIF', b: 'B25000000' },
+        { a: 'Base', b: '312,40 €' },
+        { a: 'IVA 21 %', b: '65,60 €' },
+        { a: 'Total', b: '378,00 €' },
+      ],
+      segell: 'Apuntada',
+      exemple: 'Exemple amb dades inventades',
+    },
+    passos: {
+      titol: 'De la factura al model, sense teclejar',
+      sub: 'El que abans era una capsa de tiquets, una tarda amb l’Excel i una trucada a la gestoria.',
+      items: [
+        { t: 'Puges la factura', d: 'En PDF o amb una foto del mòbil. També les que et arriben per correu.' },
+        { t: 'La IA l’apunta', d: 'Proveïdor, NIF, data, base i IVA. Tu només ho repasses.' },
+        { t: 'El banc quadra', d: 'Puges l’extracte i cada moviment s’uneix amb la seva factura o despesa.' },
+        { t: 'Els models, fets', d: '303, 130 i 349 calculats, amb el que toca pagar i el termini.' },
+      ],
+    },
+    models: {
+      pretitol: 'Impostos',
+      titol: 'El 303 i el 130, calculats i comprovats',
+      sub: 'Casella a casella, com a Hisenda. L’app avisa si el que vas presentar ja no quadra amb els teus llibres.',
+      finestra: 'Impostos · 4T 2026',
+      queden: 'Queden 24 dies',
+      termini: 'De l’1 al 30 de gener',
+      m303: 'Model 303 · IVA',
+      m130: 'Model 130 · IRPF',
+      files303: [
+        { a: 'IVA meritat', b: '2.310,00' },
+        { a: 'IVA deduïble', b: '1.104,30' },
+      ],
+      resultat303: { a: 'A ingressar', b: '1.205,70 €' },
+      files130: [
+        { a: 'Ingressos de l’any', b: '11.000,00' },
+        { a: 'Despeses deduïbles', b: '6.200,00' },
+        { a: 'Difícil justificació (10 %)', b: '480,00' },
+        { a: '20 % del rendiment', b: '864,00' },
+      ],
+      resultat130: { a: 'A ingressar', b: '164,00 €' },
+      grafica: 'Ingressos i despeses per trimestre',
+      ingressos: 'Ingressos',
+      despeses: 'Despeses',
+      trimestres: [
+        { t: '1T', i: 62, d: 41 },
+        { t: '2T', i: 78, d: 46 },
+        { t: '3T', i: 55, d: 38 },
+        { t: '4T', i: 90, d: 52 },
+      ],
+      exemple: 'Pantalla d’exemple amb dades inventades',
+    },
+    banc: {
+      pretitol: 'Banc',
+      titol: 'El banc, quadrat sol',
+      sub: 'Puges l’extracte i cada cobrament s’uneix amb la seva factura i cada càrrec amb la seva despesa. El que falta, ho veus d’un cop d’ull.',
+      quadrat: 'Quadrat',
+      pendent: 'Sense factura',
+      moviments: [
+        { data: '02/12', concepte: 'TRANSF. COM. PROP. PRAT DE LA RIBA', import: '+230,63', amb: 'Factura 2026-014' },
+        { data: '03/12', concepte: 'REBUT SUBMINISTRAMENTS SEGRE SL', import: '−378,00', amb: 'Despesa Subministraments Segre' },
+        { data: '05/12', concepte: 'QUOTA RETA', import: '−294,00', amb: 'Quota d’autònoms' },
+        { data: '09/12', concepte: 'BIZUM DE J. PUJOL', import: '+120,00', amb: '' },
+      ],
+    },
+    calendari: {
+      pretitol: 'Calendari fiscal',
+      titol: 'Què toca i quan',
+      sub: 'Cada trimestre, l’app et diu quins models has de presentar, quant surt i quants dies queden.',
+      items: [
+        { t: '1T', d: '1–20 abril' },
+        { t: '2T', d: '1–20 juliol' },
+        { t: '3T', d: '1–20 octubre' },
+        { t: '4T', d: '1–30 gener' },
+      ],
+      models: '303 · 130 · 349',
+    },
+    llei: {
+      etiqueta: 'Al dia',
+      titol: 'Amb els canvis d’Hisenda ja aplicats',
+      text: 'El Reial decret llei 43/2026 ja és a l’app: 10 % de despeses de difícil justificació el 2026 i el 130 al 19 % des del 2027.',
+      enllac: 'Què canvia per a tu',
+    },
+    video: {
+      titol: 'Mira-ho en 50 segons',
+    },
+    perQui: {
+      titol: 'Tria com la vols',
+      desDe: 'des de',
+      perMes: '/mes',
+      items: [
+        { pla: 'essencial', t: 'Només la comptabilitat', d: 'Per a dissenyadors, consultors, comerços o qualsevol autònom que porta els seus comptes.', boto: 'Comptabilitat Essencial' },
+        { pla: 'complet', t: 'Partes i comptabilitat', d: 'Per a oficis: les factures dels teus partes entren soles a la comptabilitat.', boto: 'Complet' },
+      ],
+      gestoria: 'Tens gestoria? Pots continuar-hi: li passes els llibres registre en el format d’Hisenda.',
+    },
   },
 
   preus: {
@@ -135,7 +255,7 @@ export const ca: Textos = {
     recomanat: 'Ho té tot',
     plans: {
       partepro: {
-        nom: 'PartePro',
+        nom: 'Partes',
         perQui: 'Per a oficis que ja tenen gestoria',
         inclou: ['Partes amb hores, material, fotos i firma', 'PDF per WhatsApp o correu', 'Pressupostos i factures il·limitats', 'Factura a partir del parte firmat', 'Control de cobraments i venciments'],
       },
@@ -150,10 +270,10 @@ export const ca: Textos = {
         inclou: ['Tot PartePro', 'Tota la Comptabilitat Essencial', 'Despeses amb IA sense límit', 'Conciliació bancària', 'Marques il·limitades'],
       },
     },
-    completNota: 'Costa el mateix que PartePro i Essencial junts, i a més hi suma el banc, les marques i la IA sense límit.',
+    completNota: 'Costa el mateix que Partes i Essencial junts, i a més hi suma el banc, les marques i la IA sense límit.',
     fundadorTitol: 'Preu de fundador',
     fundadorText: (places: number, a: string, b: string) =>
-      `Els ${places} primers clients paguen ${a}/mes PartePro o Essencial i ${b}/mes el Complet. Per sempre, mentre mantinguin la subscripció.`,
+      `Els ${places} primers clients paguen ${a}/mes Partes o Essencial i ${b}/mes el Complet. Per sempre, mentre mantinguin la subscripció.`,
     migracioTitol: 'Ja portes l’any començat?',
     migracioText: (a: string, b: string) =>
       `Ens envies els llibres, les factures i els models presentats i t’ho deixem tot a dins, quadrat amb el que vas declarar. ${a} un sol cop, o ${b} si pagues l’any o ets fundador.`,
