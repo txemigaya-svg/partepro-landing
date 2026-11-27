@@ -4,7 +4,7 @@ type Titular = { nom: string; nif: string; adreca: string; poblacio: string; ema
 type Seccio = { titol: string; text: string }
 export type DocLegal = 'avisLegal' | 'privacitat' | 'cookies' | 'condicions'
 
-export const DATA_LEGAL = '05/11/2026'
+export const DATA_LEGAL = '27/11/2026'
 
 /**
  * Textos legals de la web (LSSI, RGPD) i del servei. Els de l'app són a l'app de comptabilitat
@@ -15,8 +15,8 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
   const adreca = r.adreca ? `${r.adreca}, ${r.poblacio}` : `[${pendent}], ${r.poblacio}`
   const proveidors =
     idioma === 'ca'
-      ? 'Supabase (base de dades i autenticació, servidors a Irlanda), Vercel (allotjament de la web i de l’app, a Dublín), Anthropic (lectura de justificants amb IA, sense entrenar models amb les teves dades), Resend (enviament de correus), DonDominio (bústies de correu de partepro.com, on arriben les sol·licituds de demo) i Stripe (cobrament amb targeta, si tries aquesta forma de pagament). Tots tenen contracte d’encarregat del tractament i, quan hi ha transferències fora de la UE, clàusules contractuals tipus o el Marc de Privadesa de Dades UE-EUA.'
-      : 'Supabase (base de datos y autenticación, servidores en Irlanda), Vercel (alojamiento de la web y de la app, en Dublín), Anthropic (lectura de justificantes con IA, sin entrenar modelos con tus datos), Resend (envío de correos), DonDominio (buzones de correo de partepro.com, donde llegan las solicitudes de demo) y Stripe (cobro con tarjeta, si eliges esta forma de pago). Todos tienen contrato de encargado del tratamiento y, cuando hay transferencias fuera de la UE, cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.'
+      ? 'Supabase (base de dades i autenticació, servidors a Irlanda), Vercel (allotjament de la web i de l’app, a Dublín), Anthropic (lectura de justificants amb IA, sense entrenar models amb les teves dades), Resend (enviament de correus), DonDominio (bústies de correu de partepro.com, on arriben les sol·licituds de demo), Google (Analytics i Ads, només si acceptes les galetes) i Stripe (cobrament amb targeta, si tries aquesta forma de pagament). Tots tenen contracte d’encarregat del tractament i, quan hi ha transferències fora de la UE, clàusules contractuals tipus o el Marc de Privadesa de Dades UE-EUA.'
+      : 'Supabase (base de datos y autenticación, servidores en Irlanda), Vercel (alojamiento de la web y de la app, en Dublín), Anthropic (lectura de justificantes con IA, sin entrenar modelos con tus datos), Resend (envío de correos), DonDominio (buzones de correo de partepro.com, donde llegan las solicitudes de demo), Google (Analytics y Ads, solo si aceptas las cookies) y Stripe (cobro con tarjeta, si eliges esta forma de pago). Todos tienen contrato de encargado del tratamiento y, cuando hay transferencias fuera de la UE, cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.'
 
   if (idioma === 'ca') {
     return {
@@ -35,9 +35,10 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
         { titol: 'Els teus drets', text: `Pots demanar l’accés, la rectificació, la supressió, l’oposició, la limitació i la portabilitat escrivint a ${r.email}. Si no hi estàs d’acord, pots reclamar a l’Agència Espanyola de Protecció de Dades (www.aepd.es).` },
       ],
       cookies: [
-        { titol: 'Aquesta web no fa servir galetes', text: 'Ni galetes de publicitat ni d’analítica. Per això no et demanem cap consentiment.' },
+        { titol: 'Galetes d’analítica i publicitat', text: 'Només si les acceptes a l’avís, la web carrega Google Analytics (galetes _ga i _ga_*, durada fins a 2 anys) per comptar visites i saber quines pàgines es llegeixen, i Google Ads (galeta _gcl_au, 90 dies) per saber si una visita ve d’un anunci i si després demana una demo. El proveïdor és Google Ireland Ltd.; les dades poden anar als Estats Units amb les garanties del Marc de Privadesa de Dades UE-EUA. Si les rebutges, no es carrega res de Google.' },
+        { titol: 'Com canviar la teva tria', text: 'Amb l’enllaç «Configurar galetes» del peu de qualsevol pàgina pots acceptar-les o retirar el consentiment quan vulguis. També les pots esborrar des de la configuració del navegador. La tria es guarda al teu navegador (localStorage, clau pp-cookies).' },
         { titol: 'A l’app', text: 'Quan entres a l’app, s’hi fan servir galetes tècniques per mantenir la sessió oberta i recordar l’idioma. Són imprescindibles per al servei i no necessiten consentiment.' },
-        { titol: 'Canvis', text: 'Si algun dia afegim analítica o altres galetes, ho explicarem aquí i et demanarem permís abans.' },
+        { titol: 'Canvis', text: 'Si afegim altres galetes, ho explicarem aquí i et tornarem a demanar permís.' },
       ],
       condicions: [
         { titol: 'Servei', text: 'PartePro és un programa en línia per fer partes de treball, pressupostos i factures, controlar els cobraments i, segons el pla, portar la comptabilitat i preparar els impostos d’autònoms.' },
@@ -67,9 +68,10 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
       { titol: 'Tus derechos', text: `Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad escribiendo a ${r.email}. Si no estás conforme, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).` },
     ],
     cookies: [
-      { titol: 'Esta web no usa cookies', text: 'Ni cookies de publicidad ni de analítica. Por eso no te pedimos ningún consentimiento.' },
+      { titol: 'Cookies de analítica y publicidad', text: 'Solo si las aceptas en el aviso, la web carga Google Analytics (cookies _ga y _ga_*, duración de hasta 2 años) para contar visitas y saber qué páginas se leen, y Google Ads (cookie _gcl_au, 90 días) para saber si una visita viene de un anuncio y si después pide una demo. El proveedor es Google Ireland Ltd.; los datos pueden ir a Estados Unidos con las garantías del Marco de Privacidad de Datos UE-EE. UU. Si las rechazas, no se carga nada de Google.' },
+      { titol: 'Cómo cambiar tu elección', text: 'Con el enlace «Configurar cookies» del pie de cualquier página puedes aceptarlas o retirar el consentimiento cuando quieras. También puedes borrarlas desde la configuración del navegador. La elección se guarda en tu navegador (localStorage, clave pp-cookies).' },
       { titol: 'En la app', text: 'Cuando entras en la app, se usan cookies técnicas para mantener la sesión abierta y recordar el idioma. Son imprescindibles para el servicio y no necesitan consentimiento.' },
-      { titol: 'Cambios', text: 'Si algún día añadimos analítica u otras cookies, lo explicaremos aquí y te pediremos permiso antes.' },
+      { titol: 'Cambios', text: 'Si añadimos otras cookies, lo explicaremos aquí y te volveremos a pedir permiso.' },
     ],
     condicions: [
       { titol: 'Servicio', text: 'PartePro es un programa en línea para hacer partes de trabajo, presupuestos y facturas, controlar los cobros y, según el plan, llevar la contabilidad y preparar los impuestos de autónomos.' },

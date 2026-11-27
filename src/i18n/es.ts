@@ -326,7 +326,16 @@ export const es = {
     privacitat: 'Privacidad',
     cookies: 'Cookies',
     condicions: 'Condiciones',
+    configurarCookies: 'Configurar cookies',
     drets: 'Lleida',
+  },
+
+  avisCookies: {
+    titol: 'Cookies',
+    text: 'Usamos cookies de Google Analytics y Google Ads para saber cuánta gente visita la web y qué anuncios funcionan. Solo si las aceptas.',
+    mesInfo: 'Más información',
+    acceptar: 'Aceptar',
+    rebutjar: 'Rechazar',
   },
 
   legal: {

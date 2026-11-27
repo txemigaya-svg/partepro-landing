@@ -2,6 +2,7 @@
 import '../styles/global.css'
 import Capcalera from '../components/Capcalera.astro'
 import Peu from '../components/Peu.astro'
+import AvisCookies from '../components/AvisCookies.astro'
 import { textos } from '../i18n'
 import { IDIOMES, ruta, type Idioma, type Pagina } from '../i18n/rutes'
 
@@ -43,5 +44,6 @@ const canonica = new URL(cami ?? ruta(pagina, idioma), site).href
       <slot />
     </main>
     <Peu idioma={idioma} />
+    <AvisCookies idioma={idioma} />
   </body>
 </html>

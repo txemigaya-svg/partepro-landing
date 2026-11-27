@@ -326,7 +326,16 @@ export const ca: Textos = {
     privacitat: 'Privacitat',
     cookies: 'Galetes',
     condicions: 'Condicions',
+    configurarCookies: 'Configurar galetes',
     drets: 'Lleida',
+  },
+
+  avisCookies: {
+    titol: 'Galetes',
+    text: 'Fem servir galetes de Google Analytics i Google Ads per saber quanta gent visita la web i quins anuncis funcionen. Només si les acceptes.',
+    mesInfo: 'Més informació',
+    acceptar: 'Acceptar',
+    rebutjar: 'Rebutjar',
   },
 
   legal: {

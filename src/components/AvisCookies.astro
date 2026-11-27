@@ -1,0 +1,148 @@
+---
+/**
+ * Avís de galetes. Google Analytics i Google Ads NO es carreguen fins que el visitant accepta.
+ * La tria es guarda al navegador; l'enllaç «Configurar galetes» del peu la torna a demanar.
+ */
+import { textos } from '../i18n'
+import { ruta, type Idioma } from '../i18n/rutes'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const t = textos(idioma).avisCookies
+---
+
+<div class="avis" id="avis-cookies" role="dialog" aria-live="polite" aria-label={t.titol} hidden>
+  <p>
+    {t.text} <a href={ruta('cookies', idioma)}>{t.mesInfo}</a>
+  </p>
+  <div class="botons">
+    <button type="button" class="boto boto-secundari" data-cookies="no">{t.rebutjar}</button>
+    <button type="button" class="boto boto-principal" data-cookies="si">{t.acceptar}</button>
+  </div>
+</div>
+
+<script>
+  const CLAU = 'pp-cookies'
+  const IDS = ['G-6JBB8KWGTL', 'AW-18084648074']
+  const avis = document.getElementById('avis-cookies') as HTMLElement
+
+  const llegir = () => {
+    try {
+      return localStorage.getItem(CLAU)
+    } catch {
+      return null
+    }
+  }
+  const desar = (v: string | null) => {
+    try {
+      if (v === null) localStorage.removeItem(CLAU)
+      else localStorage.setItem(CLAU, v)
+    } catch {
+      // Sense localStorage (navegació privada): la tria només val per a aquesta pàgina
+    }
+  }
+
+  let carregat = false
+  function carregarGoogle() {
+    if (carregat) return
+    carregat = true
+    const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void }
+    w.dataLayer = w.dataLayer || []
+    w.gtag = function () {
+      // gtag necessita l'objecte arguments, no un array
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer.push(arguments)
+    }
+    w.gtag('js', new Date())
+    for (const id of IDS) w.gtag('config', id)
+    const s = document.createElement('script')
+    s.async = true
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${IDS[0]}`
+    document.head.appendChild(s)
+  }
+
+  // En retirar el consentiment, fora les galetes que Google ja havia posat (_ga, _ga_*, _gcl_*)
+  function esborrarGaletesGoogle() {
+    const host = location.hostname
+    const dominis = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]
+    for (const c of document.cookie.split(';')) {
+      const nom = c.split('=')[0].trim()
+      if (!/^(_ga|_gcl_)/.test(nom)) continue
+      for (const d of dominis) document.cookie = `${nom}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`
+    }
+  }
+
+  const tria = llegir()
+  if (tria === 'no') esborrarGaletesGoogle()
+  if (tria === 'si') carregarGoogle()
+  else if (tria !== 'no') avis.hidden = false
+
+  avis.addEventListener('click', (e) => {
+    const v = (e.target as HTMLElement).closest('[data-cookies]')?.getAttribute('data-cookies')
+    if (!v) return
+    desar(v)
+    avis.hidden = true
+    if (v === 'si') carregarGoogle()
+  })
+
+  // Enllaç del peu per canviar la tria. Si s'havien acceptat, recarregar treu Google de la pàgina.
+  document.querySelectorAll('[data-configurar-cookies]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault()
+      const abans = llegir()
+      desar(null)
+      if (abans === 'si') {
+        esborrarGaletesGoogle()
+        location.reload()
+      }
+      else avis.hidden = false
+    }),
+  )
+</script>
+
+<style>
+  .avis {
+    position: fixed;
+    z-index: 50;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: 1.1rem 1.25rem;
+    background: var(--blanc);
+    color: var(--grafit);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    box-shadow: 0 20px 50px -20px rgb(19 42 82 / 0.45);
+  }
+  .avis[hidden] {
+    display: none;
+  }
+  .avis p {
+    flex: 1 1 20rem;
+    font-size: 0.92rem;
+  }
+  .avis a {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .botons {
+    display: flex;
+    gap: 0.6rem;
+  }
+  @media (max-width: 520px) {
+    .botons {
+      width: 100%;
+    }
+    .botons .boto {
+      flex: 1;
+    }
+  }
+</style>
