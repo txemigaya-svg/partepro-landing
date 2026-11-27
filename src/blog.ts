@@ -13,6 +13,14 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'iva-autonomos-85000-euros-decreto-2026',
+    titol: 'Decreto de autónomos 2026: qué cambia en el IVA y el IRPF (y qué no)',
+    descripcio:
+      'El Real Decreto-ley 43/2026 no exime del IVA por debajo de 85.000 €. Sí sube la difícil justificación al 10 %, baja el 130 al 19 % y crea el IVA anual.',
+    resum: 'No hay IVA franquiciado: 10 % de difícil justificación, 130 al 19 % e IVA anual.',
+    data: '2026-11-27',
+  },
+  {
     slug: 'parte-de-trabajo-que-es',
     titol: '¿Qué es un parte de trabajo y por qué lo necesitas?',
     descripcio:
