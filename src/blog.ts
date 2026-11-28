@@ -18,6 +18,13 @@ export interface Article {
 const TOTS: Article[] = [
   // ---- Programats: un cada dilluns (contingut a src/articles/<slug>.astro)
   {
+    slug: 'iva-franquiciado-85000-espana-europa',
+    titol: '85.000 € sin IVA: Europa sí, España no',
+    descripcio: 'Europa deja facturar sin IVA a los pequeños negocios hasta 85.000 €. España no. Comparamos países, el decreto 43/2026 y qué hacer hoy.',
+    resum: 'Por qué España no aplica la franquicia de IVA europea y qué hacer.',
+    data: '2026-11-28',
+  },
+  {
     slug: 'verifactu-autonomos',
     titol: 'Verifactu para autónomos: qué es y qué tienes que hacer',
     descripcio: 'Qué es Verifactu, a quién afecta y sus fechas: el Real Decreto-ley 43/2026 lleva la obligación al 6 de octubre de 2028. Y si facturas con Excel.',
