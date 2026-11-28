@@ -1,0 +1,345 @@
+---
+/**
+ * Comparativa PartePro / un altre programa (/alternativa-stel-order/, /alternativa-fixner/). Dades a src/comparatives.ts.
+ * To honest: diu també quan convé l'altre programa. Peu amb la data de consulta i la font.
+ */
+import Base from '../layouts/Base.astro'
+import FormDemo from './FormDemo.astro'
+import { COMPARATIVES, DATA_CONSULTA, comparativa } from '../comparatives'
+import { OFICIS } from '../oficis'
+import { textos } from '../i18n'
+
+interface Props {
+  slug: string
+}
+const c = comparativa(Astro.props.slug)
+const t = textos('es')
+const SITE = 'https://partepro.com'
+const CAMI = `/${c.slug}/`
+const altres = COMPARATIVES.filter((x) => x.slug !== c.slug)
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'App de partes de trabajo', item: `${SITE}/app-partes-de-trabajo/` },
+        { '@type': 'ListItem', position: 3, name: `Alternativa a ${c.rival}`, item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={c.titol} descripcio={c.descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor text">
+      <nav class="molles" aria-label="Estás en">
+        <a href="/">PartePro</a> <span aria-hidden="true">›</span> <a href="/app-partes-de-trabajo/">App de partes de trabajo</a> <span aria-hidden="true">›</span> <span>Alternativa a {c.rival}</span>
+      </nav>
+      <h1>{c.h1}</h1>
+      <p class="entradeta">{c.entradeta}</p>
+      <div class="accions">
+        <a href="#demo" class="boto boto-principal">Pide una demo</a>
+        <a href="#comparativa" class="boto boto-secundari">Ver la comparación</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <section>
+      <h2>Qué es {c.rival}</h2>
+      <p>{c.queEs}</p>
+      <p>
+        PartePro hace menos cosas, a propósito: el parte de trabajo en el móvil, la firma del cliente, la factura y los
+        cobros. Y, si quieres, la contabilidad del autónomo. Nada de almacenes ni de proyectos.
+      </p>
+    </section>
+
+    <section id="comparativa">
+      <h2>PartePro y {c.rival}, punto por punto</h2>
+      <div class="taula">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">{c.rival}</th>
+              <th scope="col" class="nosaltres">PartePro</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.files.map((r) => (
+              <tr>
+                <th scope="row">{r.a}</th>
+                <td>{r.rival}</td>
+                <td class="nosaltres">{r.nosaltres}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="font">
+        Datos de {c.rival} tomados de su web pública (<a href={c.webRival} rel="nofollow noopener" target="_blank">{c.webRival.replace('https://', '').replace(/\/$/, '')}</a>)
+        el {DATA_CONSULTA}. Los precios y las funciones pueden cambiar: compruébalos allí antes de decidir.
+      </p>
+    </section>
+
+    <section class="quan">
+      <div>
+        <h2>Te conviene {c.rival} si…</h2>
+        <ul>{c.quanRival.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="quan-nostre">
+        <h2>Te conviene PartePro si…</h2>
+        <ul>{c.quanNosaltres.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cómo es el día a día con PartePro</h2>
+      <ol class="passos">
+        {t.passos.items.map((x) => (
+          <li><strong>{x.t}.</strong> {x.d}</li>
+        ))}
+      </ol>
+      <p>
+        Míralo en detalle en la <a href="/app-partes-de-trabajo/">app de partes de trabajo</a> o en tu oficio: {OFICIS.map((o, i) => (
+          <>
+            {i > 0 && (i === OFICIS.length - 1 ? ' y ' : ', ')}<a href={`/${o.slug}/`}>{o.nom.toLowerCase()}</a>
+          </>
+        ))}.
+      </p>
+    </section>
+
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      {c.faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
+
+    {altres.length > 0 && (
+      <nav class="altres" aria-label="Otras comparaciones">
+        <h2>Otras comparaciones</h2>
+        <ul>
+          {altres.map((x) => (
+            <li><a href={`/${x.slug}/`}>Alternativa a {x.rival}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <p class="marques">
+      {c.rival} es una marca de su titular. PartePro no tiene ninguna relación con {c.rival}: esta página la ha escrito
+      PartePro para ayudarte a elegir.
+    </p>
+  </div>
+
+  <section class="seccio demo" id="demo">
+    <div class="contenidor demo-graella">
+      <div>
+        <h2>{t.demoBloc.titol}</h2>
+        <p class="entradeta">{t.demoBloc.sub}</p>
+        <ul class="punts">
+          {t.demoBloc.puntos.map((x) => <li>{x}</li>)}
+        </ul>
+      </div>
+      <FormDemo idioma="es" fosc />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .text {
+    max-width: 50rem;
+  }
+  .cos {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos section + section,
+  .cos section + nav {
+    margin-top: 3rem;
+  }
+  .cos h2 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos h3 {
+    margin: 1.4rem 0 0.3rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos p + p,
+  .cos ol + p {
+    margin-top: 1rem;
+  }
+  .cos a:not(.boto) {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  .taula {
+    overflow-x: auto;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  th,
+  td {
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linia);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  tbody th {
+    width: 30%;
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .nosaltres {
+    background: rgb(46 204 113 / 0.1);
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .font {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+
+  .quan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .quan > div {
+    padding: 1.25rem 1.4rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+  }
+  .quan h2 {
+    font-size: 1.25rem;
+  }
+  .quan ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.1rem;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  .quan-nostre {
+    border-color: rgb(46 204 113 / 0.5) !important;
+    box-shadow: inset 4px 0 0 var(--verd);
+  }
+  .passos {
+    display: grid;
+    gap: 0.9rem;
+    padding-left: 1.4rem;
+  }
+  .passos strong {
+    color: var(--tinta);
+  }
+  .altres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .altres a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--linia-forta);
+    border-radius: 99px;
+    text-decoration: none;
+  }
+  .marques {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--suau);
+  }
+
+  .demo {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .demo .entradeta {
+    color: #b9c8e2;
+  }
+  .demo-graella {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .punts {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-left: 1.2rem;
+    color: #d6e0f0;
+  }
+
+  @media (max-width: 760px) {
+    .quan,
+    .demo-graella {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
