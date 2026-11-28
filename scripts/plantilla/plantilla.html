@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Plantilla de parte de trabajo (A4). D'aquí surten el PDF i la imatge amb scripts/plantilla/generar.cjs -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla de parte de trabajo · PartePro</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; padding: 11mm 13mm 8mm;
+    font: 9.5pt/1.3 "Segoe UI", Arial, sans-serif; color: #1b2a44;
+    display: flex; flex-direction: column; background: #fff;
+  }
+  .cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+  .titol { font-size: 20pt; font-weight: 800; letter-spacing: .06em; color: #1E3A6E; margin: 0; }
+  .sub { margin: 1mm 0 0; color: #6b7a93; font-size: 8.5pt; }
+  .num { display: grid; grid-template-columns: auto 34mm; gap: 1.5mm 2mm; align-items: end; font-size: 8.5pt; }
+  .num span { color: #6b7a93; text-align: right; }
+  .linia { border-bottom: 1px solid #9aa8bd; height: 5.5mm; }
+  .blocs { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4.5mm; }
+  fieldset { border: 1px solid #c9d2df; border-radius: 2.5mm; margin: 0; padding: 2mm 3.5mm 3mm; }
+  legend { padding: 0 1.5mm; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1E3A6E; }
+  .camp { display: grid; grid-template-columns: 24mm 1fr; align-items: end; gap: 2mm; margin-top: 1.6mm; font-size: 8.5pt; }
+  .camp span { color: #6b7a93; }
+  h2 { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1E3A6E; margin: 4mm 0 1.5mm; }
+  .feina { border: 1px solid #c9d2df; border-radius: 2.5mm; padding: 1mm 3.5mm 2.5mm; }
+  .feina .linia { height: 6.5mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  th { background: #1E3A6E; color: #fff; font-weight: 600; text-align: left; padding: 1.6mm 2mm; }
+  th:first-child { border-top-left-radius: 2mm; } th:last-child { border-top-right-radius: 2mm; }
+  td { border-bottom: 1px solid #c9d2df; height: 6.3mm; padding: 0 2mm; }
+  td + td { border-left: 1px solid #e3e8ef; }
+  .dreta { text-align: right; }
+  .peu-taula { display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; margin-top: 5mm; }
+  .totals { display: grid; grid-template-columns: 1fr 26mm; font-size: 9pt; }
+  .totals span { padding: 1.4mm 2mm; border-bottom: 1px solid #c9d2df; }
+  .totals span:nth-child(odd) { color: #4a5a75; }
+  .totals .gran { font-weight: 800; color: #1E3A6E; font-size: 10.5pt; border-bottom: 2px solid #1E3A6E; }
+  .obs { border: 1px solid #c9d2df; border-radius: 2.5mm; padding: 1mm 3.5mm; }
+  .obs .linia { height: 6.5mm; }
+  .firmes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; }
+  .firma { border: 1px solid #c9d2df; border-radius: 2.5mm; padding: 2mm 3.5mm 3mm; }
+  .caixa { height: 13mm; }
+  .conforme { font-size: 7.5pt; color: #6b7a93; margin: 0 0 1mm; }
+  .espai { flex: 1; }
+  .marca { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e3e8ef; padding-top: 2.5mm; font-size: 7.5pt; color: #6b7a93; }
+  .marca b { color: #1E3A6E; } .marca b i { font-style: normal; color: #27ae60; }
+</style>
+</head>
+<body>
+  <div class="cap">
+    <div>
+      <p class="titol">PARTE DE TRABAJO</p>
+      <p class="sub">Nombre o empresa · NIF · Teléfono · Dirección</p>
+      <div class="linia" style="width:100mm"></div>
+    </div>
+    <div class="num">
+      <span>N.º de parte</span><div class="linia"></div>
+      <span>Fecha</span><div class="linia"></div>
+      <span>Técnico</span><div class="linia"></div>
+    </div>
+  </div>
+
+  <div class="blocs">
+    <fieldset>
+      <legend>Cliente</legend>
+      <div class="camp"><span>Nombre</span><div class="linia"></div></div>
+      <div class="camp"><span>NIF / DNI</span><div class="linia"></div></div>
+      <div class="camp"><span>Teléfono</span><div class="linia"></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Lugar del trabajo</legend>
+      <div class="camp"><span>Dirección</span><div class="linia"></div></div>
+      <div class="camp"><span>Población</span><div class="linia"></div></div>
+      <div class="camp"><span>Aviso / pedido</span><div class="linia"></div></div>
+    </fieldset>
+  </div>
+
+  <h2>Trabajo realizado</h2>
+  <div class="feina"><div class="linia"></div><div class="linia"></div><div class="linia"></div></div>
+
+  <h2>Mano de obra</h2>
+  <table>
+    <thead><tr><th style="width:24mm">Fecha</th><th>Descripción</th><th style="width:18mm" class="dreta">Horas</th><th style="width:22mm" class="dreta">€ / hora</th><th style="width:24mm" class="dreta">Importe</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+
+  <h2>Material</h2>
+  <table>
+    <thead><tr><th>Concepto</th><th style="width:18mm" class="dreta">Cantidad</th><th style="width:22mm" class="dreta">Precio</th><th style="width:24mm" class="dreta">Importe</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+
+  <div class="peu-taula">
+    <div>
+      <h2 style="margin-top:0">Observaciones</h2>
+      <div class="obs"><div class="linia"></div><div class="linia"></div><div class="linia"></div></div>
+    </div>
+    <div class="totals">
+      <span>Mano de obra</span><span></span>
+      <span>Material</span><span></span>
+      <span>Desplazamiento</span><span></span>
+      <span>Base imponible</span><span></span>
+      <span>IVA ____ %</span><span></span>
+      <span class="gran">TOTAL</span><span class="gran"></span>
+    </div>
+  </div>
+
+  <div class="firmes">
+    <div class="firma">
+      <p class="conforme">El cliente está conforme con el trabajo realizado y con el material indicado.</p>
+      <div class="caixa"></div>
+      <div class="camp"><span>Firma cliente</span><div class="linia"></div></div>
+      <div class="camp"><span>Nombre y DNI</span><div class="linia"></div></div>
+    </div>
+    <div class="firma">
+      <p class="conforme">&nbsp;</p>
+      <div class="caixa"></div>
+      <div class="camp"><span>Firma técnico</span><div class="linia"></div></div>
+      <div class="camp"><span>Hora fin</span><div class="linia"></div></div>
+    </div>
+  </div>
+
+  <div class="espai"></div>
+  <div class="marca">
+    <span>Plantilla gratuita de <b>Parte<i>Pro</i></b>. Úsala y compártela libremente.</span>
+    <span>Hazlo en el móvil, con la firma del cliente y la factura en un clic: <b>partepro.com</b></span>
+  </div>
+</body>
+</html>

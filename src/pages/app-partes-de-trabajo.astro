@@ -1,0 +1,547 @@
+---
+/**
+ * Pàgina pilar de SEO: «app de partes de trabajo» (i variants: aplicación, programa, con firma, en el móvil).
+ * La portada és la pàgina de marca; aquesta respon a qui compara eines. Només en castellà, com el blog.
+ * Paraules clau per secció: app/aplicación partes de trabajo (H1), parte de trabajo con firma, del parte a la
+ * factura, partes para electricistas/fontaneros/climatización/reformas, papel vs Excel vs app, precio.
+ */
+import Base from '../layouts/Base.astro'
+import ParteAnimat from '../components/ParteAnimat.astro'
+import VideoDemo from '../components/VideoDemo.astro'
+import FormDemo from '../components/FormDemo.astro'
+import { PREUS, eur } from '../config'
+import { textos } from '../i18n'
+import { ruta } from '../i18n/rutes'
+
+const CAMI = '/app-partes-de-trabajo/'
+const SITE = 'https://partepro.com'
+const t = textos('es')
+const p = PREUS.partepro
+
+const titol = 'App de partes de trabajo con firma del cliente | PartePro'
+const descripcio =
+  'Haz el parte de trabajo en el móvil: horas, material y fotos, el cliente firma con el dedo y sale la factura en un clic. Para electricistas, fontaneros e instaladores. 30 días gratis.'
+
+const faqs = [
+  {
+    q: '¿Tengo que instalar algo?',
+    a: 'No. PartePro funciona en el navegador del móvil, de la tablet o del ordenador, en Android y en iPhone. Si quieres, lo añades a la pantalla de inicio y se abre como una app más.',
+  },
+  {
+    q: '¿El cliente tiene que instalar algo para firmar?',
+    a: 'No. Firma con el dedo en tu pantalla, en la misma obra, y le envías el PDF por WhatsApp o por correo.',
+  },
+  {
+    q: '¿Tiene validez legal la firma con el dedo?',
+    a: 'Es una firma electrónica simple. El Reglamento europeo eIDAS dice que no se le puede negar valor como prueba por ser electrónica, y PartePro guarda con ella el nombre, el DNI si lo da y la fecha y la hora.',
+    enllac: { text: 'Lo explicamos aquí', href: '/blog/firma-digital-autonomos/' },
+  },
+  {
+    q: '¿Se puede modificar un parte ya firmado?',
+    a: 'No. Una vez firmado, el parte queda cerrado, para que lo que firmó el cliente sea exactamente lo que se le factura.',
+  },
+  {
+    q: '¿Sirve si la obra dura varios días?',
+    a: 'Sí. Vas añadiendo jornadas al mismo parte, cada una con sus horas y lo que se ha hecho, y el cliente firma al final.',
+  },
+  {
+    q: '¿Hay una versión gratis?',
+    a: `Tienes ${PREUS.diesProva} días de prueba gratis, sin tarjeta y sin permanencia. Si prefieres el papel, también tienes nuestra plantilla de parte de trabajo gratis en PDF y Excel.`,
+    enllac: { text: 'Descargar la plantilla', href: '/plantilla-parte-de-trabajo/' },
+  },
+  {
+    q: '¿Y la contabilidad?',
+    a: 'Es opcional. Con el plan Completo, las facturas de tus partes entran solas en la contabilidad, con los gastos leídos con IA y los modelos 303 y 130 calculados.',
+    enllac: { text: 'Ver la contabilidad', href: ruta('comptabilitat', 'es') },
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'PartePro',
+      url: `${SITE}${CAMI}`,
+      description: descripcio,
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Partes de trabajo y facturación',
+      operatingSystem: 'Web, Android, iOS',
+      inLanguage: ['es', 'ca'],
+      offers: {
+        '@type': 'Offer',
+        price: String(p.mensual),
+        priceCurrency: 'EUR',
+        description: `Plan Partes, ${p.mensual} €/mes sin IVA. ${PREUS.diesProva} días de prueba gratis.`,
+        url: `${SITE}${ruta('preus', 'es')}`,
+      },
+      publisher: { '@type': 'Organization', name: 'PartePro', url: SITE },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'App de partes de trabajo', item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+
+const oficis = [
+  {
+    t: 'Electricistas',
+    d: 'Cambios de cuadro, boletines, averías y mantenimientos de comunidades. Cada diferencial y cada metro de cable, apuntado con su precio.',
+  },
+  {
+    t: 'Fontaneros',
+    d: 'Fugas, calentadores y baños. Las fotos del antes cierran el «esto ya estaba así» y el parte firmado, el «yo no pedí eso».',
+  },
+  {
+    t: 'Climatización',
+    d: 'Instalaciones y revisiones anuales de aire y calefacción. El parte de cada visita, con el material y la firma del cliente.',
+  },
+  {
+    t: 'Reformas',
+    d: 'Obras de varios días: añades cada jornada al mismo parte y el cliente firma al terminar, con todo el material desglosado.',
+  },
+]
+
+const comparativa = [
+  { a: 'Firma del cliente en la obra', paper: 'Sí, si no se pierde', excel: 'No', app: 'Sí, con nombre, DNI y hora' },
+  { a: 'El cliente recibe una copia', paper: 'La de calco', excel: 'Cuando llegas a casa', app: 'PDF al momento por WhatsApp' },
+  { a: 'Fotos del trabajo', paper: 'No', excel: 'Aparte', app: 'Dentro del parte' },
+  { a: 'Pasar el parte a factura', paper: 'A mano, de noche', excel: 'Copiar y pegar', app: 'Un clic' },
+  { a: 'Saber qué te deben', paper: 'De memoria', excel: 'Otra hoja', app: 'Facturas pendientes con vencimiento' },
+  { a: 'Se moja o se pierde', paper: 'Sí', excel: 'Si se rompe el ordenador', app: 'No, queda guardado' },
+]
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={titol} descripcio={descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- ---------- Portada ---------- -->
+  <section class="hero">
+    <div class="contenidor hero-graella">
+      <div>
+        <nav class="molles" aria-label="Estás en">
+          <a href="/">PartePro</a> <span aria-hidden="true">›</span> <span>App de partes de trabajo</span>
+        </nav>
+        <h1>App de partes de trabajo: el parte firmado en el móvil y la factura, hecha</h1>
+        <p class="entradeta">
+          Apuntas las horas, el material y las fotos en la obra, el cliente firma con el dedo y PartePro convierte el
+          parte en factura. Para electricistas, fontaneros, climatización y reformas.
+        </p>
+        <div class="accions">
+          <a href="#demo" class="boto boto-principal">Pide una demo</a>
+          <a href={ruta('preus', 'es')} class="boto boto-secundari">Desde {eur(p.anual)}/mes</a>
+        </div>
+        <p class="nota">{PREUS.diesProva} días gratis · sin tarjeta · sin permanencia</p>
+      </div>
+      <div class="hero-parte">
+        <ParteAnimat idioma="es" />
+      </div>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <!-- ---------- Què ha de fer ---------- -->
+    <section>
+      <h2>Qué debe hacer una buena app de partes de trabajo</h2>
+      <p>
+        Un parte de trabajo recoge lo que has hecho en una obra o en una avería: las horas, el material, el
+        desplazamiento y la conformidad del cliente. Si todavía dudas de qué tiene que llevar, lo contamos en <a href="/blog/parte-de-trabajo-que-es/">qué es un parte de trabajo</a>. Pasarlo del papel al móvil solo vale la
+        pena si la app hace, como mínimo, esto:
+      </p>
+      <ul class="check">
+        <li><strong>Hacerse en un minuto, en la obra,</strong> desde el móvil y con los guantes a medio quitar.</li>
+        <li><strong>Recoger la firma del cliente</strong> en tu pantalla, con su nombre y la hora.</li>
+        <li><strong>Cerrar el parte firmado,</strong> para que nadie pueda cambiarlo después.</li>
+        <li><strong>Enviar el PDF al cliente</strong> por WhatsApp o por correo en el momento.</li>
+        <li><strong>Convertirse en factura</strong> sin volver a teclear nada.</li>
+        <li><strong>Decirte qué te deben</strong> y cuándo vence cada factura.</li>
+      </ul>
+      <p>PartePro está hecho exactamente para eso, y nada más complicado.</p>
+    </section>
+
+    <!-- ---------- Com funciona ---------- -->
+    <section>
+      <h2>Cómo funciona, paso a paso</h2>
+      <ol class="passos">
+        {t.passos.items.map((x) => (
+          <li>
+            <strong>{x.t}.</strong> {x.d}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <section class="seccio video-seccio">
+    <div class="contenidor video-graella">
+      <div>
+        <h2>Míralo en un minuto</h2>
+        <p class="entradeta">
+          Un electricista hace un parte en el móvil, el cliente lo firma con el dedo, sale el PDF y la factura.
+        </p>
+      </div>
+      <div class="video">
+        <VideoDemo src="/video/partes.mp4" poster="/video/partes.jpg" amplada={390} alcada={844} format="mobil" descripcio={t.videos.partes} />
+        <p class="video-nota">{t.videos.nota}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <!-- ---------- Firma ---------- -->
+    <section>
+      <h2>Partes de trabajo con la firma del cliente</h2>
+      <p>
+        La firma es lo que convierte el parte en una prueba. En PartePro, el cliente firma con el dedo en tu móvil y el
+        parte guarda su nombre, su DNI si quiere darlo, la fecha y la hora. A partir de ese momento ya no se puede
+        modificar: lo que firmó es lo que se factura.
+      </p>
+      <p>
+        Si un día hay un desacuerdo, tienes el desglose de horas y material, las fotos del antes y el después y la
+        conformidad del cliente, todo en el mismo documento. Sobre su validez, mira <a href="/blog/firma-digital-autonomos/">si la firma con el dedo tiene validez legal</a>.
+      </p>
+    </section>
+
+    <!-- ---------- Factura ---------- -->
+    <section>
+      <h2>Del parte firmado a la factura, en un clic</h2>
+      <p>
+        El trabajo de oficina que más cuesta es pasar los partes a facturas por la noche. En PartePro, el parte firmado
+        se convierte en factura con las mismas horas y el mismo material, sus vencimientos y la forma de pago. Ves en
+        todo momento qué facturas están pendientes y cuáles han vencido. Y si quieres cobrar antes, aquí tienes <a href="/blog/cobrar-clientes-autonomo/">cinco costumbres que funcionan</a>.
+      </p>
+    </section>
+
+    <!-- ---------- Oficis ---------- -->
+    <section>
+      <h2>Partes de trabajo para cada oficio</h2>
+      <div class="oficis">
+        {oficis.map((o) => (
+          <article>
+            <h3>{o.t}</h3>
+            <p>{o.d}</p>
+          </article>
+        ))}
+      </div>
+      <p>Si haces partes y facturas, también te sirve: pintores, carpinteros, cerrajeros o técnicos de mantenimiento.</p>
+    </section>
+
+    <!-- ---------- Comparativa ---------- -->
+    <section>
+      <h2>Papel, Excel o app: qué cambia</h2>
+      <div class="taula">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Papel</th>
+              <th scope="col">Excel</th>
+              <th scope="col" class="nosaltres">PartePro</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparativa.map((r) => (
+              <tr>
+                <th scope="row">{r.a}</th>
+                <td>{r.paper}</td>
+                <td>{r.excel}</td>
+                <td class="nosaltres">{r.app}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        ¿Y un programa de gestión grande? Están pensados para empresas con oficina, almacén y varios técnicos, y se
+        notan en el precio y en el tiempo que cuesta aprenderlos. PartePro es para el autónomo o el equipo pequeño que
+        quiere el parte firmado y la factura hecha, sin más.
+      </p>
+    </section>
+
+    <!-- ---------- Preu ---------- -->
+    <section>
+      <h2>Cuánto cuesta</h2>
+      <p>
+        El plan Partes cuesta <strong>{eur(p.mensual)} al mes</strong>, o <strong>{eur(p.anual)} al mes</strong> en pago
+        anual, sin IVA. Los {PREUS.placesFundador} primeros clientes tienen precio de fundador:
+        <strong>{eur(p.fundador)} al mes</strong>. Pruébalo {PREUS.diesProva} días gratis, sin tarjeta y sin
+        permanencia. <a href={ruta('preus', 'es')}>Ver todos los precios</a>.
+      </p>
+      <aside class="plantilla">
+        <p>
+          <strong>¿Aún con papel?</strong> Descarga gratis nuestra <a href="/plantilla-parte-de-trabajo/">plantilla de parte de trabajo en PDF y Excel</a>.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ---------- FAQ ---------- -->
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>
+            {f.a} {f.enllac && <a href={f.enllac.href}>{f.enllac.text}</a>}
+          </p>
+        </>
+      ))}
+    </section>
+  </div>
+
+  <!-- ---------- Demo ---------- -->
+  <section class="seccio demo" id="demo">
+    <div class="contenidor demo-graella">
+      <div>
+        <h2>{t.demoBloc.titol}</h2>
+        <p class="entradeta">{t.demoBloc.sub}</p>
+        <ul class="punts">
+          {t.demoBloc.puntos.map((x) => <li>{x}</li>)}
+        </ul>
+      </div>
+      <FormDemo idioma="es" fosc />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+    /* El segell del parte animat surt per la dreta (com a la portada) */
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .hero-graella {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+
+  /* Cos de text, com els articles */
+  .text {
+    max-width: 46rem;
+  }
+  .cos {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos section + section {
+    margin-top: 3rem;
+  }
+  .cos h2 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos h3 {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos p + p,
+  .cos ul + p,
+  .cos p + ul,
+  .cos div + p {
+    margin-top: 1rem;
+  }
+  .cos a {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .check {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    list-style: none;
+  }
+  .check li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: rgb(46 204 113 / 0.18);
+    color: var(--verd-fosc);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .passos {
+    display: grid;
+    gap: 0.9rem;
+    padding-left: 1.4rem;
+  }
+  .passos strong {
+    color: var(--tinta);
+  }
+
+  .oficis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .oficis article {
+    padding: 1.1rem 1.2rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+  }
+  .oficis h3 {
+    margin-top: 0;
+  }
+  .oficis p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .taula {
+    overflow-x: auto;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  th,
+  td {
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linia);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  tbody th {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .nosaltres {
+    background: rgb(46 204 113 / 0.1);
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  .plantilla {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-left: 4px solid var(--verd);
+    background: var(--blanc);
+    border-radius: 0 var(--radi) var(--radi) 0;
+  }
+
+  .video-seccio {
+    background: var(--blanc);
+    border-block: 1px solid var(--linia);
+  }
+  .video-graella {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .video-graella h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  }
+  .video-nota {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--suau);
+    text-align: center;
+  }
+
+  /* Demo (mateix aspecte que a la portada) */
+  .demo {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .demo .entradeta {
+    color: #b9c8e2;
+  }
+  .demo-graella {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .punts {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-left: 1.2rem;
+    color: #d6e0f0;
+  }
+
+  @media (max-width: 860px) {
+    .hero-graella,
+    .video-graella,
+    .demo-graella {
+      grid-template-columns: 1fr;
+    }
+    .video {
+      justify-self: center;
+    }
+  }
+  @media (max-width: 560px) {
+    .oficis {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

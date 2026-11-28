@@ -1,0 +1,343 @@
+---
+/**
+ * Pàgina de SEO: «plantilla parte de trabajo» (i variants: gratis, pdf, excel, modelo, para imprimir).
+ * Descàrrega directa, sense demanar el correu. Els fitxers es generen amb scripts/plantilla/.
+ * Des d'aquí s'envia cap a la pàgina pilar (/app-partes-de-trabajo/) i cap a la demo.
+ */
+import Base from '../layouts/Base.astro'
+import { PREUS } from '../config'
+import { ruta } from '../i18n/rutes'
+
+const CAMI = '/plantilla-parte-de-trabajo/'
+const SITE = 'https://partepro.com'
+const FITXER = '/descargas/plantilla-parte-de-trabajo-partepro'
+
+const titol = 'Plantilla de parte de trabajo gratis en PDF y Excel | PartePro'
+const descripcio =
+  'Descarga gratis una plantilla de parte de trabajo para imprimir (PDF) o rellenar en el ordenador (Excel, con los totales calculados). Con horas, material, IVA y firma del cliente.'
+
+const faqs = [
+  {
+    q: '¿Es gratis de verdad?',
+    a: 'Sí. Se descarga directamente, sin dejar el correo, y puedes usarla y compartirla tanto como quieras.',
+  },
+  {
+    q: '¿Puedo poner mi logo y mis datos?',
+    a: 'En el Excel, sí: escribe tus datos en la cabecera e inserta tu logo como imagen arriba a la derecha. Guárdalo como tu plantilla y ya lo tienes para siempre.',
+  },
+  {
+    q: '¿La puedo abrir sin Excel?',
+    a: 'Sí. El archivo funciona igual en Google Sheets, LibreOffice y Numbers, con las fórmulas incluidas.',
+  },
+  {
+    q: '¿Cuántas copias tengo que hacer?',
+    a: 'Lo habitual son dos: una se la queda el cliente y la otra, firmada, te la guardas tú para hacer la factura.',
+  },
+  {
+    q: '¿Es obligatorio hacer partes de trabajo?',
+    a: 'No hay una obligación general, pero en electricidad, fontanería o climatización es la práctica habitual y un parte firmado es tu mejor prueba si hay un desacuerdo.',
+    enllac: { text: 'Qué es un parte de trabajo', href: '/blog/parte-de-trabajo-que-es/' },
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: titol,
+      url: `${SITE}${CAMI}`,
+      description: descripcio,
+      inLanguage: 'es',
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${FITXER}.png` },
+      hasPart: [
+        { '@type': 'DigitalDocument', name: 'Plantilla de parte de trabajo (PDF)', encodingFormat: 'application/pdf', url: `${SITE}${FITXER}.pdf`, isAccessibleForFree: true },
+        {
+          '@type': 'DigitalDocument',
+          name: 'Plantilla de parte de trabajo (Excel)',
+          encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          url: `${SITE}${FITXER}.xlsx`,
+          isAccessibleForFree: true,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Plantilla de parte de trabajo', item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={titol} descripcio={descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor hero-graella">
+      <div>
+        <nav class="molles" aria-label="Estás en">
+          <a href="/">PartePro</a> <span aria-hidden="true">›</span> <span>Plantilla de parte de trabajo</span>
+        </nav>
+        <h1>Plantilla de parte de trabajo gratis, en PDF y Excel</h1>
+        <p class="entradeta">
+          Un parte de trabajo completo y claro: datos del cliente, horas, material, desplazamiento, IVA y la firma del
+          cliente. Imprímelo en PDF o rellénalo en el ordenador con el Excel, que suma solo.
+        </p>
+        <div class="baixades">
+          <a href={`${FITXER}.pdf`} class="boto boto-principal" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
+            Descargar PDF
+          </a>
+          <a href={`${FITXER}.xlsx`} class="boto boto-secundari" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
+            Descargar Excel
+          </a>
+        </div>
+        <p class="nota">Gratis · sin dejar el correo · A4, lista para imprimir</p>
+      </div>
+      <a href={`${FITXER}.pdf`} class="mostra" aria-label="Ver la plantilla en PDF">
+        <img
+          src={`${FITXER}.png`}
+          width="1191"
+          height="1684"
+          alt="Plantilla de parte de trabajo en A4 con cliente, lugar del trabajo, mano de obra, material, totales con IVA y firma del cliente"
+          loading="eager"
+        />
+      </a>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <section>
+      <h2>Qué incluye la plantilla</h2>
+      <ul class="check">
+        <li><strong>Tus datos</strong> y el número de parte, la fecha y el técnico.</li>
+        <li><strong>El cliente</strong> y el lugar del trabajo, con el número de aviso o pedido.</li>
+        <li><strong>El trabajo realizado,</strong> explicado en palabras que el cliente entienda.</li>
+        <li><strong>La mano de obra</strong> por días: horas, precio por hora e importe.</li>
+        <li><strong>El material</strong> con cantidad, precio e importe.</li>
+        <li><strong>Los totales:</strong> desplazamiento, base imponible, IVA y total.</li>
+        <li><strong>La firma del cliente</strong> con su nombre y DNI, y la tuya.</li>
+      </ul>
+      <p>
+        En el Excel, los importes, la base, el IVA (21 % por defecto, lo puedes cambiar) y el total se calculan solos.
+      </p>
+    </section>
+
+    <section>
+      <h2>Cómo rellenar un parte de trabajo</h2>
+      <ol class="passos">
+        <li><strong>Antes de empezar,</strong> apunta el cliente, la dirección y el número de parte. Numera los partes seguidos: te ayudará a no perder ninguno.</li>
+        <li><strong>Describe el trabajo</strong> con frases cortas: qué problema había y qué has hecho para resolverlo.</li>
+        <li><strong>Apunta las horas de cada día</strong> al terminar la jornada, no a final de mes, cuando ya no te acuerdas.</li>
+        <li><strong>Anota cada material</strong> con su cantidad y su precio. Lo que no se apunta en la obra no se cobra.</li>
+        <li><strong>Suma el desplazamiento y el IVA</strong> y calcula el total delante del cliente.</li>
+        <li><strong>Pide la firma</strong> con el nombre y el DNI. Sin firma, el parte es solo una nota tuya.</li>
+        <li><strong>Dale una copia</strong> al cliente y guarda la tuya para hacer la factura ese mismo día.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Tres consejos para que el parte te proteja</h2>
+      <h3>Haz fotos del antes y el después</h3>
+      <p>Cierran la puerta al «esto ya estaba así». Guárdalas con el número de parte.</p>
+      <h3>Deja escrito lo que se ha acordado</h3>
+      <p>Si el cliente pide un extra, apúntalo en observaciones antes de hacerlo y que lo vea al firmar.</p>
+      <h3>No dejes pasar días hasta facturar</h3>
+      <p>
+        Cuanto antes llega la factura, antes cobras. Lo explicamos en <a href="/blog/cobrar-clientes-autonomo/">cómo cobrar antes siendo autónomo</a>.
+      </p>
+    </section>
+
+    <aside class="salt">
+      <h2>¿Y si el parte se hiciera solo en el móvil?</h2>
+      <p>
+        Con PartePro apuntas lo mismo que en esta plantilla, pero en el móvil: el cliente firma con el dedo, le llega el
+        PDF por WhatsApp y el parte se convierte en factura con un clic. Sin papeles mojados en la furgoneta ni noches
+        pasando partes al ordenador.
+      </p>
+      <div class="baixades">
+        <a href="/app-partes-de-trabajo/" class="boto boto-principal">Ver la app de partes</a>
+        <a href={ruta('demo', 'es')} class="boto boto-secundari">Pide una demo</a>
+      </div>
+      <p class="nota">{PREUS.diesProva} días gratis · sin tarjeta · sin permanencia</p>
+    </aside>
+
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>
+            {f.a} {f.enllac && <a href={f.enllac.href}>{f.enllac.text}</a>}
+          </p>
+        </>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .hero-graella {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .baixades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .baixades svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .mostra {
+    display: block;
+    justify-self: center;
+    width: min(100%, 24rem);
+    transform: rotate(1.5deg);
+    transition: transform 0.2s ease;
+  }
+  .mostra:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .mostra img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--linia);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -30px rgb(19 42 82 / 0.5);
+  }
+
+  .text {
+    max-width: 46rem;
+  }
+  .cos {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos section + section,
+  .cos section + aside,
+  .cos aside + section {
+    margin-top: 3rem;
+  }
+  .cos h2 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos h3 {
+    margin: 1.4rem 0 0.3rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos ul + p {
+    margin-top: 1rem;
+  }
+  .cos a:not(.boto) {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .check {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    list-style: none;
+  }
+  .check li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: rgb(46 204 113 / 0.18);
+    color: var(--verd-fosc);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .passos {
+    display: grid;
+    gap: 0.8rem;
+    padding-left: 1.4rem;
+  }
+  .passos strong {
+    color: var(--tinta);
+  }
+  .salt {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--tinta);
+    color: #d6e0f0;
+    border-radius: var(--radi);
+  }
+  .salt h2 {
+    color: var(--blanc);
+  }
+  .salt .boto-secundari {
+    color: var(--blanc);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .salt .nota {
+    color: #9fb2d1;
+  }
+
+  @media (max-width: 860px) {
+    .hero-graella {
+      grid-template-columns: 1fr;
+    }
+    .mostra {
+      width: min(100%, 20rem);
+    }
+  }
+</style>

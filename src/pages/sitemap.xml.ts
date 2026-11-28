@@ -17,6 +17,10 @@ export const GET: APIRoute = () => {
       urls.push(`<url><loc>${SITE}${rutes[l]}</loc>${alternatives}<priority>${prioritat}</priority></url>`)
     }
   }
+  // Pàgines de SEO només en castellà
+  for (const cami of ['/app-partes-de-trabajo/', '/plantilla-parte-de-trabajo/']) {
+    urls.push(`<url><loc>${SITE}${cami}</loc><priority>0.9</priority></url>`)
+  }
   urls.push(`<url><loc>${SITE}/blog/</loc><priority>0.6</priority></url>`)
   for (const a of ARTICLES) urls.push(`<url><loc>${SITE}/blog/${a.slug}/</loc><lastmod>${a.data}</lastmod><priority>0.6</priority></url>`)
 
