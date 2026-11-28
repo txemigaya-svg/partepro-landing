@@ -57,6 +57,12 @@ const t = textos(idioma).form
 
 <script>
   document.querySelectorAll<HTMLFormElement>('[data-form-demo]').forEach((form) => {
+    // Quan s'ha obert el formulari: el servidor descarta els enviaments fets en menys de 3 segons (robots)
+    const t = document.createElement('input')
+    t.type = 'hidden'
+    t.name = 't'
+    t.value = String(Date.now())
+    form.appendChild(t)
     const estat = form.querySelector<HTMLElement>('.estat')!
     const boto = form.querySelector<HTMLButtonElement>('button[type=submit]')!
     const textBoto = boto.textContent
