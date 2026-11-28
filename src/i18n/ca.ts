@@ -9,7 +9,7 @@ export const ca: Textos = {
   meta: {
     titolInici: 'PartePro · Partes de treball, factures i comptabilitat per a autònoms',
     descInici:
-      'Fes el parte al mòbil, que el client el firmi amb el dit i converteix-lo en factura amb un clic. I si vols, també la comptabilitat: despeses amb IA, 303 i 130.',
+      'Fes el parte al mòbil, que el client el firmi amb el dit i converteix-lo en factura amb un clic. I si vols, també la comptabilitat: despeses amb IA, 303, 130 i 349.',
     titolPreus: 'Preus · PartePro',
     descPreus: 'Partes i Comptabilitat Essencial a 12 €/mes, Complet a 24 €/mes. 30 dies gratis, sense targeta i sense permanència.',
     titolDemo: 'Demana una demo · PartePro',

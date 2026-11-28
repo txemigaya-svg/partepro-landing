@@ -1,0 +1,194 @@
+---
+/**
+ * Calculadora gratuïta del model 130 (SEO: «calculadora modelo 130», «cómo calcular el modelo 130», «modelo 130 2027 19%»).
+ * Els càlculs són a src/calculs.ts (provats). El resultat inicial es pinta al servidor amb un exemple.
+ */
+import PaginaCalculadora from '../components/PaginaCalculadora.astro'
+import { calcula130, regleDificil } from '../calculs'
+
+const ARTICLE = '/blog/iva-autonomos-85000-euros-decreto-2026/'
+const ex = { any: 2026, ingressos: 40000, despeses: 15000, simplificada: true, menysDe250k: true, pagamentsAnteriors: 3300, retencions: 0 }
+const r = calcula130(ex)
+const euros = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions)} €`
+const camp = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions)
+const r26 = regleDificil(2026)
+const r27 = regleDificil(2027)
+
+const faqs = [
+  {
+    q: '¿Qué ingresos y gastos pongo?',
+    a: 'Los acumulados desde el 1 de enero hasta el final del trimestre, sin IVA. Entre los gastos entra tu cuota de autónomo, el material, el gestor, el teléfono o el combustible de la actividad, si tienes la factura.',
+  },
+  {
+    q: '¿Qué pongo en pagos fraccionados anteriores?',
+    a: 'Lo que ingresaste con el 130 en los trimestres anteriores del mismo año. En el primer trimestre, cero. El 130 se calcula sobre todo el año y se resta lo ya pagado.',
+  },
+  {
+    q: '¿Y si me sale negativo?',
+    a: 'Ese trimestre no pagas nada, pero lo presentas igual. Como el cálculo es acumulado, en el siguiente trimestre la diferencia se tiene en cuenta sola.',
+  },
+  {
+    q: '¿Tengo que presentar el 130 si me hacen retención?',
+    a: 'Si eres profesional y el año anterior al menos el 70 % de tus ingresos llevaron retención, no estás obligado. Si eres de oficio y facturas a particulares, normalmente sí.',
+  },
+  {
+    q: '¿Hay más deducciones en el 130?',
+    a: 'Sí: si el año anterior tu rendimiento fue bajo (hasta 12.000 €) puedes restar entre 25 y 100 € por trimestre, y hay una deducción por préstamo de vivienda anterior a 2013. La calculadora no las incluye.',
+  },
+]
+---
+
+<PaginaCalculadora
+  cami="/calculadora-modelo-130/"
+  titol="Calculadora modelo 130 para autónomos 2026 | PartePro"
+  descripcio="Calcula gratis tu pago fraccionado del modelo 130: con el 10 % de gastos de difícil justificación de 2026 y el 19 % de 2027 del Real Decreto-ley 43/2026."
+  h1="Calculadora del modelo 130 (2026 y 2027)"
+  entradeta="Pon tus ingresos y gastos del año y te decimos cuánto toca pagar este trimestre. Ya con el decreto de autónomos: 10 % de difícil justificación en 2026 y el 19 % desde 2027."
+  molla="Calculadora modelo 130"
+  faqs={faqs}
+>
+  <form data-calc130 novalidate>
+    <fieldset>
+      <legend>Tu trimestre</legend>
+      <div class="fila">
+        <label>Ejercicio
+          <select name="any">
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+          </select>
+        </label>
+        <label>Trimestre
+          <select name="tri">
+            <option value="1">1T (enero-marzo)</option>
+            <option value="2">2T (abril-junio)</option>
+            <option value="3">3T (julio-septiembre)</option>
+            <option value="4" selected>4T (octubre-diciembre)</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Acumulado desde el 1 de enero, sin IVA</legend>
+      <div class="fila">
+        <label>Ingresos <small>lo que has facturado</small>
+          <input type="text" inputmode="decimal" name="ingressos" value={camp(ex.ingressos)} autocomplete="off" />
+        </label>
+        <label>Gastos deducibles <small>incluida tu cuota de autónomo</small>
+          <input type="text" inputmode="decimal" name="despeses" value={camp(ex.despeses)} autocomplete="off" />
+        </label>
+      </div>
+      <div class="fila">
+        <label>Pagos del 130 ya hechos este año <small>suma de los trimestres anteriores</small>
+          <input type="text" inputmode="decimal" name="anteriors" value={camp(ex.pagamentsAnteriors)} autocomplete="off" />
+        </label>
+        <label>Retenciones que te han hecho <small>si te retienen en las facturas</small>
+          <input type="text" inputmode="decimal" name="retencions" value={camp(ex.retencions)} autocomplete="off" />
+        </label>
+      </div>
+    </fieldset>
+    <label class="casella">
+      <input type="checkbox" name="simplificada" checked />
+      <span>Estoy en estimación directa simplificada (la de la mayoría de autónomos)</span>
+    </label>
+    <label class="casella" data-nomes2027 hidden>
+      <input type="checkbox" name="menys250k" checked />
+      <span>Mi cifra de negocios de hace dos años fue inferior a 250.000 € (o no tenía actividad)</span>
+    </label>
+  </form>
+
+  <div class="resultat" aria-live="polite">
+    <h2>Tu modelo 130</h2>
+    <table>
+      <tbody>
+        <tr><td>Rendimiento (ingresos − gastos)</td><td data-r="previ">{euros(r.previ)}</td></tr>
+        <tr><td>Gastos de difícil justificación (<span data-r="regla">{r.regla.percent} %, máx. {camp(r.regla.maxim)} €</span>)</td><td data-r="dificil">− {euros(r.dificil)}</td></tr>
+        <tr><td>Rendimiento neto</td><td data-r="rendiment">{euros(r.rendiment)}</td></tr>
+        <tr><td><span data-r="tipus">{r.tipus}</span> % del rendimiento</td><td data-r="quota">{euros(r.quota)}</td></tr>
+        <tr><td>Pagos anteriores</td><td data-r="anteriors">− {euros(ex.pagamentsAnteriors)}</td></tr>
+        <tr><td>Retenciones</td><td data-r="retencions">− {euros(ex.retencions)}</td></tr>
+      </tbody>
+    </table>
+    <p class="total"><span data-r="etiqueta">A ingresar</span><strong data-r="resultat">{euros(r.aIngressar)}</strong></p>
+    <p class="missatge" data-r="missatge">Plazo: del 1 al 30 de enero de 2027.</p>
+  </div>
+
+<Fragment slot="text">
+  <section>
+    <h2>Cómo se calcula el modelo 130</h2>
+    <p>El 130 es un adelanto del IRPF que haces cada trimestre si estás en estimación directa. Se calcula sobre todo lo que llevas de año:</p>
+    <ol>
+      <li><strong>Rendimiento:</strong> ingresos del año menos gastos deducibles, todo sin IVA.</li>
+      <li><strong>Gastos de difícil justificación:</strong> en estimación directa simplificada restas un porcentaje del rendimiento.</li>
+      <li><strong>Pago fraccionado:</strong> el 20 % (o el 19 % desde 2027) del rendimiento neto.</li>
+      <li><strong>Restas lo ya pagado</strong> en los trimestres anteriores y las retenciones que te han hecho.</li>
+    </ol>
+    <p>Si el resultado es positivo, lo ingresas. Si es negativo o cero, presentas el modelo sin pagar nada.</p>
+  </section>
+
+  <section>
+    <h2>Qué cambia con el Real Decreto-ley 43/2026</h2>
+    <ul>
+      <li><strong>En 2026:</strong> los gastos de difícil justificación suben del 5 % al {r26.percent} %, con un máximo de {camp(r26.maxim)} €. Lo notarás en el 130 del cuarto trimestre, que presentas en enero.</li>
+      <li><strong>Desde 2027:</strong> vuelven al {r27.percent} % con un máximo de {camp(r27.maxim)} €, y el pago fraccionado baja al 19 % si tu cifra de negocios de hace dos años fue inferior a 250.000 €.</li>
+    </ul>
+    <p>Lo contamos con detalle, incluido el nuevo IVA anual, en <a href={ARTICLE}>qué cambia con el decreto de autónomos</a>.</p>
+  </section>
+
+  <section>
+    <h2>Plazos del modelo 130</h2>
+    <ul>
+      <li><strong>1T:</strong> del 1 al 20 de abril.</li>
+      <li><strong>2T:</strong> del 1 al 20 de julio.</li>
+      <li><strong>3T:</strong> del 1 al 20 de octubre.</li>
+      <li><strong>4T:</strong> del 1 al 30 de enero del año siguiente.</li>
+    </ul>
+    <p>¿También presentas el IVA? Tienes la <a href="/calculadora-modelo-303/">calculadora del modelo 303</a>.</p>
+  </section>
+</Fragment>
+</PaginaCalculadora>
+
+<script>
+  import { calcula130, llegirImport } from '../calculs'
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc130]')
+  const r = (k: string) => document.querySelector<HTMLElement>(`[data-r="${k}"]`)!
+  const euros = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions)} €`
+  const TERMINIS: Record<string, string> = { '1': 'del 1 al 20 de abril', '2': 'del 1 al 20 de julio', '3': 'del 1 al 20 de octubre' }
+
+  function actualitza() {
+    if (!form) return
+    const f = new FormData(form)
+    const any = Number(f.get('any'))
+    const tri = String(f.get('tri'))
+    form.querySelector<HTMLElement>('[data-nomes2027]')!.hidden = any < 2027
+    const e = {
+      any,
+      ingressos: llegirImport(String(f.get('ingressos'))),
+      despeses: llegirImport(String(f.get('despeses'))),
+      simplificada: f.get('simplificada') === 'on',
+      menysDe250k: f.get('menys250k') === 'on',
+      pagamentsAnteriors: llegirImport(String(f.get('anteriors'))),
+      retencions: llegirImport(String(f.get('retencions'))),
+    }
+    const res = calcula130(e)
+    r('previ').textContent = euros(res.previ)
+    r('regla').textContent = e.simplificada ? `${res.regla.percent} %, máx. ${res.regla.maxim.toLocaleString('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions)} €` : 'solo en simplificada'
+    r('dificil').textContent = `− ${euros(res.dificil)}`
+    r('rendiment').textContent = euros(res.rendiment)
+    r('tipus').textContent = String(res.tipus)
+    r('quota').textContent = euros(res.quota)
+    r('anteriors').textContent = `− ${euros(e.pagamentsAnteriors)}`
+    r('retencions').textContent = `− ${euros(e.retencions)}`
+    r('resultat').textContent = euros(res.aIngressar)
+    r('etiqueta').textContent = res.resultat > 0 ? 'A ingresar' : 'Este trimestre no pagas'
+    const termini = tri === '4' ? `del 1 al 30 de enero de ${any + 1}` : `${TERMINIS[tri]} de ${any}`
+    r('missatge').textContent =
+      res.resultat > 0
+        ? `Plazo: ${termini}.`
+        : `Sale ${res.resultat < 0 || res.rendiment < 0 ? 'negativo' : 'cero'}: lo presentas igual (${termini}) sin ingresar nada.`
+  }
+
+  form?.addEventListener('input', actualitza)
+  form?.addEventListener('change', actualitza)
+  actualitza()
+</script>

@@ -7,7 +7,7 @@ export const es = {
   meta: {
     titolInici: 'PartePro · Partes de trabajo, facturas y contabilidad para autónomos',
     descInici:
-      'Haz el parte en el móvil, que el cliente lo firme con el dedo y conviértelo en factura en un clic. Y si quieres, también la contabilidad: gastos con IA, 303 y 130.',
+      'Haz el parte en el móvil, que el cliente lo firme con el dedo y conviértelo en factura en un clic. Y si quieres, también la contabilidad: gastos con IA, 303, 130 y 349.',
     titolPreus: 'Precios · PartePro',
     descPreus: 'Partes y Contabilidad Esencial a 12 €/mes, Completo a 24 €/mes. 30 días gratis, sin tarjeta y sin permanencia.',
     titolDemo: 'Pide una demo · PartePro',

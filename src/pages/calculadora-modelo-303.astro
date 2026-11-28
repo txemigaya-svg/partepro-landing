@@ -1,0 +1,180 @@
+---
+/**
+ * Calculadora gratuïta del model 303 (SEO: «calculadora modelo 303», «calcular IVA trimestral autónomo»).
+ * Els càlculs són a src/calculs.ts (provats). El resultat inicial es pinta al servidor amb un exemple.
+ */
+import PaginaCalculadora from '../components/PaginaCalculadora.astro'
+import { calcula303 } from '../calculs'
+
+const ARTICLE = '/blog/iva-autonomos-85000-euros-decreto-2026/'
+const ex = { vendes: { 21: 12000, 10: 0, 4: 0 }, compres: { 21: 4500, 10: 0, 4: 0 }, compensar: 0 }
+const r = calcula303(ex)
+const euros = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions)} €`
+const camp = (v: number) => (v ? v.toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) : '0')
+const TIPUS = [21, 10, 4] as const
+
+const faqs = [
+  {
+    q: '¿Qué IVA puedo deducir?',
+    a: 'El de las facturas de compras y gastos de tu actividad, a tu nombre y con tu NIF: material, herramienta, gestoría, teléfono o combustible de la furgoneta. El de gastos personales no se deduce.',
+  },
+  {
+    q: '¿Qué pasa si me sale a compensar?',
+    a: 'Si en un trimestre has soportado más IVA del que has cobrado, el resultado es negativo y lo restas en los trimestres siguientes. En el cuarto trimestre puedes pedir que te lo devuelvan.',
+  },
+  {
+    q: '¿Y si compro a proveedores de otros países de la UE?',
+    a: 'Esas compras van por inversión del sujeto pasivo: el IVA se declara y se deduce a la vez en el 303, y además presentas el modelo 349. La calculadora no lo incluye; la contabilidad de PartePro sí.',
+  },
+  {
+    q: '¿Mis reparaciones llevan el 21 % o el 10 %?',
+    a: 'Normalmente el 21 %. Las obras de renovación y reparación de vivienda para un particular pueden llevar el 10 % si se cumplen unas condiciones, como que el material no pase del 40 % de la base.',
+  },
+  {
+    q: '¿Cuándo se presenta el 303?',
+    a: 'Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero el del cuarto trimestre. Si domicilias el pago, el plazo acaba unos días antes.',
+  },
+]
+---
+
+<PaginaCalculadora
+  cami="/calculadora-modelo-303/"
+  titol="Calculadora del modelo 303 (IVA trimestral) | PartePro"
+  descripcio="Calcula gratis el IVA de tu trimestre: pon tus ventas y compras por tipo de IVA y te decimos cuánto sale a ingresar o a compensar en el modelo 303."
+  h1="Calculadora del modelo 303: el IVA de tu trimestre"
+  entradeta="Pon lo que has facturado y lo que has comprado en el trimestre, sin IVA y por tipo, y te decimos cuánto sale a ingresar o a compensar."
+  molla="Calculadora modelo 303"
+  faqs={faqs}
+>
+  <form data-calc303 novalidate>
+    <fieldset>
+      <legend>Ventas del trimestre (bases sin IVA)</legend>
+      <div class="fila">
+        {TIPUS.map((t) => (
+          <label>Al {t} %
+            <input type="text" inputmode="decimal" name={`v${t}`} value={camp(ex.vendes[t])} autocomplete="off" />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Compras y gastos deducibles (bases sin IVA)</legend>
+      <div class="fila">
+        {TIPUS.map((t) => (
+          <label>Al {t} %
+            <input type="text" inputmode="decimal" name={`c${t}`} value={camp(ex.compres[t])} autocomplete="off" />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="fila">
+      <label>A compensar de trimestres anteriores <small>si te salió negativo</small>
+        <input type="text" inputmode="decimal" name="compensar" value={camp(ex.compensar)} autocomplete="off" />
+      </label>
+      <label>Trimestre
+        <select name="tri">
+          <option value="1">1T</option>
+          <option value="2">2T</option>
+          <option value="3">3T</option>
+          <option value="4" selected>4T</option>
+        </select>
+      </label>
+    </div>
+  </form>
+
+  <div class="resultat" aria-live="polite">
+    <h2>Tu modelo 303</h2>
+    <table>
+      <tbody>
+        <tr><td>IVA que has cobrado (devengado)</td><td data-r="meritat">{euros(r.meritat)}</td></tr>
+        <tr><td>IVA que has pagado (deducible)</td><td data-r="deduible">− {euros(r.deduible)}</td></tr>
+        <tr><td>Diferencia</td><td data-r="diferencia">{euros(r.diferencia)}</td></tr>
+        <tr><td>A compensar de antes</td><td data-r="compensar">− {euros(ex.compensar)}</td></tr>
+      </tbody>
+    </table>
+    <p class="total"><span data-r="etiqueta">A ingresar</span><strong data-r="resultat">{euros(Math.max(0, r.resultat))}</strong></p>
+    <p class="missatge" data-r="missatge">Plazo del 4T: del 1 al 30 de enero.</p>
+  </div>
+
+<Fragment slot="text">
+  <section>
+    <h2>Cómo se calcula el modelo 303</h2>
+    <p>El 303 es la declaración trimestral del IVA. La cuenta es sencilla:</p>
+    <ol>
+      <li><strong>IVA devengado:</strong> el IVA de las facturas que has emitido en el trimestre.</li>
+      <li><strong>IVA deducible:</strong> el IVA de las facturas de compras y gastos de tu actividad.</li>
+      <li><strong>Resultado:</strong> devengado menos deducible, menos lo que tengas a compensar de trimestres anteriores.</li>
+    </ol>
+    <p>Si sale positivo, lo ingresas. Si sale negativo, lo compensas más adelante o, en el cuarto trimestre, pides la devolución.</p>
+  </section>
+
+  <section>
+    <h2>Desde 2027, el IVA anual (si lo eliges)</h2>
+    <p>
+      El Real Decreto-ley 43/2026 crea un régimen voluntario para autónomos con menos de 85.000 € de volumen de
+      operaciones: una declaración anual y tres pagos a cuenta de una cuarta parte del IVA del año anterior. No elimina
+      el IVA de tus facturas. Te lo explicamos en <a href={ARTICLE}>qué cambia con el decreto de autónomos</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Si compras a la Unión Europea: el modelo 349</h2>
+    <p>
+      Las compras a proveedores de otros países de la UE (programas, material, publicidad) no llevan IVA español en la
+      factura: lo declaras tú en el 303 por inversión del sujeto pasivo, y además informas de ellas en el modelo 349.
+      La contabilidad de PartePro reconoce esas facturas al leerlas y calcula el 303, el 130 y el 349 juntos.
+    </p>
+    <p>¿También haces el pago fraccionado del IRPF? Tienes la <a href="/calculadora-modelo-130/">calculadora del modelo 130</a>.</p>
+  </section>
+</Fragment>
+</PaginaCalculadora>
+
+<script>
+  import { calcula303, llegirImport } from '../calculs'
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc303]')
+  const r = (k: string) => document.querySelector<HTMLElement>(`[data-r="${k}"]`)!
+  const euros = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions)} €`
+  const TERMINIS: Record<string, string> = {
+    '1': 'del 1 al 20 de abril',
+    '2': 'del 1 al 20 de julio',
+    '3': 'del 1 al 20 de octubre',
+    '4': 'del 1 al 30 de enero',
+  }
+
+  function actualitza() {
+    if (!form) return
+    const f = new FormData(form)
+    const v = (k: string) => llegirImport(String(f.get(k)))
+    const tri = String(f.get('tri'))
+    const res = calcula303({
+      vendes: { 21: v('v21'), 10: v('v10'), 4: v('v4') },
+      compres: { 21: v('c21'), 10: v('c10'), 4: v('c4') },
+      compensar: v('compensar'),
+    })
+    r('meritat').textContent = euros(res.meritat)
+    r('deduible').textContent = `− ${euros(res.deduible)}`
+    r('diferencia').textContent = euros(res.diferencia)
+    r('compensar').textContent = `− ${euros(v('compensar'))}`
+    if (res.resultat > 0) {
+      r('etiqueta').textContent = 'A ingresar'
+      r('resultat').textContent = euros(res.resultat)
+      r('missatge').textContent = `Plazo: ${TERMINIS[tri]}.`
+    } else if (res.resultat < 0) {
+      r('etiqueta').textContent = tri === '4' ? 'A devolver o compensar' : 'A compensar'
+      r('resultat').textContent = euros(-res.resultat)
+      r('missatge').textContent =
+        tri === '4'
+          ? 'En el cuarto trimestre puedes pedir la devolución o dejarlo para compensar el año que viene.'
+          : 'Lo restarás en el 303 de los próximos trimestres. Preséntalo igualmente.'
+    } else {
+      r('etiqueta').textContent = 'Resultado cero'
+      r('resultat').textContent = euros(0)
+      r('missatge').textContent = `Preséntalo igualmente: ${TERMINIS[tri]}.`
+    }
+  }
+
+  form?.addEventListener('input', actualitza)
+  form?.addEventListener('change', actualitza)
+  actualitza()
+</script>

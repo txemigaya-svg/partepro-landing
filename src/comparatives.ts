@@ -62,7 +62,7 @@ export const COMPARATIVES: Comparativa[] = [
     quanNosaltres: [
       'Eres autónomo o sois dos o tres, y lo que más tiempo te quita es pasar partes a facturas.',
       'Quieres algo que se aprende en diez minutos, no un ERP.',
-      'Quieres la contabilidad del autónomo (gastos, banco, 303 y 130) en la misma herramienta.',
+      'Quieres la contabilidad del autónomo (gastos, banco, 303, 130 y 349) en la misma herramienta.',
       'Prefieres hablar directamente con quien hace la app.',
     ],
     faqs: [
@@ -113,7 +113,7 @@ export const COMPARATIVES: Comparativa[] = [
     quanNosaltres: [
       'Eres autónomo o un equipo muy pequeño y tú mismo haces el trabajo y las facturas.',
       'Quieres empezar hoy, sin implantación ni formación.',
-      'Quieres la contabilidad del autónomo (gastos, banco, 303 y 130) en la misma herramienta.',
+      'Quieres la contabilidad del autónomo (gastos, banco, 303, 130 y 349) en la misma herramienta.',
       'Prefieres hablar directamente con quien hace la app.',
     ],
     faqs: [

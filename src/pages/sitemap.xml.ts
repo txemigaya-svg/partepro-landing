@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     }
   }
   // Pàgines de SEO només en castellà
-  for (const cami of ['/app-partes-de-trabajo/', '/plantilla-parte-de-trabajo/', ...OFICIS.map((o) => `/${o.slug}/`), ...COMPARATIVES.map((c) => `/${c.slug}/`)]) {
+  for (const cami of ['/app-partes-de-trabajo/', '/plantilla-parte-de-trabajo/', '/calculadora-modelo-130/', '/calculadora-modelo-303/',...OFICIS.map((o) => `/${o.slug}/`), ...COMPARATIVES.map((c) => `/${c.slug}/`)]) {
     urls.push(`<url><loc>${SITE}${cami}</loc><priority>0.9</priority></url>`)
   }
   urls.push(`<url><loc>${SITE}/blog/</loc><priority>0.6</priority></url>`)
