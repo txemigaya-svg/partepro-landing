@@ -8,6 +8,7 @@ import Preus from './Preus.astro'
 import VideoDemo from './VideoDemo.astro'
 import { textos } from '../i18n'
 import { ruta, type Idioma } from '../i18n/rutes'
+import { OFICIS } from '../oficis'
 
 interface Props {
   idioma: Idioma
@@ -85,6 +86,10 @@ const t = textos(idioma)
         <h2>{t.oficis.titol}</h2>
         <p class="entradeta">{t.oficis.sub}</p>
         <p class="altres">{t.oficis.altres}</p>
+        <p class="enllacos-oficis">
+          <span>{idioma === 'ca' ? 'Més per al teu ofici:' : 'Más para tu oficio:'}</span>
+          {OFICIS.map((o) => <a href={`/${o.slug}/`} hreflang="es">{o.nom}</a>)}
+        </p>
       </div>
       <ParteOfici idioma={idioma} />
     </div>
@@ -301,6 +306,19 @@ const t = textos(idioma)
   .altres {
     margin-top: 1.5rem;
     color: var(--suau);
+  }
+  /* Enllaços a les pàgines de cada ofici: text, perquè no es confonguin amb els botons del parte de sota */
+  .enllacos-oficis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    margin-top: 0.75rem;
+    color: var(--suau);
+  }
+  .enllacos-oficis a {
+    color: var(--tinta);
+    font-weight: 600;
+    text-underline-offset: 3px;
   }
 
   /* ---------- Comptabilitat: banda fosca ---------- */

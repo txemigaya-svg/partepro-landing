@@ -1,0 +1,478 @@
+---
+/**
+ * Pàgina d'un ofici (/electricistas/, /fontaneros/, /climatizacion/, /reformas/). El contingut és a src/oficis.ts.
+ * Estructura: portada amb un parte d'exemple de l'ofici, feines, problemes, com funciona, secció pròpia, vídeo,
+ * preu, altres oficis, preguntes i demo.
+ */
+import Base from '../layouts/Base.astro'
+import VideoDemo from './VideoDemo.astro'
+import FormDemo from './FormDemo.astro'
+import { OFICIS, ofici } from '../oficis'
+import { PREUS, eur } from '../config'
+import { textos } from '../i18n'
+import { ruta } from '../i18n/rutes'
+
+interface Props {
+  slug: string
+}
+const o = ofici(Astro.props.slug)
+const t = textos('es')
+const ex = t.oficis.items[o.exemple]
+const p = PREUS.partepro
+const SITE = 'https://partepro.com'
+const CAMI = `/${o.slug}/`
+const IVA = 21
+
+const linies = [
+  { a: `${t.oficis.maObra} (${ex.hores.toLocaleString('es-ES')} h × ${eur(ex.preuHora)})`, v: ex.hores * ex.preuHora },
+  ...ex.materials.map((m) => ({ a: `${m.a} (${m.q} × ${eur(m.p)})`, v: m.q * m.p })),
+  { a: t.oficis.desplacament, v: ex.despl },
+]
+const base = linies.reduce((s, l) => s + l.v, 0)
+const iva = base * (IVA / 100)
+const euros = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`
+const altres = OFICIS.filter((x) => x.slug !== o.slug)
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      mainEntity: o.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'App de partes de trabajo', item: `${SITE}/app-partes-de-trabajo/` },
+        { '@type': 'ListItem', position: 3, name: o.nom, item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={o.titol} descripcio={o.descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor hero-graella">
+      <div>
+        <nav class="molles" aria-label="Estás en">
+          <a href="/">PartePro</a> <span aria-hidden="true">›</span> <a href="/app-partes-de-trabajo/">App de partes de trabajo</a> <span aria-hidden="true">›</span> <span>{o.nom}</span>
+        </nav>
+        <h1>{o.h1}</h1>
+        <p class="entradeta">{o.entradeta}</p>
+        <div class="accions">
+          <a href="#demo" class="boto boto-principal">Pide una demo</a>
+          <a href={ruta('preus', 'es')} class="boto boto-secundari">Desde {eur(p.anual)}/mes</a>
+        </div>
+        <p class="nota">{PREUS.diesProva} días gratis · sin tarjeta · sin permanencia</p>
+      </div>
+
+      <figure class="parte" aria-label={`Ejemplo de parte de trabajo de ${o.nom.toLowerCase()}`}>
+        <div class="parte-cap">
+          <span class="parte-titol">PARTE DE TRABAJO</span>
+          <span class="parte-ofici">{o.nom}</span>
+        </div>
+        <p class="parte-feina">{ex.feina}</p>
+        <ul>
+          {linies.map((l) => (
+            <li>
+              <span>{l.a}</span>
+              <span class="xifra">{euros(l.v)}</span>
+            </li>
+          ))}
+        </ul>
+        <dl>
+          <div><dt>{t.oficis.base}</dt><dd class="xifra">{euros(base)}</dd></div>
+          <div><dt>{t.oficis.iva} {IVA} %</dt><dd class="xifra">{euros(iva)}</dd></div>
+          <div class="total"><dt>{t.oficis.total}</dt><dd class="xifra">{euros(base + iva)}</dd></div>
+        </dl>
+        <p class="parte-firma"><span>Firma del cliente</span><span class="signatura" aria-hidden="true">✓ Firmado</span></p>
+        <figcaption>{t.oficis.exemple}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <section>
+      <h2>Los trabajos de cada día, en partes firmados</h2>
+      <ul class="feines">
+        {o.feines.map((f) => <li>{f}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lo que se acaba con PartePro</h2>
+      <div class="dolors">
+        {o.dolors.map((d) => (
+          <article>
+            <h3>{d.t}</h3>
+            <p>{d.d}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>Cómo funciona, paso a paso</h2>
+      <ol class="passos">
+        {t.passos.items.map((x) => (
+          <li><strong>{x.t}.</strong> {x.d}</li>
+        ))}
+      </ol>
+    </section>
+
+    <section id={o.slug === 'reformas' ? 'iva-reducido' : undefined}>
+      <h2>{o.especial.titol}</h2>
+      {o.especial.paragrafs.map((x) => <p>{x}</p>)}
+    </section>
+  </div>
+
+  <section class="seccio video-seccio">
+    <div class="contenidor video-graella">
+      <div>
+        <h2>Míralo en un minuto</h2>
+        <p class="entradeta">{t.videos.partes}</p>
+      </div>
+      <div class="video">
+        <VideoDemo src="/video/partes.mp4" poster="/video/partes.jpg" amplada={390} alcada={844} format="mobil" descripcio={t.videos.partes} />
+        <p class="video-nota">{t.videos.nota}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <section>
+      <h2>Cuánto cuesta</h2>
+      <p>
+        El plan Partes cuesta <strong>{eur(p.mensual)} al mes</strong>, o <strong>{eur(p.anual)} al mes</strong> en pago
+        anual, sin IVA. Los {PREUS.placesFundador} primeros clientes tienen precio de fundador: <strong>{eur(p.fundador)} al mes</strong>. {PREUS.diesProva} días gratis, sin tarjeta y sin
+        permanencia. <a href={ruta('preus', 'es')}>Ver todos los precios</a>.
+      </p>
+      <p class="mes">
+        ¿Todavía en papel? Descarga gratis la <a href="/plantilla-parte-de-trabajo/">plantilla de parte de trabajo en PDF y Excel</a>.
+        ¿Comparando herramientas? Mira <a href="/app-partes-de-trabajo/">qué debe hacer una app de partes de trabajo</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Preguntas de {o.nom.toLowerCase()}</h2>
+      {o.faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a} {f.enllac && <a href={f.enllac.href}>{f.enllac.text}</a>}</p>
+        </>
+      ))}
+    </section>
+
+    <nav class="altres" aria-label="Otros oficios">
+      <h2>También para</h2>
+      <ul>
+        {altres.map((x) => (
+          <li><a href={`/${x.slug}/`}>{x.nom}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <section class="seccio demo" id="demo">
+    <div class="contenidor demo-graella">
+      <div>
+        <h2>{t.demoBloc.titol}</h2>
+        <p class="entradeta">{t.demoBloc.sub}</p>
+        <ul class="punts">
+          {t.demoBloc.puntos.map((x) => <li>{x}</li>)}
+        </ul>
+      </div>
+      <FormDemo idioma="es" fosc />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .hero-graella {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+
+  /* Parte d'exemple, com un full groc de llibreta */
+  .parte {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 23rem);
+    margin: 0;
+    padding: 1.3rem 1.4rem 1.5rem;
+    background: #fff8d6;
+    border: 1px solid #ecdf9f;
+    border-radius: 8px;
+    box-shadow: 0 30px 60px -30px rgb(19 42 82 / 0.5);
+    transform: rotate(1.5deg);
+    color: #2b3a55;
+    font-size: 0.9rem;
+  }
+  .parte-cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--tinta);
+  }
+  .parte-titol {
+    font-family: var(--f-titol);
+    font-stretch: 120%;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--tinta);
+  }
+  .parte-ofici {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--verd-fosc);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .parte-feina {
+    margin: 0.7rem 0 0.6rem;
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  .parte ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0 0 0.6rem;
+    list-style: none;
+    border-bottom: 1px dashed #c9b968;
+  }
+  .parte li,
+  .parte dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .parte dl {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0.6rem 0 0;
+  }
+  .parte dt {
+    color: var(--suau);
+  }
+  .parte dd {
+    margin: 0;
+  }
+  .parte .total {
+    margin-top: 0.2rem;
+    padding-top: 0.3rem;
+    border-top: 2px solid var(--tinta);
+    font-weight: 800;
+    color: var(--tinta);
+  }
+  .parte .total dt {
+    color: var(--tinta);
+  }
+  .parte-firma {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--suau);
+  }
+  .signatura {
+    padding: 0.25rem 0.6rem;
+    border-radius: 99px;
+    background: var(--verd);
+    color: var(--tinta-fosc);
+    font-weight: 800;
+    transform: rotate(-4deg);
+  }
+  .parte figcaption {
+    position: absolute;
+    left: 0;
+    bottom: -1.6rem;
+    font-size: 0.78rem;
+    color: var(--suau);
+  }
+
+  /* Cos de text */
+  .text {
+    max-width: 46rem;
+  }
+  .cos {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos section + section,
+  .cos section + nav {
+    margin-top: 3rem;
+  }
+  .cos h2 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos h3 {
+    margin: 1.4rem 0 0.3rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos p + p {
+    margin-top: 1rem;
+  }
+  .cos a:not(.boto) {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .feines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .feines li {
+    padding: 0.4rem 0.85rem;
+    border-radius: 99px;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    font-size: 0.95rem;
+    color: var(--tinta);
+  }
+  .dolors {
+    display: grid;
+    gap: 1rem;
+  }
+  .dolors article {
+    padding: 1.1rem 1.25rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-left: 4px solid var(--verd);
+    border-radius: 0 var(--radi) var(--radi) 0;
+  }
+  .dolors h3 {
+    margin-top: 0;
+  }
+  .dolors p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .passos {
+    display: grid;
+    gap: 0.9rem;
+    padding-left: 1.4rem;
+  }
+  .passos strong {
+    color: var(--tinta);
+  }
+  .mes {
+    margin-top: 1rem;
+  }
+  .altres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .altres a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--linia-forta);
+    border-radius: 99px;
+    text-decoration: none;
+  }
+  .altres a:hover {
+    border-color: var(--tinta);
+  }
+
+  .video-seccio {
+    background: var(--blanc);
+    border-block: 1px solid var(--linia);
+  }
+  .video-graella {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .video-graella h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  }
+  .video-nota {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--suau);
+    text-align: center;
+  }
+
+  .demo {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .demo .entradeta {
+    color: #b9c8e2;
+  }
+  .demo-graella {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .punts {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-left: 1.2rem;
+    color: #d6e0f0;
+  }
+
+  @media (max-width: 860px) {
+    .hero-graella,
+    .video-graella,
+    .demo-graella {
+      grid-template-columns: 1fr;
+    }
+    .video {
+      justify-self: center;
+    }
+  }
+</style>

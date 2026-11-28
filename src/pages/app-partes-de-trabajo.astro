@@ -98,18 +98,22 @@ const jsonLd = {
 const oficis = [
   {
     t: 'Electricistas',
+    href: '/electricistas/',
     d: 'Cambios de cuadro, boletines, averías y mantenimientos de comunidades. Cada diferencial y cada metro de cable, apuntado con su precio.',
   },
   {
     t: 'Fontaneros',
+    href: '/fontaneros/',
     d: 'Fugas, calentadores y baños. Las fotos del antes cierran el «esto ya estaba así» y el parte firmado, el «yo no pedí eso».',
   },
   {
     t: 'Climatización',
+    href: '/climatizacion/',
     d: 'Instalaciones y revisiones anuales de aire y calefacción. El parte de cada visita, con el material y la firma del cliente.',
   },
   {
     t: 'Reformas',
+    href: '/reformas/',
     d: 'Obras de varios días: añades cada jornada al mismo parte y el cliente firma al terminar, con todo el material desglosado.',
   },
 ]
@@ -230,7 +234,7 @@ const comparativa = [
       <div class="oficis">
         {oficis.map((o) => (
           <article>
-            <h3>{o.t}</h3>
+            <h3><a href={o.href}>{o.t}</a></h3>
             <p>{o.d}</p>
           </article>
         ))}
@@ -275,8 +279,7 @@ const comparativa = [
       <h2>Cuánto cuesta</h2>
       <p>
         El plan Partes cuesta <strong>{eur(p.mensual)} al mes</strong>, o <strong>{eur(p.anual)} al mes</strong> en pago
-        anual, sin IVA. Los {PREUS.placesFundador} primeros clientes tienen precio de fundador:
-        <strong>{eur(p.fundador)} al mes</strong>. Pruébalo {PREUS.diesProva} días gratis, sin tarjeta y sin
+        anual, sin IVA. Los {PREUS.placesFundador} primeros clientes tienen precio de fundador: <strong>{eur(p.fundador)} al mes</strong>. Pruébalo {PREUS.diesProva} días gratis, sin tarjeta y sin
         permanencia. <a href={ruta('preus', 'es')}>Ver todos los precios</a>.
       </p>
       <aside class="plantilla">
