@@ -1,0 +1,689 @@
+---
+/**
+ * Generador gratuït de factures i pressupostos (sense registre). Tot passa al navegador: res no s'envia a cap
+ * servidor. Les dades de l'emissor i el logo es desen al navegador (localStorage) per a la propera vegada.
+ * El PDF es fa amb la impressió del navegador («Guardar como PDF»): l'estil d'impressió només deixa el full A4.
+ * Els càlculs fan servir src/calculs.ts (llegirImport, arrodonir).
+ */
+interface Props {
+  mode: 'factura' | 'presupuesto'
+}
+const { mode } = Astro.props
+const esFactura = mode === 'factura'
+const titolDoc = esFactura ? 'FACTURA' : 'PRESUPUESTO'
+const avui = new Date().toISOString().slice(0, 10)
+---
+
+<div class="gen" data-generador data-mode={mode}>
+  <form class="gen-form" data-form novalidate autocomplete="off">
+    <fieldset>
+      <legend>Tus datos</legend>
+      <div class="fila">
+        <label>Nombre o empresa<input name="eNom" placeholder="Electricitat Soler" /></label>
+        <label>NIF<input name="eNif" placeholder="12345678Z" /></label>
+      </div>
+      <label>Dirección<input name="eAdreca" placeholder="Calle, número, CP y población" /></label>
+      <div class="fila">
+        <label>Teléfono<input name="eTel" inputmode="tel" /></label>
+        <label>Correo<input name="eMail" inputmode="email" /></label>
+      </div>
+      <div class="logo-fila">
+        <label class="boto-fitxer">Añadir tu logo<input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" data-logo /></label>
+        <button type="button" class="enllac" data-treu-logo hidden>Quitar logo</button>
+        <small>Se queda en tu navegador: no se sube a ningún sitio.</small>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Cliente</legend>
+      <div class="fila">
+        <label>Nombre o razón social<input name="cNom" /></label>
+        <label>NIF<input name="cNif" /></label>
+      </div>
+      <label>Dirección<input name="cAdreca" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>{esFactura ? 'Factura' : 'Presupuesto'}</legend>
+      <div class="fila">
+        <label>Número<input name="num" placeholder={esFactura ? '2027-001' : 'P-2027-001'} /></label>
+        <label>Fecha<input type="date" name="data" value={avui} /></label>
+        {esFactura ? (
+          <label>Vencimiento<input type="date" name="venciment" /></label>
+        ) : (
+          <label>Válido hasta<input type="date" name="validesa" /></label>
+        )}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Conceptos</legend>
+      <div class="linies" data-linies></div>
+      <button type="button" class="boto boto-secundari petit" data-afegeix>+ Añadir línea</button>
+      <div class="fila">
+        {esFactura && (
+          <label>Retención IRPF
+            <select name="irpf">
+              <option value="0" selected>Sin retención</option>
+              <option value="7">7 %</option>
+              <option value="15">15 %</option>
+            </select>
+          </label>
+        )}
+        <label>Forma de pago<input name="pagament" placeholder="Transferencia" /></label>
+        <label>IBAN<input name="iban" placeholder="ES00 0000 0000 0000 0000 0000" /></label>
+      </div>
+      <label>Notas<textarea name="notes" rows="2" placeholder={esFactura ? 'Gracias por tu confianza.' : 'Los trabajos no incluidos se presupuestarán aparte.'}></textarea></label>
+    </fieldset>
+  </form>
+
+  <div class="gen-vista">
+    <div class="accions-doc">
+      <button type="button" class="boto boto-principal" data-imprimeix>Descargar PDF</button>
+      <button type="button" class="boto boto-secundari" data-nou>Empezar de nuevo</button>
+    </div>
+    <p class="ajuda">En la ventana que se abre, elige «Guardar como PDF».</p>
+
+    <article class="full-a4" data-full aria-label={`Vista previa de ${esFactura ? 'la factura' : 'el presupuesto'}`}>
+      <header class="d-cap">
+        <div>
+          <img data-v="logo" alt="" hidden />
+          <p class="d-emissor" data-v="eNom">Tu nombre o empresa</p>
+          <p class="d-petit" data-v="eDades"></p>
+        </div>
+        <div class="d-num">
+          <p class="d-titol">{titolDoc}</p>
+          <p><span>N.º</span> <strong data-v="num">—</strong></p>
+          <p><span>Fecha</span> <strong data-v="data">—</strong></p>
+          <p data-v-fila="venc"><span>{esFactura ? 'Vencimiento' : 'Válido hasta'}</span> <strong data-v="venc">—</strong></p>
+        </div>
+      </header>
+      <section class="d-client">
+        <p class="d-etiqueta">Cliente</p>
+        <p class="d-fort" data-v="cNom">—</p>
+        <p class="d-petit" data-v="cDades"></p>
+      </section>
+      <table class="d-taula">
+        <thead>
+          <tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">IVA</th><th class="n">Importe</th></tr>
+        </thead>
+        <tbody data-v="files"></tbody>
+      </table>
+      <div class="d-peu">
+        <div class="d-pag">
+          <p data-v-fila="pagament"><span>Forma de pago:</span> <span data-v="pagament"></span></p>
+          <p data-v-fila="iban"><span>IBAN:</span> <span data-v="iban"></span></p>
+          <p class="d-notes" data-v="notes"></p>
+        </div>
+        <dl class="d-totals" data-v="totals"></dl>
+      </div>
+      <footer class="d-marca">Hecho con PartePro · partepro.com</footer>
+    </article>
+  </div>
+</div>
+
+<script>
+  import { arrodonir, llegirImport } from '../calculs'
+
+  const arrel = document.querySelector<HTMLElement>('[data-generador]')!
+  const mode = arrel.dataset.mode as 'factura' | 'presupuesto'
+  const form = arrel.querySelector<HTMLFormElement>('[data-form]')!
+  const caixaLinies = arrel.querySelector<HTMLElement>('[data-linies]')!
+  const CLAU_EMISSOR = 'partepro-generador-emissor'
+  const CLAU_DOC = `partepro-generador-${mode}`
+  const EMISSOR = ['eNom', 'eNif', 'eAdreca', 'eTel', 'eMail', 'pagament', 'iban']
+
+  type Linia = { concepte: string; quantitat: string; preu: string; iva: string }
+  let linies: Linia[] = []
+  let logo = ''
+
+  const euros = (v: number) =>
+    `${v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions)} €`
+  const dataEs = (iso: string) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString('es-ES') : '—')
+  const v = (k: string) => arrel.querySelector<HTMLElement>(`[data-v="${k}"]`)!
+  const fila = (k: string) => arrel.querySelector<HTMLElement>(`[data-v-fila="${k}"]`)!
+  const camp = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value?.trim() ?? ''
+
+  // ---- Desa i recupera (només al navegador)
+  const llegeix = (clau: string) => {
+    try { return JSON.parse(localStorage.getItem(clau) || 'null') } catch { return null }
+  }
+  const desa = (clau: string, valor: unknown) => {
+    try { localStorage.setItem(clau, JSON.stringify(valor)) } catch { /* sense emmagatzematge: no passa res */ }
+  }
+
+  function pintaLinies() {
+    caixaLinies.innerHTML = ''
+    linies.forEach((l, i) => {
+      const d = document.createElement('div')
+      d.className = 'linia'
+      d.innerHTML = `
+        <label class="l-concepte">Concepto<input data-c="concepte" value=""></label>
+        <label>Cant.<input data-c="quantitat" inputmode="decimal" value=""></label>
+        <label>Precio<input data-c="preu" inputmode="decimal" value=""></label>
+        <label>IVA<select data-c="iva"><option>21</option><option>10</option><option>4</option><option>0</option></select></label>
+        <button type="button" class="treu" aria-label="Quitar línea">×</button>`
+      ;(d.querySelector('[data-c="concepte"]') as HTMLInputElement).value = l.concepte
+      ;(d.querySelector('[data-c="quantitat"]') as HTMLInputElement).value = l.quantitat
+      ;(d.querySelector('[data-c="preu"]') as HTMLInputElement).value = l.preu
+      ;(d.querySelector('[data-c="iva"]') as HTMLSelectElement).value = l.iva
+      d.addEventListener('input', (e) => {
+        const t = e.target as HTMLInputElement
+        const k = t.dataset.c as keyof Linia
+        if (k) linies[i][k] = t.value
+        actualitza()
+      })
+      d.querySelector('.treu')!.addEventListener('click', () => {
+        linies.splice(i, 1)
+        if (!linies.length) linies.push(liniaBuida())
+        pintaLinies()
+        actualitza()
+      })
+      caixaLinies.appendChild(d)
+    })
+  }
+  const liniaBuida = (): Linia => ({ concepte: '', quantitat: '1', preu: '', iva: '21' })
+
+  function actualitza() {
+    // Capçalera
+    const logoImg = v('logo') as HTMLImageElement
+    logoImg.hidden = !logo
+    if (logo) logoImg.src = logo
+    arrel.querySelector<HTMLElement>('[data-treu-logo]')!.hidden = !logo
+    v('eNom').textContent = camp('eNom') || 'Tu nombre o empresa'
+    v('eDades').textContent = [camp('eNif') && `NIF ${camp('eNif')}`, camp('eAdreca'), camp('eTel'), camp('eMail')].filter(Boolean).join(' · ')
+    v('num').textContent = camp('num') || '—'
+    v('data').textContent = dataEs(camp('data'))
+    const venc = mode === 'factura' ? camp('venciment') : camp('validesa')
+    v('venc').textContent = dataEs(venc)
+    fila('venc').hidden = !venc
+    v('cNom').textContent = camp('cNom') || '—'
+    v('cDades').textContent = [camp('cNif') && `NIF ${camp('cNif')}`, camp('cAdreca')].filter(Boolean).join(' · ')
+
+    // Línies i totals
+    const cos = v('files')
+    cos.innerHTML = ''
+    const perIva = new Map<number, number>()
+    let base = 0
+    for (const l of linies) {
+      const q = llegirImport(l.quantitat)
+      const p = llegirImport(l.preu)
+      if (!l.concepte && !p) continue
+      const imp = arrodonir(q * p)
+      base += imp
+      const t = Number(l.iva)
+      perIva.set(t, arrodonir((perIva.get(t) ?? 0) + imp))
+      const tr = document.createElement('tr')
+      for (const [txt, n] of [[l.concepte || '—', false], [q.toLocaleString('es-ES'), true], [euros(p), true], [`${t} %`, true], [euros(imp), true]] as const) {
+        const td = document.createElement('td')
+        td.textContent = String(txt)
+        if (n) td.className = 'n'
+        tr.appendChild(td)
+      }
+      cos.appendChild(tr)
+    }
+    base = arrodonir(base)
+    const totals = v('totals')
+    totals.innerHTML = ''
+    const posa = (a: string, b: string, gran = false) => {
+      const div = document.createElement('div')
+      if (gran) div.className = 'gran'
+      const dt = document.createElement('dt')
+      dt.textContent = a
+      const dd = document.createElement('dd')
+      dd.textContent = b
+      div.append(dt, dd)
+      totals.appendChild(div)
+    }
+    posa('Base imponible', euros(base))
+    let iva = 0
+    for (const [t, b] of [...perIva.entries()].sort((a, c) => c[0] - a[0])) {
+      const q = arrodonir((b * t) / 100)
+      iva += q
+      posa(perIva.size > 1 ? `IVA ${t} % (sobre ${euros(b)})` : `IVA ${t} %`, euros(q))
+    }
+    const irpf = mode === 'factura' ? Number(camp('irpf') || 0) : 0
+    const ret = arrodonir((base * irpf) / 100)
+    if (irpf) posa(`Retención IRPF ${irpf} %`, `− ${euros(ret)}`)
+    posa('TOTAL', euros(arrodonir(base + iva - ret)), true)
+
+    v('pagament').textContent = camp('pagament')
+    fila('pagament').hidden = !camp('pagament')
+    v('iban').textContent = camp('iban')
+    fila('iban').hidden = !camp('iban')
+    v('notes').textContent = camp('notes')
+
+    // Desa
+    const emissor: Record<string, string> = { logo }
+    for (const k of EMISSOR) emissor[k] = camp(k)
+    desa(CLAU_EMISSOR, emissor)
+    const doc: Record<string, unknown> = { linies }
+    for (const el of Array.from(form.elements) as HTMLInputElement[]) if (el.name && !EMISSOR.includes(el.name) && el.type !== 'file') doc[el.name] = el.value
+    desa(CLAU_DOC, doc)
+  }
+
+  function carrega() {
+    const e = llegeix(CLAU_EMISSOR)
+    if (e) {
+      logo = e.logo || ''
+      for (const k of EMISSOR) if (e[k] && form.elements.namedItem(k)) (form.elements.namedItem(k) as HTMLInputElement).value = e[k]
+    }
+    const d = llegeix(CLAU_DOC)
+    if (d) {
+      for (const [k, val] of Object.entries(d)) {
+        const el = form.elements.namedItem(k) as HTMLInputElement | null
+        if (el && typeof val === 'string' && el.type !== 'file') el.value = val
+      }
+      if (Array.isArray(d.linies) && d.linies.length) linies = d.linies
+    }
+    if (!linies.length) linies = [liniaBuida()]
+  }
+
+  form.addEventListener('input', actualitza)
+  form.addEventListener('change', actualitza)
+  arrel.querySelector('[data-afegeix]')!.addEventListener('click', () => {
+    linies.push(liniaBuida())
+    pintaLinies()
+    actualitza()
+    ;(caixaLinies.lastElementChild?.querySelector('input') as HTMLInputElement | null)?.focus()
+  })
+  arrel.querySelector<HTMLInputElement>('[data-logo]')!.addEventListener('change', (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0]
+    if (!f) return
+    if (f.size > 700_000) {
+      alert('El logo es demasiado grande. Usa una imagen de menos de 700 KB.')
+      return
+    }
+    const r = new FileReader()
+    r.onload = () => {
+      logo = String(r.result)
+      actualitza()
+    }
+    r.readAsDataURL(f)
+  })
+  arrel.querySelector('[data-treu-logo]')!.addEventListener('click', () => {
+    logo = ''
+    actualitza()
+  })
+  // Per imprimir, una còpia del full va directament dins el body i l'estil d'impressió amaga tota la resta
+  // (així no surten pàgines en blanc de la resta de la web).
+  arrel.querySelector('[data-imprimeix]')!.addEventListener('click', () => {
+    const titolAnterior = document.title
+    document.title = `${mode === 'factura' ? 'Factura' : 'Presupuesto'} ${camp('num') || ''}`.trim()
+    // Una sola còpia: si en quedava una d'abans (un mòbil que no avisa quan acaba d'imprimir), fora.
+    document.querySelectorAll('.zona-impressio').forEach((z) => z.remove())
+    const zona = document.createElement('div')
+    zona.className = 'zona-impressio'
+    zona.appendChild(arrel.querySelector('[data-full]')!.cloneNode(true))
+    document.body.appendChild(zona)
+    // Només es treu quan el navegador diu que ha acabat; mentrestant és invisible a la pantalla.
+    const neteja = () => {
+      zona.remove()
+      document.title = titolAnterior
+      window.removeEventListener('afterprint', neteja)
+    }
+    window.addEventListener('afterprint', neteja)
+    window.print()
+  })
+  arrel.querySelector('[data-nou]')!.addEventListener('click', () => {
+    if (!confirm('¿Borrar el cliente y los conceptos? Tus datos y tu logo se mantienen.')) return
+    for (const k of ['cNom', 'cNif', 'cAdreca', 'num', 'notes', 'venciment', 'validesa']) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | null
+      if (el) el.value = ''
+    }
+    linies = [liniaBuida()]
+    pintaLinies()
+    actualitza()
+  })
+
+  carrega()
+  pintaLinies()
+  actualitza()
+</script>
+
+<style>
+  .gen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .gen-form {
+    display: grid;
+    gap: 1rem;
+  }
+  fieldset {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 1.1rem 1.2rem 1.2rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+  }
+  legend {
+    padding: 0 0.3rem;
+    font-weight: 800;
+    color: var(--tinta);
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.7rem;
+  }
+  label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--linia-forta);
+    border-radius: 10px;
+    background: var(--paper);
+    font: inherit;
+    font-weight: 400;
+    color: var(--tinta);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .logo-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .logo-fila small {
+    width: 100%;
+    color: var(--suau);
+  }
+  .boto-fitxer {
+    display: inline-flex;
+    padding: 0.5rem 1rem;
+    border: 2px dashed var(--linia-forta);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .boto-fitxer input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .boto-fitxer:focus-within {
+    outline: 3px solid var(--verd-fosc);
+  }
+  .enllac {
+    background: none;
+    border: 0;
+    color: var(--tinta);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+  }
+  .linies {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .linies :global(.linia) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) 2.2rem;
+    gap: 0.45rem;
+    align-items: end;
+  }
+  /* Les línies es creen amb JavaScript: necessiten els estils del formulari amb :global */
+  .linies :global(.linia label) {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  .linies :global(.linia input),
+  .linies :global(.linia select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.4rem;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--linia-forta);
+    border-radius: 10px;
+    background: var(--paper);
+    font: inherit;
+    font-weight: 400;
+    color: var(--tinta);
+  }
+  .linies :global(.treu) {
+    height: 2.4rem;
+    border: 1px solid var(--linia-forta);
+    border-radius: 10px;
+    background: var(--blanc);
+    color: var(--tinta);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .petit {
+    min-height: 2.4rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.95rem;
+    justify-self: start;
+  }
+
+  .gen-vista {
+    position: sticky;
+    top: 5rem;
+  }
+  .accions-doc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .ajuda {
+    margin: 0.5rem 0 0.9rem;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+
+  /* ---------- El full A4 (vista prèvia i PDF) ---------- */
+  .full-a4 {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 210 / 297;
+    padding: 7%;
+    background: #fff;
+    color: #1b2a44;
+    border: 1px solid var(--linia);
+    border-radius: 6px;
+    box-shadow: 0 24px 50px -28px rgb(19 42 82 / 0.45);
+    font-size: clamp(0.5rem, 1.15vw, 0.8rem);
+    line-height: 1.35;
+    overflow: hidden;
+  }
+  .d-cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5em;
+  }
+  .d-cap img {
+    display: block;
+    max-width: 11em;
+    max-height: 5em;
+    margin-bottom: 0.6em;
+    object-fit: contain;
+  }
+  .d-emissor {
+    font-size: 1.25em;
+    font-weight: 800;
+    color: #1e3a6e;
+  }
+  .d-petit {
+    margin-top: 0.2em;
+    color: #4a5a75;
+  }
+  .d-num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .d-num span {
+    color: #6b7a93;
+  }
+  .d-titol {
+    margin-bottom: 0.4em;
+    font-size: 1.9em;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #1e3a6e;
+  }
+  .d-client {
+    margin-top: 2em;
+    padding: 0.8em 1em;
+    border: 1px solid #c9d2df;
+    border-radius: 0.5em;
+  }
+  .d-etiqueta {
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1e3a6e;
+  }
+  .d-fort {
+    font-weight: 700;
+  }
+  .d-taula {
+    width: 100%;
+    margin-top: 1.6em;
+    border-collapse: collapse;
+  }
+  .d-taula th {
+    padding: 0.5em 0.6em;
+    background: #1e3a6e;
+    color: #fff;
+    text-align: left;
+    font-weight: 600;
+  }
+  /* Les files es creen amb JavaScript: sense :global no rebrien l'estil */
+  .d-taula :global(td) {
+    padding: 0.5em 0.6em;
+    border-bottom: 1px solid #c9d2df;
+    vertical-align: top;
+  }
+  .d-taula :global(.n) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .d-peu {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 0.9fr);
+    gap: 1.5em;
+    margin-top: 1.4em;
+  }
+  .d-pag p + p {
+    margin-top: 0.3em;
+  }
+  .d-pag span:first-child {
+    color: #6b7a93;
+  }
+  .d-notes {
+    margin-top: 0.8em !important;
+    color: #4a5a75;
+    white-space: pre-line;
+  }
+  .d-totals {
+    margin: 0;
+  }
+  .d-totals :global(div) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 0.35em 0;
+    border-bottom: 1px solid #c9d2df;
+  }
+  .d-totals :global(dt) {
+    color: #4a5a75;
+  }
+  .d-totals :global(dd) {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-totals :global(.gran) {
+    border-bottom: 2px solid #1e3a6e;
+    font-weight: 800;
+    font-size: 1.15em;
+    color: #1e3a6e;
+  }
+  .d-totals :global(.gran dt) {
+    color: #1e3a6e;
+  }
+  .d-marca {
+    margin-top: auto;
+    padding-top: 0.8em;
+    border-top: 1px solid #e3e8ef;
+    font-size: 0.85em;
+    color: #6b7a93;
+  }
+
+  @media (max-width: 900px) {
+    .gen {
+      grid-template-columns: 1fr;
+    }
+    .gen-vista {
+      position: static;
+    }
+    .full-a4 {
+      font-size: clamp(0.45rem, 2.2vw, 0.8rem);
+    }
+  }
+  @media (max-width: 520px) {
+    .linies :global(.linia) {
+      grid-template-columns: 1fr 1fr 1fr 2.2rem;
+    }
+    .linies :global(.l-concepte) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .d-cap img[hidden],
+  [data-v-fila][hidden] {
+    display: none;
+  }
+  :global(.zona-impressio) {
+    display: none;
+  }
+
+  /* ---------- Impressió: només la còpia del full ---------- */
+  @media print {
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    :global(body > *:not(.zona-impressio)) {
+      display: none !important;
+    }
+    :global(.zona-impressio) {
+      display: block;
+    }
+    .full-a4 {
+      width: 210mm;
+      height: 297mm;
+      aspect-ratio: auto;
+      padding: 14mm 15mm 10mm;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 9.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .full-a4 [hidden] {
+      display: none;
+    }
+  }
+</style>

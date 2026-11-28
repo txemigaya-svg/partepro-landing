@@ -26,10 +26,21 @@ const inici = ruta('inici', idioma)
         <li><a href={ruta('preus', idioma)}>{t.nav.preus}</a></li>
         <li><a href={ruta('demo', idioma)}>{t.nav.demo}</a></li>
         <li><a href="/app-partes-de-trabajo/" hreflang="es">App de partes de trabajo</a></li>
-        <li><a href="/plantilla-parte-de-trabajo/" hreflang="es">Plantilla de parte gratis</a></li>
+        <li><a href="/blog/" hreflang="es">Blog</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={idioma === 'ca' ? 'Recursos gratuïts' : 'Recursos gratis'}>
+      <h3>{idioma === 'ca' ? 'Recursos gratuïts' : 'Recursos gratis'}</h3>
+      <ul>
+        <li><a href="/generador-facturas/" hreflang="es">Generador de facturas</a></li>
+        <li><a href="/generador-presupuestos/" hreflang="es">Generador de presupuestos</a></li>
+        <li><a href="/plantilla-parte-de-trabajo/" hreflang="es">Plantilla de parte de trabajo</a></li>
+        <li><a href="/plantilla-presupuesto/" hreflang="es">Plantilla de presupuesto</a></li>
+        <li><a href="/plantilla-factura-autonomo/" hreflang="es">Plantilla de factura</a></li>
+        <li><a href="/modelo-albaran/" hreflang="es">Modelo de albarán</a></li>
         <li><a href="/calculadora-modelo-130/" hreflang="es">Calculadora modelo 130</a></li>
         <li><a href="/calculadora-modelo-303/" hreflang="es">Calculadora modelo 303</a></li>
-        <li><a href="/blog/" hreflang="es">Blog</a></li>
+        <li><a href="/calendario-fiscal-autonomos-2027/" hreflang="es">Calendario fiscal 2027</a></li>
       </ul>
     </nav>
     <nav aria-label={t.peu.legal}>
@@ -63,7 +74,7 @@ const inici = ruta('inici', idioma)
   }
   .graella {
     display: grid;
-    grid-template-columns: 2fr repeat(3, 1fr);
+    grid-template-columns: 1.6fr repeat(4, 1fr);
     gap: 2.5rem;
   }
   .marca p {
@@ -100,6 +111,14 @@ const inici = ruta('inici', idioma)
     border-top: 1px solid rgb(255 255 255 / 0.12);
     font-size: 0.875rem;
     color: #b9c8e2;
+  }
+  @media (max-width: 1020px) {
+    .graella {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .marca {
+      grid-column: 1 / -1;
+    }
   }
   @media (max-width: 760px) {
     .graella {

@@ -181,6 +181,15 @@ const jsonLd = {
         </>
       ))}
     </section>
+
+    <nav class="altres" aria-label="Más plantillas gratis">
+      <h2>Más plantillas gratis</h2>
+      <ul>
+        <li><a href="/plantilla-presupuesto/">Plantilla de presupuesto</a></li>
+        <li><a href="/plantilla-factura-autonomo/">Plantilla de factura</a></li>
+        <li><a href="/modelo-albaran/">Modelo de albarán</a></li>
+      </ul>
+    </nav>
   </div>
 </Base>
 
@@ -330,6 +339,23 @@ const jsonLd = {
   }
   .salt .nota {
     color: #9fb2d1;
+  }
+  .altres {
+    margin-top: 3rem;
+  }
+  .altres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .altres a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--linia-forta);
+    border-radius: 99px;
+    text-decoration: none;
   }
 
   @media (max-width: 860px) {

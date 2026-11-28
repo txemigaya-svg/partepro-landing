@@ -1,0 +1,327 @@
+---
+/**
+ * Calendari fiscal de l'autònom 2027 (SEO: «calendario fiscal autónomos 2027», «calendario del contribuyente 2027»).
+ * Recurs que es pot afegir al mòbil (Google Calendar, iPhone, Outlook) per subscripció: dades a src/calendari2027.ts.
+ */
+import Base from '../layouts/Base.astro'
+import { TERMINIS, dataLlarga } from '../calendari2027'
+import { ruta } from '../i18n/rutes'
+
+const CAMI = '/calendario-fiscal-autonomos-2027/'
+const SITE = 'https://partepro.com'
+const ICS = 'partepro.com/calendario-autonomo-2027.ics'
+const google = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(`webcal://${ICS}`)}`
+const apple = `webcal://${ICS}`
+const outlook = `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(`https://${ICS}`)}&name=${encodeURIComponent('Calendario del autónomo 2027')}`
+
+const titol = 'Calendario fiscal del autónomo 2027, en tu móvil | PartePro'
+const descripcio =
+  'Todas las fechas de 2027 para autónomos (303, 130, 349, 390, 347 y renta) con los plazos reales. Añádelo gratis a tu Google Calendar, iPhone u Outlook con un clic.'
+
+const MESOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+const dia = (iso: string) => Number(iso.slice(8, 10))
+const mes = (iso: string) => `${MESOS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`
+
+const faqs = [
+  {
+    q: '¿Por qué el cuarto trimestre de 2026 acaba el 1 de febrero?',
+    a: 'Porque el plazo normal termina el 30 de enero y en 2027 cae en sábado. Cuando el último día es sábado, domingo o festivo nacional, el plazo pasa al siguiente día hábil.',
+  },
+  {
+    q: '¿Qué pasa si domicilio el pago?',
+    a: 'Si pagas por domiciliación bancaria, el plazo para presentar acaba unos días antes que el plazo general. Lo indica la Agencia Tributaria en cada campaña.',
+  },
+  {
+    q: '¿Se actualiza solo si cambia alguna fecha?',
+    a: 'Sí, si lo añades con los botones de Google, iPhone u Outlook: es una suscripción, y si corregimos una fecha (por ejemplo, cuando se publiquen las de la renta) te llega sola.',
+  },
+  {
+    q: '¿Me sirve si estoy en módulos?',
+    a: 'Solo en parte. Este calendario es para autónomos en estimación directa y régimen general de IVA, que son la mayoría. En módulos presentas el 131 en lugar del 130 y otros modelos de IVA.',
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: titol,
+      url: `${SITE}${CAMI}`,
+      description: descripcio,
+      inLanguage: 'es',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Contabilidad', item: `${SITE}${ruta('comptabilitat', 'es')}` },
+        { '@type': 'ListItem', position: 3, name: 'Calendario fiscal 2027', item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={titol} descripcio={descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor amplada">
+      <nav class="molles" aria-label="Estás en">
+        <a href="/">PartePro</a> <span aria-hidden="true">›</span> <a href={ruta('comptabilitat', 'es')}>Contabilidad</a> <span aria-hidden="true">›</span> <span>Calendario fiscal 2027</span>
+      </nav>
+      <h1>Calendario fiscal del autónomo 2027, en tu móvil</h1>
+      <p class="entradeta">
+        Todas las fechas de Hacienda de 2027 con el último día real de cada plazo. Añádelo a tu calendario con un clic y
+        te avisará cinco días antes de cada una.
+      </p>
+      <div class="afegir">
+        <a href={google} class="boto boto-principal" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+        <a href={apple} class="boto boto-secundari">Añadir al iPhone o Mac</a>
+        <a href={outlook} class="boto boto-secundari" target="_blank" rel="noopener">Añadir a Outlook</a>
+      </div>
+      <p class="nota">Gratis · sin registro · se actualiza solo · o <a href="/calendario-autonomo-2027.ics" download>descarga el archivo .ics</a></p>
+    </div>
+  </section>
+
+  <section class="calendari-zona">
+    <div class="contenidor amplada">
+      <ol class="calendari">
+        {TERMINIS.map((t, i) => (
+          <li class:list={[{ provisional: t.provisional }]}>
+            {(i === 0 || mes(TERMINIS[i - 1].data) !== mes(t.data)) && <p class="mes">{mes(t.data)}</p>}
+            <article>
+              <div class="dia" aria-hidden="true">
+                <strong>{dia(t.data)}</strong>
+                <span>{MESOS[Number(t.data.slice(5, 7)) - 1].slice(0, 3)}</span>
+              </div>
+              <div class="info">
+                <h2>{t.titol}</h2>
+                <p class="quan">Hasta el {dataLlarga(t.data)}{t.provisional && ' · fecha provisional'}</p>
+                <p class="models">Modelos {t.models}</p>
+                <p>{t.qui}.</p>
+                {t.nota && <p class="nota-terme">{t.nota}</p>}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="contenidor amplada cos">
+    <section>
+      <h2>Qué cambia en 2027</h2>
+      <ul>
+        <li><strong>El 130 baja al 19 %</strong> desde el primer trimestre si tu cifra de negocios de 2025 fue inferior a 250.000 €.</li>
+        <li><strong>En el 130 del cuarto trimestre de 2026</strong> (el que presentas hasta el 1 de febrero) los gastos de difícil justificación son del 10 %, con un máximo de 3.000 €.</li>
+        <li><strong>IVA anual voluntario</strong> para quien factura menos de 85.000 €: la opción se abre en marzo.</li>
+      </ul>
+      <p>Te lo explicamos en <a href="/blog/iva-autonomos-85000-euros-decreto-2026/">qué cambia con el decreto de autónomos</a>, y puedes hacer las cuentas con la <a href="/calculadora-modelo-130/">calculadora del modelo 130</a> y la <a href="/calculadora-modelo-303/">del modelo 303</a>.</p>
+    </section>
+
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
+
+    <aside class="salt">
+      <h2>¿Y si además te dijera cuánto te toca pagar?</h2>
+      <p>
+        La contabilidad de PartePro tiene este calendario dentro, con los días que quedan, y te calcula el 303, el 130 y
+        el 349 con tus facturas y tus gastos.
+      </p>
+      <div class="afegir">
+        <a href={ruta('comptabilitat', 'es')} class="boto boto-principal">Ver la contabilidad</a>
+        <a href={ruta('demo', 'es')} class="boto boto-secundari">Pide una demo</a>
+      </div>
+    </aside>
+
+    <p class="avis">
+      Fechas calculadas a partir de los plazos de cada modelo y de la regla del día hábil siguiente, para autónomos en
+      estimación directa y régimen general de IVA. Las marcadas como provisionales dependen de normas que aún no se han
+      publicado. Compruébalas en la sede electrónica de la Agencia Tributaria antes de presentar. Revisado el 28 de
+      noviembre de 2026.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .amplada {
+    max-width: 50rem;
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .afegir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .nota a {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  .calendari-zona {
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .calendari {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mes {
+    margin: 1.25rem 0 0.5rem;
+    font-weight: 800;
+    text-transform: capitalize;
+    color: var(--suau);
+  }
+  .calendari article {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+  }
+  .provisional article {
+    border-style: dashed;
+  }
+  .dia {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    height: 4.5rem;
+    border-radius: 14px;
+    background: var(--tinta);
+    color: var(--blanc);
+    line-height: 1;
+  }
+  .dia strong {
+    font-size: 1.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .dia span {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--verd);
+    font-weight: 700;
+  }
+  .provisional .dia {
+    background: var(--paper);
+    color: var(--tinta);
+    border: 1px dashed var(--linia-forta);
+  }
+  .info h2 {
+    font-size: 1.1rem;
+    color: var(--tinta);
+  }
+  .info p {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    color: #334866;
+    line-height: 1.5;
+  }
+  .quan {
+    font-weight: 700;
+    color: var(--tinta) !important;
+  }
+  .models {
+    font-weight: 600;
+    color: var(--verd-fosc) !important;
+  }
+  .nota-terme {
+    color: var(--suau) !important;
+    font-size: 0.88rem !important;
+  }
+
+  .cos {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos > * + * {
+    margin-top: 3rem;
+  }
+  .cos h2 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos h3 {
+    margin: 1.4rem 0 0.3rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.4rem;
+  }
+  .cos ul + p {
+    margin-top: 1rem;
+  }
+  .cos strong {
+    color: var(--tinta);
+  }
+  .cos a:not(.boto) {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .salt {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--tinta);
+    color: #d6e0f0;
+    border-radius: var(--radi);
+  }
+  .salt h2 {
+    color: var(--blanc);
+  }
+  .salt .boto-secundari {
+    color: var(--blanc);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .avis {
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+</style>

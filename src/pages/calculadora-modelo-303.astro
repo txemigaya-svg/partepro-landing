@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: '¿Cuándo se presenta el 303?',
-    a: 'Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero el del cuarto trimestre. Si domicilias el pago, el plazo acaba unos días antes.',
+    a: 'Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero el del cuarto trimestre; si el último día cae en fin de semana o festivo, pasa al siguiente día hábil (el del 4T de 2026 acaba el 1 de febrero de 2027). Si domicilias el pago, el plazo acaba unos días antes.',
   },
 ]
 ---
@@ -93,7 +93,7 @@ const faqs = [
       </tbody>
     </table>
     <p class="total"><span data-r="etiqueta">A ingresar</span><strong data-r="resultat">{euros(Math.max(0, r.resultat))}</strong></p>
-    <p class="missatge" data-r="missatge">Plazo del 4T: del 1 al 30 de enero.</p>
+    <p class="missatge" data-r="missatge">Plazo del 4T de 2026: hasta el lunes 1 de febrero de 2027.</p>
   </div>
 
 <Fragment slot="text">
@@ -139,7 +139,7 @@ const faqs = [
     '1': 'del 1 al 20 de abril',
     '2': 'del 1 al 20 de julio',
     '3': 'del 1 al 20 de octubre',
-    '4': 'del 1 al 30 de enero',
+    '4': 'del 1 al 30 de enero (el del 4T de 2026, hasta el 1 de febrero de 2027)',
   }
 
   function actualitza() {

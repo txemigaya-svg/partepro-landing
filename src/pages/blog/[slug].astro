@@ -1,0 +1,26 @@
+---
+/**
+ * Articles programats: el contingut és a src/articles/<slug>.astro i les dades a src/blog.ts.
+ * Només es generen els que ja tenen data d'avui o anterior (ARTICLES). Els altres no existeixen fins que
+ * es torni a construir la web el seu dia (ho fa el workflow de publicació setmanal).
+ */
+import PaginaArticle from '../../components/PaginaArticle.astro'
+import { ARTICLES } from '../../blog'
+
+export const prerender = true
+
+export function getStaticPaths() {
+  const continguts = import.meta.glob('../../articles/*.astro', { eager: true }) as Record<string, { default: unknown }>
+  return ARTICLES.flatMap((a) => {
+    const modul = continguts[`../../articles/${a.slug}.astro`]
+    return modul ? [{ params: { slug: a.slug }, props: { Contingut: modul.default } }] : []
+  })
+}
+
+const { slug } = Astro.params
+const { Contingut } = Astro.props as { Contingut: any }
+---
+
+<PaginaArticle slug={slug!}>
+  <Contingut />
+</PaginaArticle>

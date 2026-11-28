@@ -1,0 +1,48 @@
+---
+/** Generador de pressupostos gratis (SEO: «hacer presupuesto online gratis», «generador de presupuestos»). */
+import PaginaGenerador from '../components/PaginaGenerador.astro'
+
+const faqs = [
+  { q: '¿Es gratis de verdad?', a: 'Sí. No tienes que registrarte ni dejar el correo, y puedes hacer tantos presupuestos como quieras.' },
+  {
+    q: '¿Dónde se guardan mis datos?',
+    a: 'Solo en tu navegador. Tus datos, tu logo y el último presupuesto se quedan en este ordenador o móvil para la próxima vez; no se envían a ningún servidor.',
+  },
+  {
+    q: '¿Cómo descargo el PDF?',
+    a: 'Pulsa «Descargar PDF» y, en la ventana de impresión, elige «Guardar como PDF». En el móvil, la opción aparece al compartir o imprimir.',
+  },
+  {
+    q: '¿Puedo poner IVA distinto en cada línea?',
+    a: 'Sí: cada concepto lleva su IVA (21, 10, 4 o 0 %) y el total los suma por separado. Recuerda que en una reforma de vivienda el 10 % se aplica a toda la obra o a nada.',
+  },
+  {
+    q: '¿Y cuando el cliente lo acepta?',
+    a: 'Haz la factura con el generador de facturas. O, con PartePro, conviertes el presupuesto aceptado en factura con un clic.',
+  },
+]
+---
+
+<PaginaGenerador
+  mode="presupuesto"
+  cami="/generador-presupuestos/"
+  titol="Hacer un presupuesto online gratis, sin registro | PartePro"
+  descripcio="Crea tu presupuesto online gratis: tus datos y tu logo, conceptos con IVA, validez y forma de pago. Descárgalo en PDF al momento y envíalo a tu cliente."
+  h1="Haz tu presupuesto online gratis"
+  entradeta="Rellena tus datos, los del cliente y las partidas, y descarga el presupuesto en PDF con tu logo, listo para enviar por WhatsApp o correo."
+  molla="Generador de presupuestos"
+  faqs={faqs}
+>
+  <Fragment slot="text">
+    <section>
+      <h2>Cómo hacer un presupuesto que te acepten</h2>
+      <ul>
+        <li><strong>Separa mano de obra y material:</strong> el cliente confía en lo que entiende.</li>
+        <li><strong>Pon una fecha de validez,</strong> sobre todo si el material sube a menudo.</li>
+        <li><strong>Indica la forma de pago</strong> y, en obras grandes, el anticipo.</li>
+        <li><strong>Envíalo rápido:</strong> el primero que llega con un presupuesto claro se queda muchas obras.</li>
+      </ul>
+      <p>Si prefieres rellenarlo a mano o en Excel, tienes la <a href="/plantilla-presupuesto/">plantilla de presupuesto gratis</a>.</p>
+    </section>
+  </Fragment>
+</PaginaGenerador>

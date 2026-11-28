@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- Plantilla de factura per a autònoms (A4), amb les dades que exigeix el Reglament de facturació (RD 1619/2012, art. 6). -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla de factura para autónomos · PartePro</title>
+<link rel="stylesheet" href="base.css">
+<style>.client-factura .camp { grid-template-columns: 30mm 1fr; }</style>
+</head>
+<body>
+  <div class="cap">
+    <div>
+      <p class="titol">FACTURA</p>
+      <p class="sub">Emisor: nombre y apellidos · NIF · Dirección completa</p>
+      <div class="linia" style="width:100mm"></div>
+      <div class="linia" style="width:100mm"></div>
+    </div>
+    <div class="num">
+      <span>N.º factura (serie)</span><div class="linia"></div>
+      <span>Fecha de expedición</span><div class="linia"></div>
+      <span>Fecha del trabajo</span><div class="linia"></div>
+    </div>
+  </div>
+
+  <div class="blocs" style="grid-template-columns:1fr">
+    <fieldset>
+      <legend>Cliente</legend>
+      <div class="blocs client-factura" style="margin-top:0;gap:6mm">
+        <div>
+          <div class="camp"><span>Nombre o razón social</span><div class="linia"></div></div>
+          <div class="camp"><span>NIF</span><div class="linia"></div></div>
+        </div>
+        <div>
+          <div class="camp"><span>Dirección</span><div class="linia"></div></div>
+          <div class="camp"><span>CP y población</span><div class="linia"></div></div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  <h2>Detalle</h2>
+  <table>
+    <thead><tr><th>Concepto</th><th style="width:18mm" class="dreta">Cantidad</th><th style="width:24mm" class="dreta">Precio</th><th style="width:26mm" class="dreta">Importe</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="peu-taula">
+    <div class="condicions">
+      <h2 style="margin-top:0">Pago</h2>
+      <div class="camp"><span>Forma de pago</span><div class="linia"></div></div>
+      <div class="camp"><span>IBAN</span><div class="linia"></div></div>
+      <div class="camp"><span>Vencimiento</span><div class="linia"></div></div>
+      <p class="petit" style="margin-top:2mm">Si la operación está exenta de IVA, indica aquí el artículo de la ley que lo justifica.</p>
+      <div class="linia"></div>
+    </div>
+    <div class="totals">
+      <span>Base imponible</span><span></span>
+      <span>IVA ____ %</span><span></span>
+      <span>Retención IRPF ____ %</span><span></span>
+      <span class="gran">TOTAL</span><span class="gran"></span>
+    </div>
+  </div>
+
+  <div class="espai"></div>
+  <div class="marca">
+    <span>Plantilla gratuita de <b>Parte<i>Pro</i></b>. Úsala y compártela libremente.</span>
+    <span>Facturas desde el parte firmado, en el móvil: <b>partepro.com</b></span>
+  </div>
+</body>
+</html>

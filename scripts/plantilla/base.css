@@ -1,0 +1,43 @@
+/* Estil comú de les plantilles A4 (pressupost, factura, albarà). El parte de treball té el seu a plantilla.html. */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 210mm; height: 297mm; padding: 11mm 13mm 8mm;
+  font: 9.5pt/1.3 "Segoe UI", Arial, sans-serif; color: #1b2a44;
+  display: flex; flex-direction: column; background: #fff;
+}
+.cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+.titol { font-size: 20pt; font-weight: 800; letter-spacing: .06em; color: #1E3A6E; margin: 0; }
+.sub { margin: 1mm 0 0; color: #6b7a93; font-size: 8.5pt; }
+.num { display: grid; grid-template-columns: auto 34mm; gap: 1.5mm 2mm; align-items: end; font-size: 8.5pt; }
+.num span { color: #6b7a93; text-align: right; }
+.linia { border-bottom: 1px solid #9aa8bd; height: 5.5mm; }
+.blocs { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4.5mm; }
+fieldset { border: 1px solid #c9d2df; border-radius: 2.5mm; margin: 0; padding: 2mm 3.5mm 3mm; }
+legend { padding: 0 1.5mm; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1E3A6E; }
+.camp { display: grid; grid-template-columns: 24mm 1fr; align-items: end; gap: 2mm; margin-top: 1.6mm; font-size: 8.5pt; }
+.camp span { color: #6b7a93; }
+h2 { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1E3A6E; margin: 4mm 0 1.5mm; }
+.caixa-text { border: 1px solid #c9d2df; border-radius: 2.5mm; padding: 1mm 3.5mm 2.5mm; }
+.caixa-text .linia { height: 6.5mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+th { background: #1E3A6E; color: #fff; font-weight: 600; text-align: left; padding: 1.6mm 2mm; }
+th:first-child { border-top-left-radius: 2mm; } th:last-child { border-top-right-radius: 2mm; }
+td { border-bottom: 1px solid #c9d2df; height: 6.6mm; padding: 0 2mm; }
+td + td { border-left: 1px solid #e3e8ef; }
+.dreta { text-align: right; }
+.peu-taula { display: grid; grid-template-columns: 1fr 64mm; gap: 6mm; margin-top: 4mm; }
+.totals { display: grid; grid-template-columns: 1fr 26mm; font-size: 9pt; align-content: start; }
+.totals span { padding: 1.4mm 2mm; border-bottom: 1px solid #c9d2df; }
+.totals span:nth-child(odd) { color: #4a5a75; }
+.totals .gran { font-weight: 800; color: #1E3A6E; font-size: 10.5pt; border-bottom: 2px solid #1E3A6E; }
+.firmes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+.firma { border: 1px solid #c9d2df; border-radius: 2.5mm; padding: 2mm 3.5mm 3mm; }
+.caixa { height: 13mm; }
+.petit { font-size: 7.5pt; color: #6b7a93; margin: 0 0 1mm; }
+.condicions { font-size: 8pt; color: #4a5a75; }
+.condicions .camp { grid-template-columns: 30mm 1fr; }
+.espai { flex: 1; }
+.marca { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e3e8ef; padding-top: 2.5mm; font-size: 7.5pt; color: #6b7a93; }
+.marca b { color: #1E3A6E; } .marca b i { font-style: normal; color: #27ae60; }

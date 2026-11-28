@@ -1,0 +1,48 @@
+---
+/** Generador de factures gratis (SEO: «generador de facturas gratis», «hacer factura online gratis autónomo»). */
+import PaginaGenerador from '../components/PaginaGenerador.astro'
+
+const faqs = [
+  { q: '¿Es gratis de verdad?', a: 'Sí. No tienes que registrarte ni dejar el correo, y puedes hacer tantas facturas como quieras.' },
+  {
+    q: '¿Dónde se guardan mis datos?',
+    a: 'Solo en tu navegador. Tus datos, tu logo y la última factura se quedan en este ordenador o móvil para la próxima vez; no se envían a ningún servidor.',
+  },
+  {
+    q: '¿Cómo descargo el PDF?',
+    a: 'Pulsa «Descargar PDF» y, en la ventana de impresión, elige «Guardar como PDF». En el móvil, la opción aparece al compartir o imprimir.',
+  },
+  {
+    q: '¿Llevan la numeración solas?',
+    a: 'No: el número lo pones tú, y tiene que ser correlativo, sin saltos. Si quieres que se numeren solas y queden guardadas, eso lo hace PartePro.',
+  },
+  {
+    q: '¿Valen estas facturas con Verifactu?',
+    a: 'Hoy son válidas si llevan todos los datos obligatorios. Verifactu afectará a los programas de facturación antes del 6 de octubre de 2028, según el Real Decreto-ley 43/2026 (pendiente de convalidación). Un generador que solo rellena e imprime la factura, sin llevar tus libros, no es un programa de facturación de los que regula Verifactu, pero si tienes dudas, consulta a tu asesor.',
+  },
+]
+---
+
+<PaginaGenerador
+  mode="factura"
+  cami="/generador-facturas/"
+  titol="Generador de facturas gratis para autónomos | PartePro"
+  descripcio="Haz tu factura online gratis y sin registro: tus datos y tu logo, conceptos con IVA, retención de IRPF y el total calculado. Descárgala en PDF al momento."
+  h1="Generador de facturas gratis para autónomos"
+  entradeta="Rellena tus datos, los del cliente y los conceptos, y descarga la factura en PDF con tu logo. El IVA, la retención y el total se calculan solos."
+  molla="Generador de facturas"
+  faqs={faqs}
+>
+  <Fragment slot="text">
+    <section>
+      <h2>Qué tiene que llevar tu factura</h2>
+      <ul>
+        <li><strong>Número correlativo</strong> y fecha de expedición.</li>
+        <li><strong>Tus datos y los del cliente:</strong> nombre o razón social, NIF y dirección.</li>
+        <li><strong>Los conceptos</strong> con su precio, y la base, el tipo de IVA y la cuota por separado.</li>
+        <li><strong>La retención de IRPF</strong> si eres profesional y facturas a una empresa o a otro autónomo. Los oficios normalmente no la llevan.</li>
+      </ul>
+      <p>Lo explicamos con detalle en la <a href="/plantilla-factura-autonomo/">plantilla de factura para autónomos</a>, que también puedes descargar en Excel.</p>
+    </section>
+  </Fragment>
+</PaginaGenerador>

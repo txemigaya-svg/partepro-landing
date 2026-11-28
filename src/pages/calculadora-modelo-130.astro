@@ -109,7 +109,7 @@ const faqs = [
       </tbody>
     </table>
     <p class="total"><span data-r="etiqueta">A ingresar</span><strong data-r="resultat">{euros(r.aIngressar)}</strong></p>
-    <p class="missatge" data-r="missatge">Plazo: del 1 al 30 de enero de 2027.</p>
+    <p class="missatge" data-r="missatge">Plazo: hasta el lunes 1 de febrero de 2027 (el 30 de enero es sábado).</p>
   </div>
 
 <Fragment slot="text">
@@ -140,8 +140,9 @@ const faqs = [
       <li><strong>1T:</strong> del 1 al 20 de abril.</li>
       <li><strong>2T:</strong> del 1 al 20 de julio.</li>
       <li><strong>3T:</strong> del 1 al 20 de octubre.</li>
-      <li><strong>4T:</strong> del 1 al 30 de enero del año siguiente.</li>
+      <li><strong>4T:</strong> del 1 al 30 de enero del año siguiente. Si el último día cae en fin de semana o festivo, pasa al siguiente día hábil: el del 4T de 2026 acaba el 1 de febrero de 2027.</li>
     </ul>
+    <p>En 2027 algunos plazos se mueven por caer en fin de semana: el del cuarto trimestre de 2026 acaba el 1 de febrero. Añade todas las fechas a tu móvil con el <a href="/calendario-fiscal-autonomos-2027/">calendario fiscal del autónomo 2027</a>.</p>
     <p>¿También presentas el IVA? Tienes la <a href="/calculadora-modelo-303/">calculadora del modelo 303</a>.</p>
   </section>
 </Fragment>
@@ -181,7 +182,8 @@ const faqs = [
     r('retencions').textContent = `− ${euros(e.retencions)}`
     r('resultat').textContent = euros(res.aIngressar)
     r('etiqueta').textContent = res.resultat > 0 ? 'A ingresar' : 'Este trimestre no pagas'
-    const termini = tri === '4' ? `del 1 al 30 de enero de ${any + 1}` : `${TERMINIS[tri]} de ${any}`
+    const termini4T: Record<number, string> = { 2026: 'hasta el lunes 1 de febrero de 2027', 2027: 'hasta el lunes 31 de enero de 2028' }
+    const termini = tri === '4' ? termini4T[any] : `${TERMINIS[tri]} de ${any}`
     r('missatge').textContent =
       res.resultat > 0
         ? `Plazo: ${termini}.`

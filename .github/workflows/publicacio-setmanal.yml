@@ -1,0 +1,42 @@
+# Publicació setmanal del blog.
+# Els articles amb data futura (src/blog.ts) no surten fins que la web es torna a construir el seu dia.
+# Cada dilluns a les 6:00 UTC (7:00 a l'hivern i 8:00 a l'estiu a Espanya) mira si hi ha algun article amb data
+# dels últims 7 dies i, si n'hi ha, fa un commit buit a main: Vercel el detecta i publica la web amb l'article.
+# També es pot llançar a mà des de la pestanya Actions de GitHub («Run workflow»).
+name: Publicació setmanal del blog
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hi ha algun article per publicar aquesta setmana?
+        id: mira
+        run: |
+          avui=$(date -u +%F)
+          fa7=$(date -u -d '6 days ago' +%F)
+          noves=""
+          for d in $(grep -oE "data: '[0-9]{4}-[0-9]{2}-[0-9]{2}'" src/blog.ts | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}"); do
+            if [[ "$d" > "$fa7" || "$d" == "$fa7" ]] && [[ "$d" < "$avui" || "$d" == "$avui" ]]; then noves="$noves $d"; fi
+          done
+          echo "Dates d'aquesta setmana:${noves:- cap}"
+          if [ -n "$noves" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "publica=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit buit perquè Vercel publiqui
+        if: steps.mira.outputs.publica == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Publicació setmanal del blog ($(date -u +%F))"
+          git push

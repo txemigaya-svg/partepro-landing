@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Plantilla de presupuesto (A4). La genera scripts/plantilla/generar.cjs -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla de presupuesto · PartePro</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+  <div class="cap">
+    <div>
+      <p class="titol">PRESUPUESTO</p>
+      <p class="sub">Nombre o empresa · NIF · Teléfono · Dirección · Correo</p>
+      <div class="linia" style="width:100mm"></div>
+    </div>
+    <div class="num">
+      <span>N.º presupuesto</span><div class="linia"></div>
+      <span>Fecha</span><div class="linia"></div>
+      <span>Válido hasta</span><div class="linia"></div>
+    </div>
+  </div>
+
+  <div class="blocs">
+    <fieldset>
+      <legend>Cliente</legend>
+      <div class="camp"><span>Nombre</span><div class="linia"></div></div>
+      <div class="camp"><span>NIF / DNI</span><div class="linia"></div></div>
+      <div class="camp"><span>Teléfono</span><div class="linia"></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Obra</legend>
+      <div class="camp"><span>Dirección</span><div class="linia"></div></div>
+      <div class="camp"><span>Población</span><div class="linia"></div></div>
+      <div class="camp"><span>Plazo previsto</span><div class="linia"></div></div>
+    </fieldset>
+  </div>
+
+  <h2>Descripción de los trabajos</h2>
+  <div class="caixa-text"><div class="linia"></div><div class="linia"></div><div class="linia"></div></div>
+
+  <h2>Partidas</h2>
+  <table>
+    <thead><tr><th>Concepto</th><th style="width:16mm" class="dreta">Cant.</th><th style="width:16mm">Unidad</th><th style="width:22mm" class="dreta">Precio</th><th style="width:24mm" class="dreta">Importe</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="peu-taula">
+    <div class="condicions">
+      <h2 style="margin-top:0">Condiciones</h2>
+      <div class="camp"><span>Forma de pago</span><div class="linia"></div></div>
+      <div class="camp"><span>Anticipo</span><div class="linia"></div></div>
+      <div class="camp"><span>Garantía</span><div class="linia"></div></div>
+      <p class="petit" style="margin-top:2mm">Los trabajos no incluidos en este presupuesto se presupuestarán aparte antes de hacerlos.</p>
+    </div>
+    <div class="totals">
+      <span>Base imponible</span><span></span>
+      <span>IVA ____ %</span><span></span>
+      <span class="gran">TOTAL</span><span class="gran"></span>
+    </div>
+  </div>
+
+  <div class="firmes">
+    <div class="firma">
+      <p class="petit">Acepto el presupuesto y sus condiciones.</p>
+      <div class="caixa"></div>
+      <div class="camp"><span>Firma cliente</span><div class="linia"></div></div>
+      <div class="camp"><span>Nombre y fecha</span><div class="linia"></div></div>
+    </div>
+    <div class="firma">
+      <p class="petit">&nbsp;</p>
+      <div class="caixa"></div>
+      <div class="camp"><span>Firma empresa</span><div class="linia"></div></div>
+      <div class="camp"><span>Nombre</span><div class="linia"></div></div>
+    </div>
+  </div>
+
+  <div class="espai"></div>
+  <div class="marca">
+    <span>Plantilla gratuita de <b>Parte<i>Pro</i></b>. Úsala y compártela libremente.</span>
+    <span>Presupuestos y facturas en el móvil: <b>partepro.com</b></span>
+  </div>
+</body>
+</html>

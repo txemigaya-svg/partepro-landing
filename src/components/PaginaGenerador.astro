@@ -1,0 +1,196 @@
+---
+/**
+ * Pàgina d'un generador gratuït (/generador-facturas/, /generador-presupuestos/). El generador és Generador.astro;
+ * aquí hi ha la portada, el text de SEO (slot «text»), les preguntes i la crida a PartePro.
+ */
+import Base from '../layouts/Base.astro'
+import Generador from './Generador.astro'
+import { PREUS } from '../config'
+import { ruta } from '../i18n/rutes'
+
+interface Props {
+  mode: 'factura' | 'presupuesto'
+  cami: string
+  titol: string
+  descripcio: string
+  h1: string
+  entradeta: string
+  molla: string
+  faqs: { q: string; a: string }[]
+}
+const { mode, cami, titol, descripcio, h1, entradeta, molla, faqs } = Astro.props
+const SITE = 'https://partepro.com'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: h1,
+      url: `${SITE}${cami}`,
+      description: descripcio,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      inLanguage: 'es',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      publisher: { '@type': 'Organization', name: 'PartePro', url: SITE },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: molla, item: `${SITE}${cami}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={cami} titol={titol} descripcio={descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor">
+      <nav class="molles" aria-label="Estás en">
+        <a href="/">PartePro</a> <span aria-hidden="true">›</span> <span>{molla}</span>
+      </nav>
+      <h1>{h1}</h1>
+      <p class="entradeta">{entradeta}</p>
+      <p class="nota">Gratis · sin registro · tus datos no salen de tu navegador</p>
+    </div>
+  </section>
+
+  <section class="zona">
+    <div class="contenidor">
+      <Generador mode={mode} />
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <aside class="salt">
+      <h2>¿Quieres que se numeren solas y no perder ninguna?</h2>
+      <p>
+        Con PartePro guardas tus clientes, la numeración va sola, conviertes el presupuesto en factura con un clic y ves
+        qué te deben. Y si haces partes, el cliente firma en tu móvil y la factura sale del parte.
+      </p>
+      <div class="accions">
+        <a href="/app-partes-de-trabajo/" class="boto boto-principal">Ver PartePro</a>
+        <a href={ruta('demo', 'es')} class="boto boto-secundari">Pide una demo</a>
+      </div>
+      <p class="nota-salt">{PREUS.diesProva} días gratis · sin tarjeta · sin permanencia</p>
+    </aside>
+
+    <slot name="text" />
+
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3rem) 1.5rem;
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    max-width: 22ch;
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .nota {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .zona {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .text {
+    max-width: 46rem;
+  }
+  .cos {
+    padding-block: 1rem clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos > :global(* + *) {
+    margin-top: 3rem;
+  }
+  .cos :global(h2) {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos :global(h3) {
+    margin: 1.4rem 0 0.3rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos :global(p + p),
+  .cos :global(p + ul),
+  .cos :global(ul + p) {
+    margin-top: 1rem;
+  }
+  .cos :global(ul),
+  .cos :global(ol) {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.4rem;
+  }
+  .cos :global(strong) {
+    color: var(--tinta);
+  }
+  .cos :global(a:not(.boto)) {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .salt {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--tinta);
+    color: #d6e0f0;
+    border-radius: var(--radi);
+  }
+  .salt h2 {
+    color: var(--blanc) !important;
+  }
+  .salt .accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .salt .boto-secundari {
+    color: var(--blanc);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .nota-salt {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: #9fb2d1;
+  }
+</style>

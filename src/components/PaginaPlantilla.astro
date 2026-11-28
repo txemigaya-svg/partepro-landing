@@ -1,0 +1,338 @@
+---
+/**
+ * Pàgina d'una plantilla descarregable (pressupost, factura, albarà). Contingut a src/plantilles.ts.
+ * Descàrrega directa, sense demanar el correu (decisió de SEO: el contingut tancat no posiciona ni rep enllaços).
+ */
+import Base from '../layouts/Base.astro'
+import { PLANTILLES, plantilla } from '../plantilles'
+import { PREUS } from '../config'
+import { ruta } from '../i18n/rutes'
+
+interface Props {
+  slug: string
+}
+const p = plantilla(Astro.props.slug)
+const SITE = 'https://partepro.com'
+const CAMI = `/${p.slug}/`
+const FITXER = `/descargas/${p.fitxer}`
+const sensHtml = (s: string) => s.replace(/<[^>]+>/g, '')
+const altres = [
+  { href: '/plantilla-parte-de-trabajo/', nom: 'Plantilla de parte de trabajo' },
+  ...PLANTILLES.filter((x) => x.slug !== p.slug).map((x) => ({ href: `/${x.slug}/`, nom: x.nom })),
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: p.titol,
+      url: `${SITE}${CAMI}`,
+      description: p.descripcio,
+      inLanguage: 'es',
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${FITXER}.png` },
+      hasPart: [
+        { '@type': 'DigitalDocument', name: `${p.nom} (PDF)`, encodingFormat: 'application/pdf', url: `${SITE}${FITXER}.pdf`, isAccessibleForFree: true },
+        {
+          '@type': 'DigitalDocument',
+          name: `${p.nom} (Excel)`,
+          encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          url: `${SITE}${FITXER}.xlsx`,
+          isAccessibleForFree: true,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: p.nom, item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={p.titol} descripcio={p.descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor hero-graella">
+      <div>
+        <nav class="molles" aria-label="Estás en">
+          <a href="/">PartePro</a> <span aria-hidden="true">›</span> <span>{p.nom}</span>
+        </nav>
+        <h1>{p.h1}</h1>
+        <p class="entradeta">{p.entradeta}</p>
+        <div class="baixades">
+          <a href={`${FITXER}.pdf`} class="boto boto-principal" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
+            Descargar PDF
+          </a>
+          <a href={`${FITXER}.xlsx`} class="boto boto-secundari" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
+            Descargar Excel
+          </a>
+        </div>
+        <p class="nota">Gratis · sin dejar el correo · A4, lista para imprimir</p>
+        {p.generador && <p class="nota">¿Prefieres hacerla en la web? Usa el <a href={p.generador}>generador online gratis</a>, con tu logo.</p>}
+      </div>
+      <a href={`${FITXER}.pdf`} class="mostra" aria-label={`Ver la ${p.nom.toLowerCase()} en PDF`}>
+        <img src={`${FITXER}.png`} width="1191" height="1684" alt={p.alt} loading="eager" />
+      </a>
+    </div>
+  </section>
+
+  <div class="contenidor text cos">
+    <section>
+      <h2>Qué incluye</h2>
+      <ul class="check">
+        {p.inclou.map((x) => <li set:html={x} />)}
+      </ul>
+    </section>
+
+    {p.seccions.map((s) => (
+      <section>
+        <h2>{s.titol}</h2>
+        <Fragment set:html={s.html} />
+      </section>
+    ))}
+
+    <aside class="salt">
+      <h2>{p.salt.titol}</h2>
+      <p>{p.salt.text}</p>
+      <div class="baixades">
+        <a href="/app-partes-de-trabajo/" class="boto boto-principal">Ver PartePro</a>
+        <a href={ruta('demo', 'es')} class="boto boto-secundari">Pide una demo</a>
+      </div>
+      <p class="nota">{PREUS.diesProva} días gratis · sin tarjeta · sin permanencia</p>
+    </aside>
+
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      {p.faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
+
+    <nav class="altres" aria-label="Más plantillas gratis">
+      <h2>Más plantillas gratis</h2>
+      <ul>
+        {altres.map((x) => (
+          <li><a href={x.href}>{x.nom}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .hero-graella {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .baixades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .baixades svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .nota a {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .mostra {
+    display: block;
+    justify-self: center;
+    width: min(100%, 24rem);
+    transform: rotate(1.5deg);
+    transition: transform 0.2s ease;
+  }
+  .mostra:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .mostra img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--linia);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -30px rgb(19 42 82 / 0.5);
+  }
+
+  .text {
+    max-width: 46rem;
+  }
+  .cos {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .cos > * + * {
+    margin-top: 3rem;
+  }
+  .cos h2 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .cos h3 {
+    margin: 1.4rem 0 0.3rem;
+    font-size: 1.0625rem;
+    color: var(--tinta);
+  }
+  .cos :global(p + p),
+  .cos :global(p + ul),
+  .cos :global(div + p) {
+    margin-top: 1rem;
+  }
+  .cos :global(ol),
+  .cos :global(ul:not(.check)) {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.4rem;
+  }
+  .cos :global(strong) {
+    color: var(--tinta);
+  }
+  .cos :global(a:not(.boto)) {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .cos :global(.taula) {
+    overflow-x: auto;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  .cos :global(table) {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .cos :global(th),
+  .cos :global(td) {
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linia);
+  }
+  .cos :global(tbody tr:last-child > *) {
+    border-bottom: 0;
+  }
+  .cos :global(thead th) {
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  .check {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    list-style: none;
+  }
+  .check li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: rgb(46 204 113 / 0.18);
+    color: var(--verd-fosc);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .salt {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--tinta);
+    color: #d6e0f0;
+    border-radius: var(--radi);
+  }
+  .salt h2 {
+    color: var(--blanc);
+  }
+  .salt .boto-secundari {
+    color: var(--blanc);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .salt .nota {
+    color: #9fb2d1;
+  }
+  .altres ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .altres a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--linia-forta);
+    border-radius: 99px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .hero-graella {
+      grid-template-columns: 1fr;
+    }
+    .mostra {
+      width: min(100%, 20rem);
+    }
+  }
+</style>
