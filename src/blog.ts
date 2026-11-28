@@ -13,6 +13,14 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: 'como-llevar-contabilidad-autonomo',
+    titol: 'Cómo llevar la contabilidad siendo autónomo, mes a mes',
+    descripcio:
+      'Qué te pide Hacienda, qué modelos presentas (303, 130, 349, 390, 347), cómo organizarte para no llegar tarde y qué puedes hacer tú aunque tengas gestoría.',
+    resum: 'Facturas, gastos, banco y los modelos de cada trimestre, sin agobios.',
+    data: '2026-11-28',
+  },
+  {
     slug: 'iva-autonomos-85000-euros-decreto-2026',
     titol: 'Decreto de autónomos 2026: qué cambia en el IVA y el IRPF (y qué no)',
     descripcio:

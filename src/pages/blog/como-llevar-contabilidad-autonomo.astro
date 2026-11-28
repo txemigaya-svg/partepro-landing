@@ -1,0 +1,126 @@
+---
+import PaginaArticle from '../../components/PaginaArticle.astro'
+import { PREUS, eur } from '../../config'
+
+const ess = PREUS.essencial
+const com = PREUS.complet
+---
+
+<PaginaArticle slug="como-llevar-contabilidad-autonomo">
+  <p>
+    Llevar la contabilidad siendo autónomo no es llevar la de una empresa. En estimación directa, que es donde está la
+    mayoría, Hacienda te pide tres cosas: que guardes bien tus facturas, que las apuntes en unos libros y que
+    presentes cada trimestre lo que toca. Si lo haces un poco cada semana, en enero no hay sustos. Te explicamos qué
+    hacer y cuándo.
+  </p>
+
+  <h2>Qué te pide Hacienda</h2>
+  <ul>
+    <li><strong>Facturas:</strong> las que emites, numeradas seguidas, y las de tus gastos, a tu nombre y con tu NIF.</li>
+    <li><strong>Libros registro:</strong> de ingresos (las facturas que emites), de gastos (las que recibes) y de bienes de inversión (la furgoneta, la herramienta cara).</li>
+    <li><strong>Los modelos de cada trimestre:</strong> el IVA y el pago a cuenta del IRPF.</li>
+    <li><strong>Guardarlo todo:</strong> al menos cuatro años, que es lo que tiene Hacienda para revisarte (seis si eres empresario, por el Código de Comercio).</li>
+  </ul>
+  <p>No necesitas un plan contable ni balances: eso es para las sociedades.</p>
+
+  <h2>Cada semana: facturas y gastos al día</h2>
+  <p>
+    Es el hábito que más tiempo ahorra después. Factura el trabajo el mismo día que lo terminas y, cuando pagues algo de
+    la actividad, guarda la factura en ese momento: una foto con el móvil basta para no perderla.
+  </p>
+  <p class="nota">
+    Un tique de caja normal no sirve para deducir el IVA. Pide factura a tu nombre con tu NIF: en una gasolinera o una
+    tienda de material te la hacen en el momento.
+  </p>
+  <figure>
+    <img src="/blog/contabilidad/gasto-leido-con-ia.webp" width="1280" height="720" loading="lazy" alt="Pantalla de gastos de PartePro: una factura de proveedor leída con IA, con el proveedor, el NIF, la base y el IVA ya apuntados" />
+    <figcaption>En PartePro subes la factura del proveedor en PDF o foto y la IA apunta el proveedor, el NIF, la base y el IVA. Datos de demostración.</figcaption>
+  </figure>
+
+  <h2>Cada mes: el banco</h2>
+  <p>
+    Una vez al mes, repasa los movimientos del banco: cada cobro con su factura y cada cargo con su gasto. Así ves qué
+    clientes te deben, encuentras gastos de los que no guardaste la factura y separas lo personal de lo profesional. Si
+    puedes, usa una cuenta solo para la actividad: te ahorra mucho trabajo.
+  </p>
+  <figure>
+    <img src="/blog/contabilidad/banco-conciliado.webp" width="1280" height="720" loading="lazy" alt="Pantalla del banco en PartePro: cada movimiento del extracto con su factura o su gasto, y los pendientes marcados" />
+    <figcaption>Subes el extracto y cada movimiento se une con su factura o su gasto. Datos de demostración.</figcaption>
+  </figure>
+
+  <h2>Cada trimestre: los modelos</h2>
+  <p>Del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero, presentas:</p>
+  <ul>
+    <li><strong>Modelo 303, el IVA:</strong> el IVA de tus facturas menos el de tus gastos. Haz la cuenta con la <a href="/calculadora-modelo-303/">calculadora del modelo 303</a>.</li>
+    <li><strong>Modelo 130, el pago a cuenta del IRPF:</strong> el 20 % de lo que llevas ganado en el año (el 19 % desde 2027 para la mayoría), menos lo ya pagado. No lo presentas si eres profesional y el año anterior al menos el 70 % de tus ingresos llevaron retención. Pruébalo en la <a href="/calculadora-modelo-130/">calculadora del modelo 130</a>.</li>
+    <li><strong>Modelo 349:</strong> solo si compras o vendes a empresas de otros países de la UE, por ejemplo un programa o publicidad que te factura una empresa irlandesa.</li>
+    <li><strong>Modelos 111 y 115:</strong> si tienes trabajadores, pagas a profesionales con retención o alquilas un local.</li>
+  </ul>
+  <figure>
+    <img src="/blog/contabilidad/modelos-303-130.webp" width="1280" height="720" loading="lazy" alt="Pantalla de impuestos de PartePro con los modelos 303, 130 y 349 calculados casilla a casilla" />
+    <figcaption>Los modelos 303, 130 y 349 calculados con tus facturas y tus gastos. Datos de demostración.</figcaption>
+  </figure>
+
+  <h2>Cada año: el resumen y la renta</h2>
+  <ul>
+    <li><strong>Enero:</strong> el resumen anual del IVA (modelo 390), si estás obligado, y los resúmenes del 111 y el 115 si los presentas.</li>
+    <li><strong>Febrero:</strong> el modelo 347, si con un mismo cliente o proveedor has superado 3.005,06 € en el año.</li>
+    <li><strong>De abril a junio:</strong> la declaración de la renta, con los ingresos y gastos de tu actividad.</li>
+  </ul>
+  <p>
+    El Real Decreto-ley 43/2026 trae cambios para 2026 y 2027: más gastos de difícil justificación, el 130 al 19 % y un
+    IVA anual voluntario. Te lo explicamos en <a href="/blog/iva-autonomos-85000-euros-decreto-2026/">qué cambia con el decreto de autónomos</a>.
+  </p>
+
+  <h2>Con gestoría o sin ella</h2>
+  <p>
+    Muchos autónomos de oficios tienen gestoría y hacen bien: les quita los modelos y las dudas. Pero incluso así, lo de
+    cada semana te toca a ti: facturar, guardar los gastos y saber qué te deben. Cuanto mejor le llegue todo a la
+    gestoría, menos te cobra en tiempo y en sustos.
+  </p>
+  <p>
+    Si llevas tú las cuentas, lo importante es no dejarlo para el último día: con las facturas al día y el banco
+    repasado, los modelos se hacen en una tarde.
+  </p>
+
+  <h2>Los cinco errores más comunes</h2>
+  <ol>
+    <li><strong>Mezclar lo personal y lo profesional</strong> en la misma cuenta y en los mismos gastos.</li>
+    <li><strong>Guardar tiques en lugar de facturas,</strong> y perder así el IVA que podías deducir.</li>
+    <li><strong>Olvidar gastos que sí son deducibles,</strong> como la cuota de autónomos o los gastos de difícil justificación.</li>
+    <li><strong>Facturar tarde,</strong> lo que retrasa el cobro y desordena los trimestres.</li>
+    <li><strong>Hacerlo todo el día 19,</strong> con prisas y sin tiempo para revisar nada.</li>
+  </ol>
+
+  <h2>Cómo lo hace PartePro</h2>
+  <p>
+    La <a href="/contabilidad/">contabilidad de PartePro</a> está pensada para el autónomo que quiere tener sus cuentas al
+    día sin teclear:
+  </p>
+  <ul>
+    <li><strong>Gastos leídos con IA:</strong> subes la factura en PDF o con una foto y se apunta sola.</li>
+    <li><strong>Banco cuadrado:</strong> subes el extracto y cada movimiento se une con su factura o su gasto (plan Completo).</li>
+    <li><strong>Modelos 303, 130 y 349 calculados,</strong> con comprobaciones, y un calendario que te dice qué toca y cuántos días quedan.</li>
+    <li><strong>Libros registro en el formato de Hacienda,</strong> para tu gestoría si la tienes.</li>
+    <li><strong>Empiezas con el año empezado:</strong> importas lo que ya tienes y la app lo cuadra con lo que presentaste.</li>
+  </ul>
+  <p>
+    La Contabilidad Esencial cuesta {eur(ess.mensual)} al mes y el plan Completo, que incluye además los partes de trabajo
+    y el banco, {eur(com.mensual)} al mes, sin IVA. Con {PREUS.diesProva} días de prueba gratis, sin tarjeta y sin
+    permanencia.
+  </p>
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Puedo llevar yo la contabilidad sin ser contable?</h3>
+  <p>
+    Sí. En estimación directa simplificada se trata de registrar ingresos y gastos y presentar los modelos. Lo
+    difícil no es la cuenta, es la constancia.
+  </p>
+  <h3>¿Cuánto tiempo tengo que guardar las facturas?</h3>
+  <p>Al menos cuatro años desde que acaba el plazo de presentar la declaración, y seis si eres empresario.</p>
+  <h3>¿Qué gastos puedo deducir?</h3>
+  <p>
+    Los que están relacionados con tu actividad y tienen factura: material, herramienta, gestoría, teléfono, seguros,
+    publicidad, la cuota de autónomos o el combustible del vehículo de trabajo. Ante la duda, pregunta a tu asesor.
+  </p>
+</PaginaArticle>

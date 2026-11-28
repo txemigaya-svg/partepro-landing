@@ -108,6 +108,21 @@ const altres = ARTICLES.filter((x) => x.slug !== slug)
   .cos :global(.taula) {
     overflow-x: auto;
   }
+  .cos :global(figure) {
+    margin: 1.5rem 0;
+  }
+  .cos :global(figure img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+  }
+  .cos :global(figcaption) {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
   .crida {
     margin-top: 3rem;
     padding: 2rem;
