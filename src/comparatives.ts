@@ -4,7 +4,7 @@
  * pública de cada empresa, amb data, sense desacreditar. Si una dada no s'ha pogut comprovar, no hi va.
  * Cal tornar a comprovar els preus de la competència abans de cada canvi (DATA_CONSULTA).
  */
-import { PREUS, eur } from './config'
+import { COMPLEMENTS, PREUS, eur } from './config'
 
 const P = PREUS.partepro
 const PREU_NOSTRE = `${eur(P.mensual)}/mes, o ${eur(P.anual)}/mes en pago anual`
@@ -46,16 +46,16 @@ export const COMPARATIVES: Comparativa[] = [
       { a: 'Partes de trabajo con firma del cliente', rival: 'Sí', nosaltres: 'Sí, con nombre, DNI y hora; el parte firmado queda cerrado' },
       { a: 'Factura desde el parte', rival: 'Sí', nosaltres: 'Sí, en un clic' },
       { a: 'Envío por WhatsApp o correo', rival: 'Sí', nosaltres: 'Sí' },
-      { a: 'App para el técnico', rival: 'App móvil; su web indica que funciona también sin internet', nosaltres: 'En el navegador del móvil, sin instalar nada' },
+      { a: 'App para el técnico', rival: 'App móvil; su web indica que funciona también sin internet', nosaltres: 'En el navegador del móvil, sin instalar nada; cada técnico ve solo sus trabajos' },
       { a: 'Almacén y stock', rival: 'Sí, también multialmacén', nosaltres: 'No' },
-      { a: 'Servicio técnico y mantenimientos', rival: 'Sí, módulo de SAT', nosaltres: 'No: partes, facturas y cobros' },
+      { a: 'Servicio técnico y mantenimientos', rival: 'Sí, módulo de SAT', nosaltres: 'Equipos de cada cliente, avisos de mantenimiento y certificado anual RITE; sin contratos de mantenimiento' },
       { a: 'Contabilidad', rival: 'Módulo de contabilidad y traspaso contable', nosaltres: 'Plan Completo: gastos leídos con IA, banco y modelos 303, 130 y 349' },
       { a: 'Precio de entrada, sin IVA', rival: 'Su web anuncia «desde 18 €/mes» en facturación', nosaltres: PREU_NOSTRE },
       { a: 'Permanencia', rival: 'Consulta las condiciones de cada plan en su web', nosaltres: SENSE_PERM },
     ],
     quanRival: [
       'Tienes almacén o furgonetas con stock que controlar.',
-      'Gestionas un servicio técnico con contratos de mantenimiento y activos de clientes.',
+      'Gestionas un servicio técnico con contratos de mantenimiento.',
       'Necesitas trabajar a menudo sin cobertura y prefieres una app instalada.',
       'Quieres un solo programa para todo: compras, ventas, almacén y proyectos.',
     ],
@@ -96,17 +96,17 @@ export const COMPARATIVES: Comparativa[] = [
       { a: 'Pensado para', rival: 'Empresas instaladoras, SAT y mantenimiento', nosaltres: 'Autónomos y equipos pequeños de oficios' },
       { a: 'Partes de trabajo con firma del cliente', rival: 'Sí', nosaltres: 'Sí, con nombre, DNI y hora; el parte firmado queda cerrado' },
       { a: 'Factura desde el parte', rival: 'Sí', nosaltres: 'Sí, en un clic' },
-      { a: 'App para el técnico', rival: 'App para iOS y Android con modo sin conexión, según su web', nosaltres: 'En el navegador del móvil, sin instalar nada' },
+      { a: 'App para el técnico', rival: 'App para iOS y Android con modo sin conexión, según su web', nosaltres: 'En el navegador del móvil, sin instalar nada; cada técnico ve solo sus trabajos' },
       { a: 'Stock e inventario', rival: 'Sí, varios almacenes y furgonetas', nosaltres: 'No' },
-      { a: 'Mantenimientos y contratos', rival: 'Sí', nosaltres: 'No: partes, facturas y cobros' },
+      { a: 'Mantenimientos y contratos', rival: 'Sí', nosaltres: 'Mantenimientos de los equipos de cada cliente, con avisos y certificado RITE; sin contratos' },
       { a: 'Contabilidad', rival: 'Exportación a programas contables (A3, Sage, ContaSol…)', nosaltres: 'Plan Completo: gastos leídos con IA, banco y modelos 303, 130 y 349' },
-      { a: 'Usuarios', rival: 'Plan base con 2 usuarios incluidos', nosaltres: 'Pensado para el autónomo' },
+      { a: 'Usuarios', rival: 'Plan base con 2 usuarios incluidos', nosaltres: `El titular; cada técnico, ${eur(COMPLEMENTS.tecnic.mensual)}/mes` },
       { a: 'Precio, sin IVA', rival: 'Según su configurador de precios', nosaltres: PREU_NOSTRE },
       { a: 'Permanencia', rival: 'Sin permanencia, según su web', nosaltres: SENSE_PERM },
     ],
     quanRival: [
       'Sois una empresa instaladora con varios técnicos y alguien en la oficina que reparte el trabajo.',
-      'Llevas contratos de mantenimiento con revisiones planificadas.',
+      'Llevas contratos de mantenimiento, no solo los equipos y sus revisiones.',
       'Controlas stock en almacén y en las furgonetas.',
       'Quieres que te acompañen en la implantación y en el cambio de procesos.',
     ],
@@ -123,7 +123,7 @@ export const COMPARATIVES: Comparativa[] = [
       },
       {
         q: '¿Qué no hace PartePro que sí hace Fixner?',
-        a: 'Stock, mantenimientos planificados, CRM y proyectos para equipos con oficina. Si los necesitas, Fixner te conviene más.',
+        a: 'Stock, contratos de mantenimiento, CRM y proyectos para equipos con oficina. Si los necesitas, Fixner te conviene más.',
       },
       {
         q: '¿Cuánto cuesta PartePro?',

@@ -9,6 +9,7 @@ import VideoDemo from './VideoDemo.astro'
 import { textos } from '../i18n'
 import { ruta, type Idioma } from '../i18n/rutes'
 import { OFICIS } from '../oficis'
+import { COMPLEMENTS, eur } from '../config'
 
 interface Props {
   idioma: Idioma
@@ -92,6 +93,44 @@ const t = textos(idioma)
         </p>
       </div>
       <ParteOfici idioma={idioma} />
+    </div>
+  </section>
+
+  <section class="seccio" id="funcions">
+    <div class="contenidor">
+      <span class="pretitol">{t.funcions.pretitol}</span>
+      <h2>{t.funcions.titol}</h2>
+      <p class="entradeta">{t.funcions.sub}</p>
+      <ul class="funcions-llista">
+        {t.funcions.items.map((f) => (
+          <li>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccio fitxador-seccio" id="fitxador">
+    <div class="contenidor fitxador-graella">
+      <div>
+        <span class="pretitol">{t.fitxador.pretitol}</span>
+        <h2>{t.fitxador.titol}</h2>
+        <p class="entradeta">{t.fitxador.sub}</p>
+        <p class="fitxador-preu">
+          {t.fitxador.preu(eur(COMPLEMENTS.fitxador.mensual), COMPLEMENTS.fitxadorIncloses)}{' '}
+          <a href={`${ruta('preus', idioma)}#complements`}>{t.fitxador.veurePreus} →</a>
+        </p>
+      </div>
+      <ul class="fitxador-llista">
+        {t.fitxador.items.map((f) => (
+          <li>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -351,6 +390,61 @@ const t = textos(idioma)
     color: #c9d4e6;
   }
 
+  /* ---------- Funcions de Partes ---------- */
+  .funcions-llista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    background: var(--linia);
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    overflow: hidden;
+  }
+  .funcions-llista li {
+    padding: 1.5rem 1.75rem;
+    background: var(--blanc);
+  }
+  .funcions-llista h3,
+  .fitxador-llista h3 {
+    font-size: 1.125rem;
+  }
+  .funcions-llista p,
+  .fitxador-llista p {
+    margin-top: 0.4rem;
+    color: var(--suau);
+  }
+
+  /* ---------- Fitxador ---------- */
+  .fitxador-seccio {
+    background: var(--blanc);
+    border-block: 1px solid var(--linia);
+  }
+  .fitxador-graella {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .fitxador-preu {
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+  .fitxador-llista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fitxador-llista li {
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--tinta);
+  }
+
   .preus-bloc {
     margin-top: 2.5rem;
   }
@@ -426,8 +520,13 @@ const t = textos(idioma)
     .oficis-graella {
       grid-template-columns: 1fr;
     }
-    .passos {
+    .passos,
+    .funcions-llista {
       grid-template-columns: 1fr 1fr;
+    }
+    .fitxador-graella {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
   @media (max-width: 700px) {
@@ -437,7 +536,9 @@ const t = textos(idioma)
   }
   @media (max-width: 600px) {
     .passos,
-    .compta-llista {
+    .compta-llista,
+    .funcions-llista,
+    .fitxador-llista {
       grid-template-columns: 1fr;
     }
     .fila {

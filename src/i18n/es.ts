@@ -9,7 +9,7 @@ export const es = {
     descInici:
       'Haz el parte en el móvil, que el cliente lo firme con el dedo y conviértelo en factura en un clic. Y si quieres, también la contabilidad: gastos con IA, 303, 130 y 349.',
     titolPreus: 'Precios · PartePro',
-    descPreus: 'Partes y Contabilidad Esencial a 12 €/mes, Completo a 24 €/mes. 30 días gratis, sin tarjeta y sin permanencia.',
+    descPreus: 'Partes y Contabilidad Esencial a 12 €/mes, Completo a 24 €/mes. Técnicos a 6 €/mes y fichaje desde 9 €/mes. 30 días gratis, sin tarjeta y sin permanencia.',
     titolDemo: 'Pide una demo · PartePro',
     descDemo: 'Te enseñamos PartePro en 15 minutos con tus partes y tus facturas. Déjanos tu teléfono y te llamamos.',
   },
@@ -64,10 +64,10 @@ export const es = {
     titol: 'Del parte al cobro, sin pasar por la oficina',
     sub: 'Lo que antes era una libreta, una noche con el Excel y una llamada incómoda para cobrar.',
     items: [
-      { t: 'Apuntas en la obra', d: 'Horas de cada día, material con su precio, desplazamiento y fotos del trabajo. Desde el móvil, en un minuto.' },
-      { t: 'Firma el cliente', d: 'Con el dedo, en tu pantalla. Queda el nombre, el DNI y la hora, y el parte ya no se puede tocar.' },
-      { t: 'Le envías el PDF', d: 'Por WhatsApp o por correo, con tus datos, el detalle de horas y material, la firma y las fotos.' },
-      { t: 'Facturas en un clic', d: 'El parte firmado se convierte en factura con sus vencimientos. Ves qué te deben y cuándo vence.' },
+      { t: 'Apuntas en la obra', d: 'Horas, material del catálogo con su precio, desplazamiento y fotos. Escribiendo o dictando con la voz, en un minuto.' },
+      { t: 'Firma el cliente', d: 'Con el dedo en tu pantalla, o desde su móvil con un enlace si no está delante. Queda el nombre, el DNI y la hora, y el parte ya no se puede tocar.' },
+      { t: 'Le llega el PDF', d: 'Una copia por correo al firmar, o por WhatsApp: tus datos, el detalle de horas y material, la firma y las fotos.' },
+      { t: 'Facturas en un clic', d: 'De un parte o de varios del mismo cliente, con sus vencimientos. Ves qué te deben y cuánto has ganado en cada trabajo.' },
     ],
   },
 
@@ -86,8 +86,46 @@ export const es = {
       { a: 'Pasar los partes a la factura de noche, en casa', b: 'La factura sale del parte firmado' },
       { a: '«Yo no firmé eso»', b: 'Firma, nombre, DNI y hora en cada parte' },
       { a: 'No saber quién te debe dinero', b: 'Facturas pendientes con su vencimiento' },
+      { a: 'Llamar a cada técnico para decirle adónde va', b: 'Cada técnico ve en su móvil los trabajos del día' },
+      { a: 'Acordarte de qué caldera toca revisar', b: 'Avisos de mantenimiento y certificado anual en PDF' },
       { a: 'Mandar a la gestoría una caja de tickets', b: 'Gastos leídos con IA y libros listos para la gestoría' },
     ],
+  },
+
+  /** Totes les funcions del mòdul Partes (portada) */
+  funcions: {
+    pretitol: 'Módulo Partes',
+    titol: 'Todo lo que pasa entre la obra y la factura',
+    sub: 'Lo que hace la app hoy, sin promesas.',
+    items: [
+      { t: 'Dictado por voz', d: 'Explicas el trabajo hablando y el parte se rellena solo: horas, material y observaciones. Tú lo repasas y guardas.' },
+      { t: 'Firma en el móvil o a distancia', d: 'El cliente firma con el dedo en tu pantalla o, si no está, le mandas un enlace por WhatsApp y firma desde su móvil.' },
+      { t: 'Fotos del antes y el después', d: 'Salen en el PDF del parte, junto al trabajo y la firma.' },
+      { t: 'Plantillas y checklist', d: 'Para los trabajos que se repiten: el parte sale con el trabajo, las horas, el material y la lista de comprobación.' },
+      { t: 'Catálogo y tarifas', d: 'Tu material con precio de venta y de coste, y tarifas por hora: normal, urgencia, festivo…' },
+      { t: 'Copia al cliente por correo', d: 'Cuando firma, le llega el PDF a su correo, con tu marca.' },
+      { t: 'Presupuesto, parte y factura', d: 'El parte sale del presupuesto aceptado y comparas lo presupuestado con lo real. Facturas uno o varios partes juntos.' },
+      { t: 'Coste y margen', d: 'Lo que te cuesta cada trabajo y lo que ganas, y el rendimiento por cliente.' },
+      { t: 'Equipos de cada cliente', d: 'Calderas, aires, cuadros… con el historial de partes de cada uno.' },
+      { t: 'Mantenimientos y RITE', d: 'La app avisa de los mantenimientos que tocan y hace el certificado anual con tu número de empresa mantenedora.' },
+      { t: 'Área del técnico', d: 'Cada técnico ve en el móvil sus trabajos del día, llama al cliente y abre el mapa. Nunca ve la contabilidad.' },
+      { t: 'Agenda de la semana', d: 'Los trabajos programados de cada técnico, día a día.' },
+    ],
+  },
+
+  /** Mòdul opcional de fitxatge (portada) */
+  fitxador: {
+    pretitol: 'Módulo opcional',
+    titol: 'Fichaje de tu equipo, en el mismo móvil',
+    sub: 'El registro de jornada que pide el artículo 34.9 del Estatuto de los Trabajadores, sin papeles ni otra app.',
+    items: [
+      { t: 'Entrada, pausa y salida', d: 'Cada técnico ficha desde su móvil y tú ves quién está trabajando.' },
+      { t: 'Correcciones con motivo', d: 'Nada se borra: si se corrige un fichaje, queda el original y el porqué.' },
+      { t: 'Vacaciones y ausencias', d: 'Piden días desde el móvil y tú los apruebas. Con festivos y los días que le quedan a cada uno.' },
+      { t: 'Exportación a CSV', d: 'El registro de cualquier periodo, para la gestoría o una inspección.' },
+    ],
+    preu: (preu: string, persones: number) => `Desde ${preu}/mes hasta ${persones} personas.`,
+    veurePreus: 'Ver precios',
   },
 
   oficis: {
@@ -247,7 +285,7 @@ export const es = {
 
   preus: {
     titol: 'Precios claros',
-    sub: 'Sin IVA. 30 días gratis del plan Completo, sin tarjeta y sin permanencia.',
+    sub: 'Sin IVA. 30 días gratis con todo el plan Completo, sin tarjeta y sin permanencia. Pagas con tarjeta o domiciliación.',
     mensual: 'Mensual',
     anual: 'Anual',
     perMes: '/mes',
@@ -257,23 +295,51 @@ export const es = {
       partepro: {
         nom: 'Partes',
         perQui: 'Para oficios que ya tienen gestoría',
-        inclou: ['Partes con horas, material, fotos y firma', 'PDF por WhatsApp o correo', 'Presupuestos y facturas ilimitados', 'Factura a partir del parte firmado', 'Control de cobros y vencimientos'],
+        inclou: [
+          'Partes con horas, material, fotos y firma',
+          'Dictado por voz y firma a distancia',
+          'Catálogo, tarifas y plantillas',
+          'Presupuestos y facturas ilimitados',
+          'Factura de uno o varios partes',
+          'Equipos, mantenimientos y certificado RITE',
+        ],
       },
       essencial: {
         nom: 'Contabilidad Esencial',
         perQui: 'Para autónomos que llevan sus cuentas',
-        inclou: ['Presupuestos y facturas ilimitados', 'Gastos leídos con IA (50 al mes)', '303, 130 y 349 calculados', 'Libros registro en formato de Hacienda', 'Calendario fiscal: qué toca y cuándo'],
+        inclou: [
+          'Presupuestos, facturas y recurrentes',
+          'Gastos leídos con IA',
+          'Banco conciliado',
+          '303, 130 y 349 calculados',
+          'Libros registro en formato de Hacienda',
+          'Calendario fiscal e informes',
+        ],
       },
       complet: {
         nom: 'Completo',
         perQui: 'Partes y contabilidad, todo en uno',
-        inclou: ['Todo PartePro', 'Toda la Contabilidad Esencial', 'Gastos con IA sin límite', 'Conciliación bancaria', 'Marcas ilimitadas'],
+        inclou: ['Todo el plan Partes', 'Toda la Contabilidad Esencial', 'Las facturas de tus partes, ya en la contabilidad', 'Una sola cuenta y una sola cuota'],
       },
     },
-    completNota: 'Cuesta lo mismo que Partes y Esencial juntos, y además suma el banco, las marcas y la IA sin límite.',
+    completNota: 'Cuesta lo mismo que Partes y Esencial juntos, en una sola cuenta: las facturas de tus partes entran solas en la contabilidad.',
+    complements: {
+      titol: 'Técnicos y fichaje',
+      sub: 'El plan incluye al titular. Si trabajas con más gente, sumas lo que necesites.',
+      tecnicTitol: 'Cada técnico',
+      tecnicText: 'Con su cuenta y su móvil: ve sus trabajos, hace los partes y recoge la firma. Solo pagas los técnicos activos.',
+      fitxadorTitol: 'Fichaje',
+      fitxadorText: (persones: number) => `Registro de jornada, vacaciones y ausencias. Incluye hasta ${persones} personas.`,
+      persona: (persones: number) => `por cada persona más, a partir de la ${persones + 1}.ª`,
+      perAny: '/año',
+      fundador: (preu: string) => `Fundador: ${preu}/mes`,
+      nota: 'El precio de fundador de los técnicos y el fichaje también es solo en pago mensual.',
+    },
     fundadorTitol: 'Precio de fundador',
     fundadorText: (places: number, a: string, b: string) =>
-      `Los ${places} primeros clientes pagan ${a}/mes Partes o Esencial y ${b}/mes el Completo. Para siempre, mientras mantengan la suscripción.`,
+      `Los ${places} primeros clientes que pagan tienen ${a}/mes Partes o Esencial y ${b}/mes el Completo, en pago mensual. Para siempre, mientras mantengan la suscripción.`,
+    anualText: (descompte: string) => `El pago anual tiene un ${descompte} de descuento sobre doce meses.`,
+    complementsResum: (tecnic: string, fitxador: string) => `Técnicos, ${tecnic}/mes cada uno. Fichaje, desde ${fitxador}/mes.`,
     migracioTitol: '¿Ya llevas el año empezado?',
     migracioText: (a: string, b: string) =>
       `Nos mandas tus libros, facturas y modelos presentados y te lo dejamos todo dentro, cuadrado con lo que declaraste. ${a} una sola vez, o ${b} si pagas el año o eres fundador.`,
@@ -285,7 +351,8 @@ export const es = {
     titol: 'Preguntas frecuentes',
     items: [
       { q: '¿Necesito saber de informática?', a: 'No. Si sabes mandar un WhatsApp, sabes hacer un parte. Y en la demo te lo dejamos todo preparado: tus clientes, tus precios y tus datos.' },
-      { q: '¿El cliente tiene que instalar algo?', a: 'No. Firma con el dedo en tu móvil y recibe el PDF por WhatsApp o por correo.' },
+      { q: '¿El cliente tiene que instalar algo?', a: 'No. Firma con el dedo en tu móvil, o desde el suyo con el enlace que le mandas, y recibe el PDF por correo o por WhatsApp.' },
+      { q: '¿Y si trabajo con técnicos?', a: 'Cada técnico tiene su cuenta y ve en el móvil solo sus trabajos: nunca tus facturas ni la contabilidad. Cuesta 6 € al mes por técnico activo, y el fichaje es opcional.' },
       { q: '¿Funciona en iPhone y Android?', a: 'Sí, y en el ordenador. Se abre en el navegador, sin instalar nada.' },
       { q: '¿Qué pasa con mi gestoría?', a: 'Puedes seguir con ella. Le pasas los libros registro en el formato oficial de Hacienda, listos para cargar.' },
       { q: '¿Y si ya uso otro programa?', a: 'Te pasamos los datos del año: clientes, facturas y gastos, cuadrados con lo que ya has presentado a Hacienda.' },

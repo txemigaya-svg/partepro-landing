@@ -1,6 +1,6 @@
 ---
 /** Els tres plans amb el selector mensual/anual. A la portada en versió curta; a /precios, amb tot. */
-import { PREUS, eur } from '../config'
+import { COMPLEMENTS, PREUS, eur } from '../config'
 import { textos } from '../i18n'
 import { ruta, type Idioma } from '../i18n/rutes'
 
@@ -12,13 +12,16 @@ const { idioma, complet = false } = Astro.props
 const t = textos(idioma).preus
 // El número gran va sense el símbol: el € es posa a part, enganxat
 const nomesXifra = (v: number) => eur(v).replace(/\s€$/, '')
+const c = COMPLEMENTS
+const tc = t.complements
+const pct = `${PREUS.descompteAnual.toLocaleString('es-ES')} %`
 const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ clau, ...t.plans[clau], preu: PREUS[clau] }))
 ---
 
 <div class="preus" data-preus data-periode="mensual">
   <div class="periode" role="group" aria-label={`${t.mensual} / ${t.anual}`}>
     <button type="button" data-periode-boto="mensual" aria-pressed="true">{t.mensual}</button>
-    <button type="button" data-periode-boto="anual" aria-pressed="false">{t.anual} <span class="estalvi">−17 %</span></button>
+    <button type="button" data-periode-boto="anual" aria-pressed="false">{t.anual} <span class="estalvi">−{pct}</span></button>
   </div>
 
   <div class="plans">
@@ -48,6 +51,37 @@ const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ c
   <p class="complet-nota">{t.completNota}</p>
 
   {complet ? (
+    <>
+    <div class="complements" id="complements">
+      <h3>{tc.titol}</h3>
+      <p class="complements-sub">{tc.sub}</p>
+      <div class="complements-graella">
+        <article class="complement">
+          <h4>{tc.tecnicTitol}</h4>
+          <p class="complement-preu xifra" data-mensual={`${eur(c.tecnic.mensual)}${t.perMes}`} data-anual={`${eur(c.tecnic.anual)}${tc.perAny}`}>
+            {`${eur(c.tecnic.mensual)}${t.perMes}`}
+          </p>
+          <p class="complement-fundador nomes-mensual">{tc.fundador(eur(c.tecnic.fundador))}</p>
+          <p>{tc.tecnicText}</p>
+        </article>
+        <article class="complement">
+          <h4>{tc.fitxadorTitol}</h4>
+          <p class="complement-preu xifra" data-mensual={`${eur(c.fitxador.mensual)}${t.perMes}`} data-anual={`${eur(c.fitxador.anual)}${tc.perAny}`}>
+            {`${eur(c.fitxador.mensual)}${t.perMes}`}
+          </p>
+          <p class="complement-fundador nomes-mensual">{tc.fundador(eur(c.fitxador.fundador))}</p>
+          <p>{tc.fitxadorText(c.fitxadorIncloses)}</p>
+          <p class="complement-extra">
+            <strong class="xifra" data-mensual={`+ ${eur(c.fitxadorPersona.mensual)}${t.perMes}`} data-anual={`+ ${eur(c.fitxadorPersona.anual)}${tc.perAny}`}>
+              {`+ ${eur(c.fitxadorPersona.mensual)}${t.perMes}`}
+            </strong>{' '}
+            {tc.persona(c.fitxadorIncloses)}
+            <span class="nomes-mensual"> · {tc.fundador(eur(c.fitxadorPersona.fundador))}</span>
+          </p>
+        </article>
+      </div>
+      <p class="complements-nota">{t.anualText(pct)} {tc.nota}</p>
+    </div>
     <div class="extres">
       <div>
         <h3>{t.fundadorTitol}</h3>
@@ -58,10 +92,14 @@ const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ c
         <p>{t.migracioText(eur(PREUS.migracio.normal), eur(PREUS.migracio.reduida))}</p>
       </div>
     </div>
+    </>
   ) : (
-    <p class="mes">
-      <a href={ruta('preus', idioma)}>{t.veureTot} →</a>
-    </p>
+    <>
+      <p class="complements-resum">{t.complementsResum(eur(c.tecnic.mensual), eur(c.fitxador.mensual))}</p>
+      <p class="mes">
+        <a href={ruta('preus', idioma)}>{t.veureTot} →</a>
+      </p>
+    </>
   )}
 </div>
 
@@ -211,6 +249,65 @@ const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ c
     margin-top: 1.5rem;
     color: var(--suau);
   }
+  .complements {
+    margin-top: 3rem;
+    scroll-margin-top: 6rem;
+  }
+  .complements h3 {
+    font-size: 1.5rem;
+  }
+  .complements-sub {
+    margin-top: 0.4rem;
+    color: var(--suau);
+  }
+  .complements-graella {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .complement {
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: var(--blanc);
+  }
+  .complement h4 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .complement-preu {
+    margin-top: 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--tinta);
+  }
+  .complement-fundador {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #12703a;
+  }
+  .complement p:not(.complement-preu):not(.complement-fundador) {
+    margin-top: 0.6rem;
+    color: var(--suau);
+  }
+  .complement-extra strong {
+    color: var(--tinta);
+  }
+  [data-periode='anual'] .nomes-mensual {
+    display: none;
+  }
+  .complements-nota,
+  .complements-resum {
+    max-width: 44rem;
+    margin-top: 1rem;
+    color: var(--suau);
+  }
+  .complements-resum {
+    font-weight: 600;
+    color: var(--tinta);
+  }
   .mes {
     margin-top: 1rem;
     font-weight: 600;
@@ -232,7 +329,8 @@ const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ c
   }
   @media (max-width: 900px) {
     .plans,
-    .extres {
+    .extres,
+    .complements-graella {
       grid-template-columns: 1fr;
     }
     .per-qui {

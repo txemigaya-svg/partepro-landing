@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro'
 import ParteAnimat from '../components/ParteAnimat.astro'
 import VideoDemo from '../components/VideoDemo.astro'
 import FormDemo from '../components/FormDemo.astro'
-import { PREUS, eur } from '../config'
+import { COMPLEMENTS, PREUS, eur } from '../config'
 import { textos } from '../i18n'
 import { ruta } from '../i18n/rutes'
 
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: '¿El cliente tiene que instalar algo para firmar?',
-    a: 'No. Firma con el dedo en tu pantalla, en la misma obra, y le envías el PDF por WhatsApp o por correo.',
+    a: 'No. Firma con el dedo en tu pantalla, en la misma obra, o desde su móvil con el enlace que le mandas por WhatsApp. El PDF le llega por correo al firmar.',
   },
   {
     q: '¿Tiene validez legal la firma con el dedo?',
@@ -172,7 +172,11 @@ const comparativa = [
         <li><strong>Convertirse en factura</strong> sin volver a teclear nada.</li>
         <li><strong>Decirte qué te deben</strong> y cuándo vence cada factura.</li>
       </ul>
-      <p>PartePro está hecho exactamente para eso, y nada más complicado.</p>
+      <p>
+        PartePro está hecho exactamente para eso, y nada más complicado. Y cuando lo necesitas, también tiene dictado por
+        voz, plantillas con checklist, equipos y mantenimientos con su certificado RITE, técnicos con su propia área en el
+        móvil y fichaje.
+      </p>
     </section>
 
     <!-- ---------- Com funciona ---------- -->
@@ -211,6 +215,10 @@ const comparativa = [
         La firma es lo que convierte el parte en una prueba. En PartePro, el cliente firma con el dedo en tu móvil y el
         parte guarda su nombre, su DNI si quiere darlo, la fecha y la hora. A partir de ese momento ya no se puede
         modificar: lo que firmó es lo que se factura.
+      </p>
+      <p>
+        Si el cliente no está delante, le mandas un enlace por WhatsApp: revisa el parte y lo firma desde su móvil.
+        Y al firmar, le llega una copia en PDF a su correo.
       </p>
       <p>
         Si un día hay un desacuerdo, tienes el desglose de horas y material, las fotos del antes y el después y la
@@ -280,7 +288,7 @@ const comparativa = [
       <h2>Cuánto cuesta</h2>
       <p>
         El plan Partes cuesta <strong>{eur(p.mensual)} al mes</strong>, o <strong>{eur(p.anual)} al mes</strong> en pago
-        anual, sin IVA. Los {PREUS.placesFundador} primeros clientes tienen precio de fundador: <strong>{eur(p.fundador)} al mes</strong>. Pruébalo {PREUS.diesProva} días gratis, sin tarjeta y sin
+        anual, sin IVA. Los {PREUS.placesFundador} primeros clientes tienen precio de fundador: <strong>{eur(p.fundador)} al mes</strong>. Si trabajas con técnicos, cada uno suma {eur(COMPLEMENTS.tecnic.mensual)} al mes, y el fichaje es opcional, desde {eur(COMPLEMENTS.fitxador.mensual)} al mes. Pruébalo {PREUS.diesProva} días gratis, sin tarjeta y sin
         permanencia. <a href={ruta('preus', 'es')}>Ver todos los precios</a>.
       </p>
       <aside class="plantilla">
