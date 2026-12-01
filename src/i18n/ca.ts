@@ -339,6 +339,10 @@ export const ca: Textos = {
       `Els ${places} primers clients que paguen tenen ${a}/mes Partes o Essencial i ${b}/mes el Complet, en pagament mensual. Per sempre, mentre mantinguin la subscripció.`,
     anualText: (descompte: string) => `El pagament anual té un ${descompte} de descompte sobre dotze mesos.`,
     complementsResum: (tecnic: string, fitxador: string) => `Tècnics, ${tecnic}/mes cadascun. Fitxador, des de ${fitxador}/mes.`,
+    recomanaTitol: (a: number, b: number) => `Recomana PartePro: ${a} mesos gratis per a tu i ${b} per a qui vingui amb tu`,
+    recomanaText: (max: number) =>
+      `A l’app, a El meu pla, tens el teu enllaç per passar-lo per WhatsApp. Quan algú es dona d’alta amb ell i paga la primera quota, us descomptem els mesos de les quotes següents. Pots acumular fins a ${max} mesos. Sense comissions en diners.`,
+    recomanaNota: 'El mes gratis és la quota del pla, sense tècnics ni fitxador; en pagament anual, la part d’un mes.',
     migracioTitol: 'Ja portes l’any començat?',
     migracioText: (a: string, b: string) =>
       `Ens envies els llibres, les factures i els models presentats i t’ho deixem tot a dins, quadrat amb el que vas declarar. ${a} un sol cop, o ${b} si pagues l’any o ets fundador.`,
@@ -355,6 +359,7 @@ export const ca: Textos = {
       { q: 'Funciona a iPhone i Android?', a: 'Sí, i a l’ordinador. S’obre al navegador, sense instal·lar res.' },
       { q: 'Què passa amb la meva gestoria?', a: 'Pots continuar amb ella. Li passes els llibres registre en el format oficial d’Hisenda, a punt per carregar.' },
       { q: 'I si ja faig servir un altre programa?', a: 'Et passem les dades de l’any: clients, factures i despeses, quadrats amb el que ja has presentat a Hisenda.' },
+      { q: 'Guanyo res si recomano PartePro?', a: 'Sí. Amb el teu enllaç de l’app, quan algú es dona d’alta i paga la primera quota, tu guanyes 2 mesos gratis i ell, 1. Fins a 12 mesos acumulats, descomptats de les quotes següents.' },
       { q: 'Hi ha permanència?', a: 'No. Et dones de baixa quan vulguis i et descarregues els llibres registre en format d’Hisenda.' },
       { q: 'Què passa després dels 30 dies de prova?', a: 'Tries un pla i continues amb tot el que hi has posat. Si no en tries cap, el compte queda aturat i les dades es guarden 60 dies.' },
     ],

@@ -341,6 +341,10 @@ export const es = {
       `Los ${places} primeros clientes que pagan tienen ${a}/mes Partes o Esencial y ${b}/mes el Completo, en pago mensual. Para siempre, mientras mantengan la suscripción.`,
     anualText: (descompte: string) => `El pago anual tiene un ${descompte} de descuento sobre doce meses.`,
     complementsResum: (tecnic: string, fitxador: string) => `Técnicos, ${tecnic}/mes cada uno. Fichaje, desde ${fitxador}/mes.`,
+    recomanaTitol: (a: number, b: number) => `Recomienda PartePro: ${a} meses gratis para ti y ${b} para quien venga contigo`,
+    recomanaText: (max: number) =>
+      `En la app, en Mi plan, tienes tu enlace para pasarlo por WhatsApp. Cuando alguien se da de alta con él y paga su primera cuota, os descontamos los meses de las cuotas siguientes. Puedes acumular hasta ${max} meses. Sin comisiones en dinero.`,
+    recomanaNota: 'El mes gratis es la cuota del plan, sin técnicos ni fichaje; en pago anual, la parte de un mes.',
     migracioTitol: '¿Ya llevas el año empezado?',
     migracioText: (a: string, b: string) =>
       `Nos mandas tus libros, facturas y modelos presentados y te lo dejamos todo dentro, cuadrado con lo que declaraste. ${a} una sola vez, o ${b} si pagas el año o eres fundador.`,
@@ -357,6 +361,7 @@ export const es = {
       { q: '¿Funciona en iPhone y Android?', a: 'Sí, y en el ordenador. Se abre en el navegador, sin instalar nada.' },
       { q: '¿Qué pasa con mi gestoría?', a: 'Puedes seguir con ella. Le pasas los libros registro en el formato oficial de Hacienda, listos para cargar.' },
       { q: '¿Y si ya uso otro programa?', a: 'Te pasamos los datos del año: clientes, facturas y gastos, cuadrados con lo que ya has presentado a Hacienda.' },
+      { q: '¿Gano algo si recomiendo PartePro?', a: 'Sí. Con tu enlace de la app, cuando alguien se da de alta y paga su primera cuota, tú ganas 2 meses gratis y él, 1. Hasta 12 meses acumulados, descontados de las cuotas siguientes.' },
       { q: '¿Hay permanencia?', a: 'No. Te das de baja cuando quieras y te descargas los libros registro en formato de Hacienda.' },
       { q: '¿Qué pasa después de los 30 días de prueba?', a: 'Eliges un plan y sigues con todo lo que has puesto. Si no eliges ninguno, la cuenta queda parada y tus datos se guardan 60 días.' },
     ],

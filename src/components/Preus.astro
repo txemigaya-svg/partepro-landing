@@ -1,6 +1,6 @@
 ---
 /** Els tres plans amb el selector mensual/anual. A la portada en versió curta; a /precios, amb tot. */
-import { COMPLEMENTS, PREUS, eur } from '../config'
+import { COMPLEMENTS, PREUS, RECOMANACIONS, eur } from '../config'
 import { textos } from '../i18n'
 import { ruta, type Idioma } from '../i18n/rutes'
 
@@ -81,6 +81,11 @@ const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ c
         </article>
       </div>
       <p class="complements-nota">{t.anualText(pct)} {tc.nota}</p>
+    </div>
+    <div class="recomana" id="recomana">
+      <h3>{t.recomanaTitol(RECOMANACIONS.recomanador, RECOMANACIONS.nou)}</h3>
+      <p>{t.recomanaText(RECOMANACIONS.maxim)}</p>
+      <p class="recomana-nota">{t.recomanaNota}</p>
     </div>
     <div class="extres">
       <div>
@@ -311,6 +316,25 @@ const plans = (['partepro', 'essencial', 'complet'] as const).map((clau) => ({ c
   .mes {
     margin-top: 1rem;
     font-weight: 600;
+  }
+  .recomana {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radi);
+    border: 1px solid rgb(46 204 113 / 0.45);
+    background: rgb(46 204 113 / 0.1);
+    scroll-margin-top: 6rem;
+  }
+  .recomana h3 {
+    font-size: 1.25rem;
+  }
+  .recomana p {
+    max-width: 48rem;
+    margin-top: 0.5rem;
+  }
+  .recomana-nota {
+    font-size: 0.875rem;
+    color: var(--suau);
   }
   .extres {
     display: grid;

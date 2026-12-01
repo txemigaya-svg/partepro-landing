@@ -33,5 +33,8 @@ export const COMPLEMENTS = {
   fitxadorIncloses: 5,
 }
 
+/** Programa de recomanacions (igual que src/lib/recomanacions.ts de l'app, decidit el 01/12/2026). */
+export const RECOMANACIONS = { recomanador: 2, nou: 1, maxim: 12 }
+
 export const eur = (v: number) =>
   `${v.toLocaleString('es-ES', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })} €`
