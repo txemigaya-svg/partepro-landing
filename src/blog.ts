@@ -29,7 +29,8 @@ const TOTS: Article[] = [
     titol: 'Verifactu para autónomos: qué es y qué tienes que hacer',
     descripcio: 'Qué es Verifactu, a quién afecta y sus fechas: el Real Decreto-ley 43/2026 lleva la obligación al 6 de octubre de 2028. Y si facturas con Excel.',
     resum: 'Qué es, a quién afecta y la nueva fecha: 6 de octubre de 2028.',
-    data: '2027-01-18',
+    // Avançat (era 2027-01-18): la notícia de l'ajornament és del 25/11/2026
+    data: '2026-12-01',
   },
   {
     slug: 'factura-rectificativa-autonomo',
