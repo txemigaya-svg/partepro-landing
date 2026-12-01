@@ -1,0 +1,316 @@
+[
+  {
+    "titol": "Partes de trabajo",
+    "videos": [
+      {
+        "id": "crear-parte",
+        "titol": "Crear un parte de trabajo",
+        "text": "Apunta cada trabajo en el momento: el cliente, las horas y el material, con el precio de tu catálogo y el total calculado al instante. Si trabajas con técnicos, se lo asignas y PartePro te deja el aviso listo para enviarlo por WhatsApp.",
+        "passos": [
+          "En **Partes de trabajo**, pulsa **Nuevo parte**. El número se pone solo.",
+          "Elige el **cliente** y escribe el **trabajo realizado**.",
+          "Si quieres, asígnalo a un **técnico** con la hora prevista.",
+          "Elige la **tarifa** y ajusta el desplazamiento y el IVA.",
+          "En **Días y horas**, apunta la entrada y la salida: las horas se calculan solas.",
+          "Añade el **material** desde el catálogo: el precio se rellena.",
+          "Pulsa **Guardar**."
+        ],
+        "video": "crear-parte.mp4",
+        "subtitols": "crear-parte.vtt",
+        "portada": "crear-parte.jpg",
+        "durada": "1:10",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "dictat-veu",
+        "titol": "Dictar el parte con la voz",
+        "text": "Cuenta lo que has hecho como se lo contarías a un compañero y la inteligencia artificial rellena el parte: el trabajo, las horas de entrada y salida y el material con el precio de tu catálogo. Tú solo lo revisas y lo guardas.",
+        "passos": [
+          "Abre el parte y elige el cliente.",
+          "Pulsa **Dictar** y explica el trabajo: horas, qué has hecho y qué material has puesto.",
+          "Pulsa **Parar** y después **Rellenar el parte**.",
+          "Revisa lo que se ha rellenado y pulsa **Guardar**."
+        ],
+        "video": "dictat-veu.mp4",
+        "subtitols": "dictat-veu.vtt",
+        "portada": "dictat-veu.jpg",
+        "durada": "0:49",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "fotos-checklist",
+        "titol": "Fotos y lista de comprobación",
+        "text": "Cada parte puede llevar fotos de antes y de después, con comentarios, y una lista de comprobación que sale de la plantilla del trabajo. Así no se olvida ningún paso y tienes la prueba del trabajo bien hecho.",
+        "passos": [
+          "Abre el parte: la **lista de comprobación** sale de la plantilla (por ejemplo, «Mantenimiento de split»).",
+          "Marca cada punto al hacerlo; si falta alguno, escríbelo y pulsa Intro.",
+          "Pulsa **Guardar**.",
+          "En **Fotos del trabajo**, pulsa **+ Antes** o **+ Después** (en el móvil se abre la cámara).",
+          "Añade un comentario a cada foto si quieres."
+        ],
+        "video": "fotos-checklist.mp4",
+        "subtitols": "fotos-checklist.vtt",
+        "portada": "fotos-checklist.jpg",
+        "durada": "0:43",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "firma",
+        "titol": "La firma del cliente",
+        "text": "El cliente firma el parte con el dedo en tu móvil, o a distancia con un enlace que le envías por WhatsApp. El parte firmado queda cerrado, con la fecha y una huella digital del documento.",
+        "passos": [
+          "Abre el parte terminado y baja hasta **Firma del cliente**.",
+          "El cliente firma con el dedo y pone su nombre (y el DNI, si quiere).",
+          "Pulsa **Firmar el parte**.",
+          "Si no está delante: pulsa **Crear el enlace de firma** y envíaselo por **WhatsApp** o copia el mensaje.",
+          "El cliente revisa el parte en su móvil y firma. Te aparece como firmado."
+        ],
+        "video": "firma.mp4",
+        "subtitols": "firma.vtt",
+        "portada": "firma.jpg",
+        "durada": "0:53",
+        "vertical": true,
+        "mida": "720x1558"
+      },
+      {
+        "id": "pressupost-parte-factura",
+        "titol": "Del presupuesto a la factura",
+        "text": "Convierte el presupuesto aceptado en un parte con el material ya puesto, compara lo presupuestado con lo real y, una vez firmado, haz la factura con un clic. Sin volver a escribir nada.",
+        "passos": [
+          "Abre el presupuesto y márcalo como **Aceptado**.",
+          "Pulsa **Crear un parte de este presupuesto**: las líneas pasan como materiales.",
+          "Apunta las horas reales y pulsa **Guardar**. Verás lo presupuestado, lo real y la diferencia.",
+          "Cuando el cliente firme, pulsa **Hacer la factura**.",
+          "Revísala y pulsa **Guardar y emitir**.",
+          "¿Varios partes del mismo cliente? Filtra los firmados en la lista y usa **Facturar juntos**."
+        ],
+        "video": "pressupost-parte-factura.mp4",
+        "subtitols": "pressupost-parte-factura.vtt",
+        "portada": "pressupost-parte-factura.jpg",
+        "durada": "1:04",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "equips-manteniments",
+        "titol": "Equipos y mantenimientos",
+        "text": "Guarda los equipos de cada cliente con su marca, modelo y periodicidad, y PartePro te avisa de los mantenimientos vencidos y de los que tocan pronto. Al firmar el parte, la próxima fecha se actualiza sola, y puedes descargar el certificado anual de mantenimiento.",
+        "passos": [
+          "En **Partes de trabajo → Equipos**, mira los **mantenimientos pendientes**.",
+          "Para dar de alta uno, rellena **Nuevo equipo**: cliente, nombre, marca y modelo.",
+          "Indica **cada cuántos meses** toca el mantenimiento y la plantilla, y pulsa **Crear el equipo**.",
+          "Cuando toque, pulsa **Crear el parte**: sale con el cliente, el equipo y la lista de la plantilla.",
+          "Desde la ficha del equipo, descarga el **certificado** del año."
+        ],
+        "video": "equips-manteniments.mp4",
+        "subtitols": "equips-manteniments.vtt",
+        "portada": "equips-manteniments.jpg",
+        "durada": "0:52",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "area-tecnic",
+        "titol": "El área del técnico",
+        "text": "Cada técnico tiene su propia área en el móvil: solo ve los trabajos que le asignas, apunta horas, material, lista de comprobación y fotos, y el cliente firma en su móvil. Si lo decides, no ve los precios.",
+        "passos": [
+          "El técnico entra y ve sus trabajos de hoy y de los próximos días, con **Llamar** y **Cómo llegar**.",
+          "Abre el trabajo y apunta la entrada, la salida y el material.",
+          "Marca la lista de comprobación y pulsa **Guardar**.",
+          "Hace las fotos de **antes** y **después**.",
+          "El cliente firma y el parte firmado te llega al momento."
+        ],
+        "video": "area-tecnic.mp4",
+        "subtitols": "area-tecnic.vtt",
+        "portada": "area-tecnic.jpg",
+        "durada": "0:46",
+        "vertical": true,
+        "mida": "720x1558"
+      }
+    ]
+  },
+  {
+    "titol": "Contabilidad",
+    "videos": [
+      {
+        "id": "factures-pressupostos",
+        "titol": "Presupuestos y facturas",
+        "text": "Haz presupuestos y facturas con tu marca en un minuto: el IVA y el total se calculan solos, ves el PDF antes de enviarlo y, al emitir, la factura recibe su número definitivo, en orden y sin saltos.",
+        "passos": [
+          "En **Presupuestos**, pulsa **Nuevo presupuesto**.",
+          "Elige el cliente, escribe el asunto y añade las líneas.",
+          "Pulsa **Previsualizar** para ver el PDF.",
+          "Guárdalo y, cuando el cliente lo acepte, márcalo como **Aceptado**.",
+          "Pulsa **Crear factura** y después **Guardar y emitir**.",
+          "Cuando te paguen, pulsa **Cobrado**."
+        ],
+        "video": "factures-pressupostos.mp4",
+        "subtitols": "factures-pressupostos.vtt",
+        "portada": "factures-pressupostos.jpg",
+        "durada": "0:59",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "factures-recurrents",
+        "titol": "Facturas recurrentes",
+        "text": "Para los contratos de mantenimiento y todo lo que cobras cada mes o cada trimestre: crea la plantilla una vez y, cuando llegue la fecha, genera y emite todas las facturas de golpe.",
+        "passos": [
+          "En **Recurrentes**, abre o crea una plantilla: cliente, periodicidad, fecha de la próxima factura y líneas.",
+          "Elige si la factura se **emite directamente** o se queda en borrador.",
+          "Cuando PartePro te avise, pulsa **Generarlas ahora**."
+        ],
+        "video": "factures-recurrents.mp4",
+        "subtitols": "factures-recurrents.vtt",
+        "portada": "factures-recurrents.jpg",
+        "durada": "0:43",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "despeses",
+        "titol": "Gastos con lectura automática",
+        "text": "Sube las facturas de tus gastos en PDF o en foto y la inteligencia artificial lee el proveedor, el NIF, la fecha, la base y el IVA. Tú solo lo revisas y lo confirmas, y los gastos cuentan solos para los impuestos.",
+        "passos": [
+          "En **Gastos**, arrastra los PDF o las fotos de los tiques (o haz clic para elegirlos).",
+          "Espera unos segundos mientras se leen.",
+          "Revisa los datos de cada uno y pulsa **Confirmar**."
+        ],
+        "video": "despeses.mp4",
+        "subtitols": "despeses.vtt",
+        "portada": "despeses.jpg",
+        "durada": "0:39",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "remeses-sepa",
+        "titol": "Remesas de recibos SEPA",
+        "text": "Si cobras por domiciliación bancaria, PartePro reúne los vencimientos domiciliados pendientes y genera el fichero de remesa SEPA (Cuaderno 19-14 en XML) para subirlo a tu banca en línea. Cuando el banco cobra, marcas la remesa como cobrada y todas sus facturas quedan cobradas de golpe.",
+        "passos": [
+          "En **Facturas**, entra en **Remesas SEPA**.",
+          "Revisa los vencimientos domiciliados pendientes. Si a un cliente le falta el IBAN o el mandato, te lo marca para completarlo.",
+          "Elige la **fecha de cobro** y pulsa **Generar la remesa**.",
+          "Pulsa **Descargar el fichero** y súbelo a la banca en línea (apartado de remesas o adeudos).",
+          "Cuando el banco haga el cobro, pulsa **Marcar como cobrada**."
+        ],
+        "video": "remeses-sepa.mp4",
+        "subtitols": "remeses-sepa.vtt",
+        "portada": "remeses-sepa.jpg",
+        "durada": "0:51",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "banc",
+        "titol": "Cuadrar el banco",
+        "text": "Sube el extracto de tu banco y PartePro busca la factura o el gasto de cada movimiento. Confirmas con un clic, las facturas quedan cobradas solas y los gastos personales se marcan aparte.",
+        "passos": [
+          "Descarga el extracto del banco (Norma 43, CSV o Excel).",
+          "En **Banco**, súbelo, elige la cuenta y pulsa **Subir y cuadrar**.",
+          "Revisa cada propuesta y pulsa **Confirmar**.",
+          "Marca los gastos personales como **Personal** (y, si quieres, que se haga siempre con ese concepto)."
+        ],
+        "video": "banc.mp4",
+        "subtitols": "banc.vtt",
+        "portada": "banc.jpg",
+        "durada": "0:38",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "impostos",
+        "titol": "Impuestos: 303 y 130",
+        "text": "PartePro calcula el modelo 303 (IVA) y el 130 (pago a cuenta del IRPF) de cada trimestre con lo que ya tienes registrado, casilla a casilla, con el plazo de presentación y el estado de cada uno.",
+        "passos": [
+          "Entra en **Impuestos**: verás el trimestre en curso.",
+          "Revisa el **303** y el **130**, casilla a casilla.",
+          "Consulta el plazo y si cada modelo está pendiente o presentado.",
+          "Cambia de trimestre para ver los anteriores."
+        ],
+        "video": "impostos.mp4",
+        "subtitols": "impostos.vtt",
+        "portada": "impostos.jpg",
+        "durada": "0:46",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "informes",
+        "titol": "Informes y calendario",
+        "text": "El calendario fiscal con lo que toca presentar y lo ya presentado, tus propios recordatorios, la cuenta de resultados del año y los libros registro en Excel para Hacienda o tu gestoría.",
+        "passos": [
+          "En **Informes y calendario**, consulta el **calendario fiscal**.",
+          "Añade tus **recordatorios**.",
+          "Mira el **Resumen anual**: ingresos, gastos y rendimiento neto.",
+          "En **Libros registro**, pulsa **Descargar el Excel**."
+        ],
+        "video": "informes.mp4",
+        "subtitols": "informes.vtt",
+        "portada": "informes.jpg",
+        "durada": "0:35",
+        "vertical": false,
+        "mida": "1440x810"
+      }
+    ]
+  },
+  {
+    "titol": "Fichaje",
+    "videos": [
+      {
+        "id": "fitxar-mobil",
+        "titol": "Fichar desde el móvil",
+        "text": "Tus técnicos registran la jornada desde el móvil: entrada, pausas y salida, con la hora que pone el sistema. También consultan su registro y piden vacaciones o días de asuntos propios.",
+        "passos": [
+          "Al llegar, el técnico pulsa **Fichar la entrada**.",
+          "Para comer, **Pausa**; al volver, **Volver de la pausa**.",
+          "Al acabar, **Fichar la salida**.",
+          "En **Mi registro** ve sus fichajes y los días que le quedan, y pide días con **Pedir días**."
+        ],
+        "video": "fitxar-mobil.mp4",
+        "subtitols": "fitxar-mobil.vtt",
+        "portada": "fitxar-mobil.jpg",
+        "durada": "0:45",
+        "vertical": true,
+        "mida": "720x1558"
+      },
+      {
+        "id": "registre-jornada",
+        "titol": "Registro de jornada",
+        "text": "Consulta el registro de jornada de todo el equipo, día a día, con entradas, salidas, pausas y horas trabajadas. Corrige los olvidos con el motivo (el fichaje original nunca se borra) y exporta el registro en CSV.",
+        "passos": [
+          "En **Fichaje**, filtra por fechas y por técnico.",
+          "Los días en que alguien olvidó fichar la salida quedan sin hora de salida.",
+          "En **Añadir un fichaje olvidado**, pon el técnico, el tipo, la hora y el motivo, y pulsa **Guardar**.",
+          "Pulsa **Exportar CSV** para descargar el registro."
+        ],
+        "video": "registre-jornada.mp4",
+        "subtitols": "registre-jornada.vtt",
+        "portada": "registre-jornada.jpg",
+        "durada": "0:44",
+        "vertical": false,
+        "mida": "1440x810"
+      },
+      {
+        "id": "vacances-absencies",
+        "titol": "Vacaciones y ausencias",
+        "text": "Las peticiones de vacaciones y ausencias de tu equipo llegan a un solo sitio: las apruebas o deniegas con una respuesta, ves los días que le quedan a cada uno y marcas los festivos de tu localidad.",
+        "passos": [
+          "En **Fichaje → Vacaciones y ausencias**, mira las **pendientes de aprobar**.",
+          "Escribe una respuesta si quieres y pulsa **Aprobar** o **Denegar**.",
+          "En **Días del año**, pon los días de vacaciones y de asuntos propios de cada técnico.",
+          "Añade los **festivos** de tu localidad."
+        ],
+        "video": "vacances-absencies.mp4",
+        "subtitols": "vacances-absencies.vtt",
+        "portada": "vacances-absencies.jpg",
+        "durada": "0:35",
+        "vertical": false,
+        "mida": "1440x810"
+      }
+    ]
+  }
+]

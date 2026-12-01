@@ -203,6 +203,7 @@ const comparativa = [
       <div class="video">
         <VideoDemo src="/video/partes.mp4" poster="/video/partes.jpg" amplada={390} alcada={844} format="mobil" descripcio={t.videos.partes} />
         <p class="video-nota">{t.videos.nota}</p>
+        <p class="video-enllac"><a href="/tutoriales/">Ver los tutoriales paso a paso →</a></p>
       </div>
     </div>
   </section>
@@ -511,6 +512,11 @@ const comparativa = [
   }
   .video-graella h2 {
     font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  }
+  .video-enllac {
+    margin-top: 1rem;
+    font-weight: 600;
+    text-align: center;
   }
   .video-nota {
     margin-top: 0.75rem;

@@ -1,0 +1,352 @@
+---
+/**
+ * Tutorials en vídeo de l'app (castellà, veu en off i subtítols ja cremats a la imatge).
+ * Els textos i la llista surten de src/tutoriales.json, tal com els va lliurar la sessió dels vídeos.
+ * Només en castellà, com els vídeos. preload="none": no es baixa cap vídeo fins que no es prem play.
+ * El .vtt va com a pista opcional (no per defecte), perquè els subtítols ja surten a la imatge.
+ */
+import Base from '../layouts/Base.astro'
+import FormDemo from '../components/FormDemo.astro'
+import { PREUS } from '../config'
+import { textos } from '../i18n'
+import { ruta } from '../i18n/rutes'
+import BLOCS from '../tutoriales.json'
+
+const CAMI = '/tutoriales/'
+const SITE = 'https://partepro.com'
+const DIR = '/video/tutoriales/'
+const PUBLICAT = '2026-12-01'
+const t = textos('es')
+
+/** Vídeos que encara no es publiquen (funcions en prova). */
+const OCULTS = new Set<string>([])
+
+/** Títols i àncores dels blocs (el JSON diu «Contabilidad», però factures i pressupostos són de tots els plans). */
+const CAPS: Record<string, { titol: string; id: string; sub: string }> = {
+  'Partes de trabajo': { titol: 'Partes de trabajo', id: 'partes', sub: 'Del aviso a la firma del cliente, con técnicos, equipos y mantenimientos.' },
+  Contabilidad: { titol: 'Facturas y contabilidad', id: 'contabilidad', sub: 'Presupuestos y facturas en todos los planes; gastos, banco e impuestos con la contabilidad.' },
+  Fichaje: { titol: 'Fichaje', id: 'fichaje', sub: 'El registro de jornada de tu equipo, desde el móvil.' },
+}
+
+const blocs = BLOCS.map((b) => ({
+  ...b,
+  ...CAPS[b.titol],
+  videos: b.videos.filter((v) => !OCULTS.has(v.id)),
+}))
+const tots = blocs.flatMap((b) => b.videos)
+
+const escapa = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+/** Només hi ha negretes en markdown (**text**). */
+const md = (s: string) => escapa(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+const net = (s: string) => s.replace(/\*\*/g, '')
+const isoDurada = (d: string) => {
+  const [m, s] = d.split(':').map(Number)
+  return `PT${m ? `${m}M` : ''}${s}S`
+}
+const mides = (m: string) => m.split('x').map(Number) as [number, number]
+
+const titol = 'Tutoriales de PartePro en vídeo: partes, facturas y fichaje'
+const descripcio = `${tots.length} vídeos cortos que enseñan PartePro paso a paso: crear y firmar un parte, dictarlo con la voz, pasar del presupuesto a la factura, la contabilidad y el fichaje.`
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...tots.map((v) => ({
+      '@type': 'VideoObject',
+      name: v.titol,
+      description: net(v.text),
+      thumbnailUrl: `${SITE}${DIR}${v.portada}`,
+      contentUrl: `${SITE}${DIR}${v.video}`,
+      uploadDate: PUBLICAT,
+      duration: isoDurada(v.durada),
+      inLanguage: 'es',
+    })),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PartePro', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Tutoriales', item: `${SITE}${CAMI}` },
+      ],
+    },
+  ],
+}
+---
+
+<Base idioma="es" pagina="inici" cami={CAMI} titol={titol} descripcio={descripcio}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="contenidor">
+      <nav class="molles" aria-label="Estás en">
+        <a href="/">PartePro</a> <span aria-hidden="true">›</span> <span>Tutoriales</span>
+      </nav>
+      <h1>Tutoriales de PartePro, paso a paso</h1>
+      <p class="entradeta">
+        {tots.length} vídeos de menos de minuto y medio, con voz y subtítulos. Cada uno enseña una tarea en la app de
+        verdad, con datos de ejemplo, y debajo tienes los pasos por escrito.
+      </p>
+      <ul class="index" aria-label="Secciones">
+        {blocs.map((b) => (
+          <li>
+            <a href={`#${b.id}`}>
+              {b.titol} <span>{b.videos.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {blocs.map((b, i) => (
+    <section class:list={['seccio', 'bloc', { alterna: i % 2 === 1 }]} id={b.id}>
+      <div class="contenidor">
+        <h2>{b.titol}</h2>
+        <p class="entradeta">{b.sub}</p>
+        <div class="tutorials">
+          {b.videos.map((v) => {
+            const [w, h] = mides(v.mida)
+            return (
+              <article class:list={['tutorial', { vertical: v.vertical }]} id={v.id}>
+                <figure class:list={['marc', v.vertical ? 'mobil' : 'ordinador']}>
+                  <video
+                    src={`${DIR}${v.video}`}
+                    poster={`${DIR}${v.portada}`}
+                    width={w}
+                    height={h}
+                    controls
+                    playsinline
+                    preload="none"
+                    aria-label={v.titol}
+                    data-tutorial
+                  >
+                    <track kind="subtitles" src={`${DIR}${v.subtitols}`} srclang="es" label="Español" />
+                  </video>
+                </figure>
+                <div class="explicacio">
+                  <h3>
+                    {v.titol} <span class="durada">{v.durada}</span>
+                  </h3>
+                  <p set:html={md(v.text)} />
+                  <ol>
+                    {v.passos.map((p) => <li set:html={md(p)} />)}
+                  </ol>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="seccio demo" id="demo">
+    <div class="contenidor demo-graella">
+      <div>
+        <h2>{t.demoBloc.titol}</h2>
+        <p class="entradeta">{t.demoBloc.sub}</p>
+        <ul class="punts">
+          {t.demoBloc.puntos.map((x) => <li>{x}</li>)}
+        </ul>
+        <p class="nota">
+          {PREUS.diesProva} días gratis · sin tarjeta · sin permanencia · <a href={ruta('preus', 'es')}>Ver precios</a>
+        </p>
+      </div>
+      <FormDemo idioma="es" fosc />
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Només un vídeo sonant alhora: en prémer play, s'aturen els altres
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-tutorial]')
+  videos.forEach((v) =>
+    v.addEventListener('play', () => videos.forEach((x) => x !== v && x.pause()))
+  )
+</script>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 20%, rgb(46 204 113 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(30 58 110 / 0.08), transparent 60%);
+  }
+  .molles {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+  .molles a {
+    color: inherit;
+  }
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-stretch: 112%;
+    line-height: 1.06;
+  }
+  .hero .entradeta {
+    max-width: 44rem;
+  }
+  .index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .index a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--linia);
+    border-radius: 999px;
+    background: var(--blanc);
+    font-weight: 600;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .index a:hover {
+    border-color: var(--tinta);
+  }
+  .index span {
+    font-size: 0.875rem;
+    color: var(--suau);
+  }
+
+  .bloc {
+    scroll-margin-top: 4rem;
+  }
+  .alterna {
+    background: var(--blanc);
+  }
+  .bloc h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  }
+  .tutorials {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    margin-top: 2.5rem;
+  }
+  .tutorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+    scroll-margin-top: 5rem;
+  }
+  .tutorial.vertical {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .marc {
+    margin: 0;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--paper);
+  }
+  .mobil {
+    width: min(100%, 17rem);
+    padding: 8px;
+    border-radius: 30px;
+    background: var(--tinta-fosc);
+    box-shadow: 0 24px 50px -20px rgb(19 42 82 / 0.45);
+  }
+  .mobil video {
+    border-radius: 23px;
+  }
+  .ordinador {
+    overflow: hidden;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    background: #0e1f3d;
+    box-shadow: 0 24px 50px -28px rgb(19 42 82 / 0.5);
+  }
+  .ordinador::before {
+    content: '';
+    display: block;
+    height: 22px;
+    background:
+      radial-gradient(circle at 14px 11px, #ff5f57 4.5px, transparent 5.5px),
+      radial-gradient(circle at 30px 11px, #febc2e 4.5px, transparent 5.5px),
+      radial-gradient(circle at 46px 11px, #28c840 4.5px, transparent 5.5px),
+      #0e1f3d;
+  }
+  .explicacio h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.75rem;
+    font-size: 1.3rem;
+  }
+  .durada {
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--paper);
+    font-family: var(--f-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--suau);
+  }
+  .explicacio p {
+    margin-top: 0.75rem;
+    color: #334866;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .explicacio ol {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding-left: 1.3rem;
+    color: #334866;
+    line-height: 1.55;
+  }
+  .explicacio :global(strong) {
+    color: var(--tinta);
+  }
+  .demo {
+    background: var(--tinta);
+    color: var(--blanc);
+  }
+  .demo .entradeta {
+    color: #b9c8e2;
+  }
+  .demo-graella {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .punts {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-left: 1.2rem;
+    color: #d6e0f0;
+  }
+  .nota {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: #b9c8e2;
+  }
+  .nota a {
+    color: var(--blanc);
+  }
+  @media (max-width: 860px) {
+    .demo-graella,
+    .tutorial,
+    .tutorial.vertical {
+      grid-template-columns: 1fr;
+    }
+    .mobil {
+      margin-inline: auto;
+      width: min(100%, 16rem);
+    }
+  }
+</style>

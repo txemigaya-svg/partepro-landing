@@ -97,6 +97,7 @@ export const ca: Textos = {
     pretitol: 'Mòdul Partes',
     titol: 'Tot el que passa entre l’obra i la factura',
     sub: 'El que fa l’app avui, sense promeses.',
+    tutorials: 'Mira-ho als tutorials en vídeo (en castellà)',
     items: [
       { t: 'Dictat per veu', d: 'Expliques la feina parlant i el parte s’omple sol: hores, material i observacions. Tu el repasses i el deses.' },
       { t: 'Firma al mòbil o a distància', d: 'El client firma amb el dit a la teva pantalla o, si no hi és, li envies un enllaç per WhatsApp i firma des del seu mòbil.' },

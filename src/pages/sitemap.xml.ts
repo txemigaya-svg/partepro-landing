@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
     }
   }
   // Pàgines de SEO només en castellà
-  for (const cami of ['/app-partes-de-trabajo/', '/plantilla-parte-de-trabajo/', '/calculadora-modelo-130/', '/calculadora-modelo-303/', '/calendario-fiscal-autonomos-2027/', '/generador-facturas/', '/generador-presupuestos/', ...OFICIS.map((o) => `/${o.slug}/`), ...COMPARATIVES.map((c) => `/${c.slug}/`), ...PLANTILLES.map((p) => `/${p.slug}/`)]) {
+  for (const cami of ['/app-partes-de-trabajo/', '/tutoriales/', '/plantilla-parte-de-trabajo/', '/calculadora-modelo-130/', '/calculadora-modelo-303/', '/calendario-fiscal-autonomos-2027/', '/generador-facturas/', '/generador-presupuestos/', ...OFICIS.map((o) => `/${o.slug}/`), ...COMPARATIVES.map((c) => `/${c.slug}/`), ...PLANTILLES.map((p) => `/${p.slug}/`)]) {
     urls.push(`<url><loc>${SITE}${cami}</loc><priority>0.9</priority></url>`)
   }
   urls.push(`<url><loc>${SITE}/blog/</loc><priority>0.6</priority></url>`)

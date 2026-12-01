@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:03.119 --> 00:00:06.351
+Si cobras a tus clientes por domiciliación bancaria,
+
+2
+00:00:06.351 --> 00:00:09.769
+PartePro te prepara la remesa de recibos para el banco.
+
+3
+00:00:10.134 --> 00:00:13.734
+Desde Facturas, entra en «Remesas SEPA».
+
+4
+00:00:14.092 --> 00:00:18.816
+Aquí salen los vencimientos domiciliados pendientes de cobro: la factura,
+
+5
+00:00:18.816 --> 00:00:23.022
+el cliente, el importe y si es el primer recibo o uno recurrente.
+
+6
+00:00:23.377 --> 00:00:26.344
+Si a un cliente le falta el IBAN o el mandato,
+
+7
+00:00:26.344 --> 00:00:28.537
+te lo marca para que lo completes.
+
+8
+00:00:28.893 --> 00:00:32.923
+Elige la fecha de cobro y pulsa «Generar la remesa».
+
+9
+00:00:33.275 --> 00:00:37.459
+Se crea el fichero SEPA, el Cuaderno 19-14 en XML.
+
+10
+00:00:37.459 --> 00:00:43.065
+Descárgalo y súbelo a la banca en línea, en el apartado de remesas.
+
+11
+00:00:43.423 --> 00:00:47.193
+Cuando el banco haga el cobro, pulsa «Marcar como cobrada»,
+
+12
+00:00:47.193 --> 00:00:50.963
+y todas las facturas de la remesa quedan cobradas de golpe.

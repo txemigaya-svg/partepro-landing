@@ -97,6 +97,7 @@ export const es = {
     pretitol: 'Módulo Partes',
     titol: 'Todo lo que pasa entre la obra y la factura',
     sub: 'Lo que hace la app hoy, sin promesas.',
+    tutorials: 'Míralo en los tutoriales en vídeo',
     items: [
       { t: 'Dictado por voz', d: 'Explicas el trabajo hablando y el parte se rellena solo: horas, material y observaciones. Tú lo repasas y guardas.' },
       { t: 'Firma en el móvil o a distancia', d: 'El cliente firma con el dedo en tu pantalla o, si no está, le mandas un enlace por WhatsApp y firma desde su móvil.' },
