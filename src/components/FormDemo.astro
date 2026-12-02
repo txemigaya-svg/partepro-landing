@@ -82,6 +82,9 @@ const t = textos(idioma).form
         form.reset()
         estat.textContent = form.dataset.ok ?? ''
         estat.dataset.tipus = 'ok'
+        // Conversió per a Google Analytics (cal marcar generate_lead com a esdeveniment clau a GA).
+        // gtag només existeix si el visitant ha acceptat les galetes; no s'envia cap dada del formulari.
+        ;(window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { lead_source: 'formulari_demo' })
       } catch {
         estat.textContent = `${form.dataset.error} ${estat.dataset.correu}`
         estat.dataset.tipus = 'error'
