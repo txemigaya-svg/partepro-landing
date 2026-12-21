@@ -1,0 +1,484 @@
+---
+/**
+ * Pàgina de captació de l'embut (vendes/pla-embut.md, passos 3 i 4): «El test del instalador».
+ * Landing pura: sense menú ni enllaços de sortida, només els legals al peu. Un sol objectiu: el correu.
+ * Recorregut: botó «Calcular lo que pierdo» → 7 preguntes → correu + dues caselles → la xifra.
+ */
+import '../styles/global.css'
+import Logo from '../components/Logo.astro'
+import AvisCookies from '../components/AvisCookies.astro'
+import { TITULAR } from '../config'
+import { ruta } from '../i18n/rutes'
+
+const titol = 'El test del instalador: cuánto te cuesta la libreta · PartePro'
+const descripcio =
+  'Tu libreta y tu WhatsApp te están costando dinero. Calcula en 2 minutos cuánto trabajo regalas al año y por cuáles de los 5 agujeros se te escapa.'
+const canonica = new URL('/test-instalador/', Astro.site ?? 'https://partepro.com').href
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titol}</title>
+    <meta name="description" content={descripcio} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1E3A6E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="¿Cuánto te cuesta la libreta? Calcúlalo en 2 minutos" />
+    <meta property="og:description" content={descripcio} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content="es_ES" />
+  </head>
+  <body>
+    <header class="dalt"><Logo /></header>
+
+    <main class="test" data-test>
+      <!-- 1. La pàgina de captació -->
+      <section class="pas" data-pas="inici">
+        <p class="etiqueta">El test del instalador</p>
+        <h1>Tu libreta y tu WhatsApp te están costando dinero. Calcula cuánto en 2 minutos.</h1>
+        <p class="arrossega">
+          El WhatsApp está muy bien para hablar con clientes y proveedores. Pero no es una herramienta de control. El parte que se queda en un audio, el
+          material que coges de la furgoneta y no apuntas, la factura que mandas tarde o que nadie persigue... Cada uno de esos agujeros es trabajo que
+          haces y no cobras.
+        </p>
+        <p class="arrossega">
+          Responde 7 preguntas rápidas desde el móvil y te diremos cuánto te cuesta al año y cuáles son tus dos agujeros más grandes.
+        </p>
+        <ul class="bullets">
+          <li>Cuánto te cuesta cada vez que dices "ya lo apuntaré luego".</li>
+          <li>Qué le pasa a una factura cuando la mandas tres semanas tarde.</li>
+        </ul>
+        <button type="button" class="boto boto-principal gran" data-comencar>Calcular lo que pierdo</button>
+        <noscript><p class="avis-js">Para hacer el test necesitas tener JavaScript activado en el navegador.</p></noscript>
+      </section>
+
+      <!-- 2. Les 7 preguntes -->
+      <section class="pas" data-pas="preguntes" hidden>
+        <div class="progres" aria-hidden="true"><span data-barra></span></div>
+        <p class="comptador" data-comptador></p>
+        <h2 data-pregunta tabindex="-1"></h2>
+        <div class="opcions" data-opcions></div>
+        <button type="button" class="enrere" data-enrere>← Anterior</button>
+      </section>
+
+      <!-- 3. El correu -->
+      <section class="pas" data-pas="correu" hidden>
+        <p class="etiqueta">Ya lo tenemos</p>
+        <h2>¿Dónde te enviamos tu resultado?</h2>
+        <p class="arrossega">Te enseñamos la cifra ahora mismo y te la mandamos por correo para que la tengas a mano.</p>
+        <form class="form" method="post" action="/api/test" data-form>
+          <label class="parany" aria-hidden="true">Web<input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+          <label class="camp">
+            Tu correo
+            <input name="correu" type="email" required autocomplete="email" inputmode="email" placeholder="tu@correo.com" />
+          </label>
+          <label class="casella">
+            <input type="checkbox" name="privacitat" required />
+            <span>He leído y acepto la <a href={ruta('privacitat', 'es')} target="_blank">política de privacidad</a>.</span>
+          </label>
+          <label class="casella">
+            <input type="checkbox" name="comercial" />
+            <span>Quiero recibir por correo consejos y novedades de PartePro. Puedes darte de baja en cada correo.</span>
+          </label>
+          <p class="capa">
+            <strong>Responsable:</strong>
+            {TITULAR.nom}. <strong>Para qué:</strong> enviarte tu resultado y, solo si marcas la segunda casilla, correos sobre PartePro.
+            <strong>Tus derechos:</strong> acceder, rectificar o borrar tus datos escribiendo a {TITULAR.email}.
+          </p>
+          <button class="boto boto-principal gran" type="submit">Ver mi cifra</button>
+          <p class="estat" role="status" aria-live="polite" data-estat></p>
+        </form>
+      </section>
+
+      <!-- 4. El resultat -->
+      <section class="pas" data-pas="resultat" hidden>
+        <p class="etiqueta">Tu resultado</p>
+        <p class="frase">Cada año se te quedan en la libreta unos</p>
+        <p class="xifra" data-total></p>
+        <p class="arrossega" data-equival></p>
+        <h2>Tus dos agujeros más grandes</h2>
+        <ol class="forats" data-top></ol>
+        <details class="resta">
+          <summary>Ver los otros tres agujeros</summary>
+          <ol class="forats" data-resta start="3"></ol>
+        </details>
+        <p class="pista">
+          Fíjate en una cosa: casi todos estos agujeros se abren en el mismo momento, entre que terminas el trabajo y te sientas a hacer la factura. Si
+          apuntar el parte te costara lo mismo que mandar un audio, ¿cuántos seguirían abiertos?
+        </p>
+        <p class="nota">
+          Es una estimación prudente hecha con tus respuestas, no una auditoría. Sirve para ver por dónde se te escapa el dinero y cuánto, más o menos.
+        </p>
+        <p class="estat" data-estat-correu></p>
+      </section>
+    </main>
+
+    <footer class="peu">
+      <a href={ruta('avisLegal', 'es')}>Aviso legal</a>
+      <a href={ruta('privacitat', 'es')}>Privacidad</a>
+      <a href={ruta('cookies', 'es')} data-configurar-cookies>Configurar cookies</a>
+    </footer>
+    <AvisCookies idioma="es" />
+  </body>
+</html>
+
+<script>
+  import { calcular, eur, PREGUNTES } from '../test-instalador'
+
+  const arrel = document.querySelector<HTMLElement>('[data-test]')!
+  const passos = arrel.querySelectorAll<HTMLElement>('[data-pas]')
+  const mostra = (nom: string) => {
+    passos.forEach((p) => (p.hidden = p.dataset.pas !== nom))
+    window.scrollTo({ top: 0 })
+  }
+  const $ = <T extends HTMLElement>(s: string) => arrel.querySelector<T>(s)!
+
+  const respostes: number[] = []
+  let actual = 0
+  let obert = 0
+
+  function pintaPregunta() {
+    const p = PREGUNTES[actual]
+    $('[data-comptador]').textContent = `Pregunta ${actual + 1} de ${PREGUNTES.length}`
+    $('[data-barra]').style.width = `${(actual / PREGUNTES.length) * 100}%`
+    const h = $('[data-pregunta]')
+    h.textContent = p.text
+    const opcions = $('[data-opcions]')
+    opcions.replaceChildren(
+      ...p.opcions.map((o, i) => {
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'opcio'
+        b.textContent = o.text
+        if (respostes[actual] === i) b.dataset.triada = ''
+        b.addEventListener('click', () => {
+          respostes[actual] = i
+          if (actual < PREGUNTES.length - 1) {
+            actual++
+            pintaPregunta()
+          } else {
+            obert = Date.now()
+            mostra('correu')
+            $<HTMLInputElement>('input[name=correu]').focus()
+          }
+        })
+        return b
+      })
+    )
+    $('[data-enrere]').hidden = actual === 0
+    h.focus()
+  }
+
+  $('[data-comencar]').addEventListener('click', () => {
+    mostra('preguntes')
+    pintaPregunta()
+  })
+  $('[data-enrere]').addEventListener('click', () => {
+    if (actual > 0) actual--
+    pintaPregunta()
+  })
+
+  function pintaForats(llista: HTMLElement, forats: { nom: string; euros: number; que: string }[]) {
+    llista.replaceChildren(
+      ...forats.map((f) => {
+        const li = document.createElement('li')
+        const t = document.createElement('strong')
+        t.textContent = `${f.nom}: ${eur(f.euros)} al año`
+        const p = document.createElement('p')
+        p.textContent = f.que
+        li.append(t, p)
+        return li
+      })
+    )
+  }
+
+  const form = $<HTMLFormElement>('[data-form]')
+  const estat = $('[data-estat]')
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!form.checkValidity()) {
+      estat.textContent = 'Falta tu correo o aceptar la política de privacidad.'
+      estat.dataset.tipus = 'error'
+      form.reportValidity()
+      return
+    }
+    const r = calcular(respostes)
+    if (!r) return mostra('inici')
+    const boto = form.querySelector<HTMLButtonElement>('button[type=submit]')!
+    boto.disabled = true
+    boto.textContent = 'Calculando...'
+
+    const dades = new FormData(form)
+    dades.set('respostes', respostes.join(','))
+    dades.set('t', String(obert))
+    let enviat = false
+    try {
+      const resposta = await fetch(form.action, { method: 'POST', body: dades, headers: { Accept: 'application/json' } })
+      enviat = resposta.ok
+    } catch {
+      enviat = false
+    }
+
+    $('[data-total]').textContent = eur(r.total)
+    $('[data-equival]').textContent =
+      r.avisos >= 1
+        ? `Es como regalar ${r.avisos === 1 ? 'un trabajo entero' : `${r.avisos} trabajos enteros`} al año.`
+        : 'Tienes los agujeros bastante tapados. Aun así, mira por dónde se escapa lo poco que se escapa.'
+    pintaForats($('[data-top]'), r.forats.slice(0, 2))
+    pintaForats($('[data-resta]'), r.forats.slice(2))
+    const avisCorreu = $('[data-estat-correu]')
+    avisCorreu.textContent = enviat
+      ? 'Te lo hemos mandado también por correo. Si no lo ves, mira en la carpeta de spam.'
+      : 'No hemos podido mandarte el correo, pero aquí tienes tu resultado. Hazle una captura.'
+    mostra('resultat')
+
+    // Conversió per als anuncis (només si el visitant ha acceptat les galetes)
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void; ppMeta?: (e: string) => void }
+    w.gtag?.('event', 'generate_lead', { event_category: 'test_instalador', value: r.total })
+    w.ppMeta?.('Lead')
+  })
+</script>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .dalt {
+    padding: 1.25rem var(--gutter);
+  }
+  .test {
+    flex: 1;
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1rem var(--gutter) 4rem;
+  }
+  .pas[hidden] {
+    display: none;
+  }
+  .etiqueta {
+    margin: 0 0 0.75rem;
+    font-family: var(--f-xifra);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--verd-fosc);
+  }
+  h1,
+  h2 {
+    font-family: var(--f-titol);
+    font-stretch: 85%;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.9rem);
+  }
+  h2 {
+    font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+  }
+  h2:focus {
+    outline: none;
+  }
+  .arrossega {
+    font-size: 1.15rem;
+    color: var(--grafit);
+    margin: 0 0 1rem;
+  }
+  .bullets {
+    margin: 1.5rem 0 2rem;
+    padding: 1.1rem 1.25rem 1.1rem 2.5rem;
+    background: var(--carbo);
+    border: 1px solid var(--carbo-linia);
+    border-radius: var(--radi);
+    font-weight: 600;
+  }
+  .bullets li + li {
+    margin-top: 0.5rem;
+  }
+  .gran {
+    width: 100%;
+    min-height: 3.5rem;
+    font-size: 1.15rem;
+  }
+  .progres {
+    height: 6px;
+    background: var(--linia);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .progres span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--verd);
+    transition: width 0.25s ease;
+  }
+  .comptador {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    color: var(--suau);
+  }
+  .opcions {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .opcions :global(.opcio) {
+    min-height: 3.5rem;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid var(--linia-forta);
+    border-radius: 12px;
+    background: var(--blanc);
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .opcions :global(.opcio:hover),
+  .opcions :global(.opcio[data-triada]) {
+    border-color: var(--verd-fosc);
+    box-shadow: 0 0 0 3px rgb(46 204 113 / 0.25);
+  }
+  .enrere {
+    margin-top: 1.25rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: var(--suau);
+    font: inherit;
+    cursor: pointer;
+  }
+  .enrere[hidden] {
+    display: none;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+  }
+  .camp {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+  .camp input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--linia-forta);
+    border-radius: 10px;
+    background: var(--blanc);
+    font: inherit;
+    color: var(--tinta);
+  }
+  .camp input:focus {
+    border-color: var(--tinta);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(46 204 113 / 0.35);
+  }
+  .casella {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+  .casella input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--verd-fosc);
+  }
+  .capa {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--suau);
+  }
+  .estat:empty {
+    display: none;
+  }
+  .estat {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .estat[data-tipus='error'] {
+    background: #fde8e6;
+    color: #8c241b;
+  }
+  .frase {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--grafit);
+  }
+  .xifra {
+    margin: 0.25rem 0 0.75rem;
+    font-family: var(--f-xifra);
+    font-weight: 500;
+    font-size: clamp(3rem, 14vw, 4.75rem);
+    line-height: 1;
+    color: var(--tinta);
+  }
+  .forats {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .forats :global(li) {
+    padding: 1rem 1.15rem;
+    background: var(--blanc);
+    border: 1px solid var(--linia);
+    border-left: 5px solid var(--verd);
+    border-radius: 12px;
+  }
+  .forats :global(p) {
+    margin: 0.35rem 0 0;
+    color: var(--grafit);
+  }
+  .resta summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .pista {
+    margin: 1.5rem 0 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--carbo);
+    border: 1px solid var(--carbo-linia);
+    border-radius: var(--radi);
+    font-weight: 600;
+  }
+  .nota {
+    font-size: 0.9rem;
+    color: var(--suau);
+  }
+  .parany {
+    position: absolute;
+    left: -9999px;
+  }
+  .avis-js {
+    margin-top: 1rem;
+    color: #8c241b;
+  }
+  .peu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.5rem var(--gutter) 2rem;
+    font-size: 0.9rem;
+  }
+  .peu a {
+    color: var(--suau);
+  }
+</style>

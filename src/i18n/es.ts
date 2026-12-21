@@ -347,7 +347,7 @@ export const es = {
     recomanaNota: 'El mes gratis es la cuota del plan, sin técnicos ni fichaje; en pago anual, la parte de un mes.',
     migracioTitol: '¿Ya llevas el año empezado?',
     migracioText: (a: string, b: string) =>
-      `Nos mandas tus libros, facturas y modelos presentados y te lo dejamos todo dentro, cuadrado con lo que declaraste. ${a} una sola vez, o ${b} si pagas el año o eres fundador.`,
+      `Nos mandas tus libros, facturas y modelos presentados y te lo dejamos todo dentro, cuadrado con lo que declaraste. Para los fundadores, incluido. ${b} si pagas el año, o ${a} una sola vez en pago mensual.`,
     cta: 'Empieza con una demo',
     veureTot: 'Ver todos los detalles',
   },

@@ -345,7 +345,7 @@ export const ca: Textos = {
     recomanaNota: 'El mes gratis és la quota del pla, sense tècnics ni fitxador; en pagament anual, la part d’un mes.',
     migracioTitol: 'Ja portes l’any començat?',
     migracioText: (a: string, b: string) =>
-      `Ens envies els llibres, les factures i els models presentats i t’ho deixem tot a dins, quadrat amb el que vas declarar. ${a} un sol cop, o ${b} si pagues l’any o ets fundador.`,
+      `Ens envies els llibres, les factures i els models presentats i t’ho deixem tot a dins, quadrat amb el que vas declarar. Per als fundadors, inclòs. ${b} si pagues l’any, o ${a} un sol cop en pagament mensual.`,
     cta: 'Comença amb una demo',
     veureTot: 'Veure tots els detalls',
   },

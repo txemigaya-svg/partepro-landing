@@ -1,0 +1,122 @@
+import type { APIRoute } from 'astro'
+
+import { calcular, eur } from '../../test-instalador'
+
+export const prerender = false
+
+/**
+ * «El test del instalador» (vendes/pla-embut.md): rep el correu i les respostes, torna a calcular el resultat i
+ *  1. l'envia per correu a qui ha fet el test (correu transaccional: és el que ha demanat);
+ *  2. avisa en Txemi (DEMO_TO) amb el correu, les respostes i els dos consentiments, amb data i hora.
+ * Fins que la seqüència de correus del pas 6 visqui a la base de dades de PartePro, aquest avís és el registre del
+ * contacte i la prova del consentiment comercial: no l'esborris.
+ */
+
+const html = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
+const ORIGENS = new Set(['https://partepro.com', 'https://www.partepro.com'])
+function origenValid(request: Request) {
+  const font = request.headers.get('origin') ?? request.headers.get('referer') ?? ''
+  try {
+    const o = new URL(font)
+    return ORIGENS.has(o.origin) || o.hostname === 'localhost' || o.hostname.endsWith('.vercel.app')
+  } catch {
+    return false
+  }
+}
+
+/** Límit per IP: 3 enviaments cada 10 minuts (a la memòria de cada instància; frena els bucles) */
+const FINESTRA = 10 * 60 * 1000
+const MAXIM = 3
+const enviaments = new Map<string, number[]>()
+function massaEnviaments(ip: string) {
+  const ara = Date.now()
+  const recents = (enviaments.get(ip) ?? []).filter((t) => ara - t < FINESTRA)
+  recents.push(ara)
+  enviaments.set(ip, recents)
+  if (enviaments.size > 5000) enviaments.clear()
+  return recents.length > MAXIM
+}
+
+async function enviar(cos: Record<string, unknown>) {
+  const base = (process.env.RESEND_BASE_URL || 'https://api.resend.com').replace(/\/+$/, '')
+  const r = await fetch(`${base}/emails`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(cos),
+  })
+  if (!r.ok) console.error('Test del instalador: Resend ha respost', r.status, await r.text())
+  return r.ok
+}
+
+export const POST: APIRoute = async ({ request }) => {
+  const respon = (ok: boolean, status = ok ? 200 : 400) => Response.json({ ok }, { status })
+  if (!origenValid(request)) return respon(false, 403)
+
+  const dades = await request.formData()
+  // Parany i massa ràpid (menys de 2 s des de l'última pregunta): fem veure que ha anat bé
+  if (String(dades.get('web') ?? '').trim()) return respon(true)
+  const obert = Number(dades.get('t'))
+  if (obert && Date.now() - obert < 2000) return respon(true)
+
+  const ip = (request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? '').trim()
+  if (ip && massaEnviaments(ip)) return respon(false, 429)
+
+  const correu = String(dades.get('correu') ?? '').trim().slice(0, 160)
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(correu) || !dades.get('privacitat')) return respon(false)
+  const comercial = Boolean(dades.get('comercial'))
+
+  const respostes = String(dades.get('respostes') ?? '')
+    .split(',')
+    .map((x) => Number.parseInt(x, 10))
+  const r = calcular(respostes)
+  if (!r) return respon(false)
+
+  const de = process.env.DEMO_FROM
+  const per = process.env.DEMO_TO
+  if (!process.env.RESEND_API_KEY || !de || !per) {
+    console.error('Test del instalador: falten RESEND_API_KEY, DEMO_FROM o DEMO_TO')
+    return respon(false, 500)
+  }
+
+  const forats = r.forats
+    .map((f, i) => `<li style="margin:0 0 12px"><strong>${i + 1}. ${html(f.nom)}: ${eur(f.euros)} al año</strong><br>${html(f.que)}</li>`)
+    .join('')
+
+  const alClient = await enviar({
+    from: de,
+    to: [correu],
+    reply_to: 'info@partepro.com',
+    subject: `Tu resultado: ${eur(r.total)} al año se te quedan en la libreta`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#1e3a6e;max-width:560px">
+<p>Hola,</p>
+<p>Este es tu resultado del test del instalador: cada año se te quedan en la libreta unos <strong>${eur(r.total)}</strong>.</p>
+<p>Por estos agujeros, del más grande al más pequeño:</p>
+<ol style="padding-left:0;list-style:none">${forats}</ol>
+<p>Casi todos se abren en el mismo momento... entre que terminas el trabajo y te sientas a hacer la factura.</p>
+<p>Es una estimación prudente hecha con tus respuestas, no una auditoría. Pero sirve para ver por dónde se te escapa el dinero.</p>
+<p>Txemi<br>PartePro</p>
+</div>`,
+  })
+
+  const llistaRespostes = respostes.map((x) => x + 1).join(', ')
+  await enviar({
+    from: de,
+    to: per.split(',').map((x) => x.trim()),
+    reply_to: correu,
+    subject: `Test del instalador: ${correu} (${eur(r.total)})${comercial ? ' · acepta correos' : ''}`,
+    html: `<p>Nou contacte del test del instalador (partepro.com/test-instalador).</p>
+<table>
+<tr><td>Correu</td><td>${html(correu)}</td></tr>
+<tr><td>Resultat</td><td>${eur(r.total)} l'any (facturació estimada ${eur(r.facturacio)})</td></tr>
+<tr><td>Dos forats més grans</td><td>${html(r.forats[0].nom)} · ${html(r.forats[1].nom)}</td></tr>
+<tr><td>Respostes (opció 1-4 de cada pregunta)</td><td>${llistaRespostes}</td></tr>
+<tr><td>Privacitat acceptada</td><td>sí</td></tr>
+<tr><td>Accepta correus comercials</td><td>${comercial ? '<strong>SÍ</strong>' : 'no'}</td></tr>
+<tr><td>Data</td><td>${new Date().toISOString()}</td></tr>
+<tr><td>Correu del resultat enviat</td><td>${alClient ? 'sí' : 'NO (error de Resend)'}</td></tr>
+</table>`,
+  })
+
+  return respon(alClient, alClient ? 200 : 502)
+}
