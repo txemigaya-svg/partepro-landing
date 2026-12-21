@@ -222,11 +222,25 @@ const faq = [
       <a href={ruta('condicions', 'es')}>Condiciones</a>
       <a href={ruta('cookies', 'es')} data-configurar-cookies>Configurar cookies</a>
     </footer>
+    <div class="barra" data-barra hidden>
+      <span class="barra-text">30 días gratis · sin tarjeta · sin permanencia</span>
+      <a class="boto boto-principal" href={ALTA} data-alta="barra">Empezar mis 30 días gratis</a>
+    </div>
     <AvisCookies idioma="es" />
   </body>
 </html>
 
 <script>
+  // Barra fixa amb el botó: sempre visible en fer scroll, excepte quan ja es veu un dels tres botons grans
+  const barra = document.querySelector<HTMLElement>('[data-barra]')!
+  const grans = document.querySelectorAll<HTMLElement>('a.gran[data-alta]')
+  const visibles = new Set<Element>()
+  const obs = new IntersectionObserver((entrades) => {
+    entrades.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)))
+    barra.hidden = visibles.size > 0
+  })
+  grans.forEach((g) => obs.observe(g))
+
   // Conversió per als anuncis (només si el visitant ha acceptat les galetes)
   document.querySelectorAll<HTMLAnchorElement>('[data-alta]').forEach((a) =>
     a.addEventListener('click', () => {
@@ -455,7 +469,58 @@ const faq = [
   .peu a {
     color: var(--suau);
   }
+  .barra {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--tinta);
+    box-shadow: 0 -4px 18px rgb(0 0 0 / 0.18);
+  }
+  .barra[hidden] {
+    display: none;
+  }
+  .barra-text {
+    color: #fff;
+    font-weight: 600;
+  }
+  .barra .boto {
+    min-height: 3rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .barra-text {
+      display: none;
+    }
+  }
+  body {
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 761px) {
+    .barra {
+      top: 0;
+      bottom: auto;
+      padding-bottom: 0.7rem;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
+    }
+    body {
+      padding-bottom: 0;
+    }
+  }
   @media (max-width: 560px) {
+    .barra-text {
+      display: none;
+    }
+    .barra .boto {
+      width: 100%;
+      justify-content: center;
+    }
     .contrast {
       grid-template-columns: 1fr;
     }
