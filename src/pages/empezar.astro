@@ -1,0 +1,484 @@
+---
+/**
+ * Pàgina de vendes de l'embut (vendes/pla-embut.md, pas 5). Hi arriben els correus de la seqüència i el test.
+ * Tarjetazo: l'únic objectiu és començar la prova de 30 dies. Sense menú, sense «Pide una demo», sense testimonis
+ * (no n'hi ha cap de real encara). Tres botons iguals: després del dictat, després de «qué incluye» i al final.
+ * noindex: és una pàgina per a trànsit de l'embut, no per competir a Google amb la portada.
+ */
+import '../styles/global.css'
+import Logo from '../components/Logo.astro'
+import AvisCookies from '../components/AvisCookies.astro'
+import { PREUS, RECOMANACIONS, COMPLEMENTS, eur } from '../config'
+import { ruta } from '../i18n/rutes'
+
+const ALTA = 'https://app.partepro.com/registre'
+const titol = 'Ya sabes cuánto se te queda en la libreta · PartePro'
+const descripcio =
+  'Haz el parte y la factura hablando: dictas lo que has hecho, el cliente firma en tu móvil y la factura sale antes de irte de su casa. 30 días gratis, sin tarjeta.'
+const canonica = new URL('/empezar/', Astro.site ?? 'https://partepro.com').href
+
+const contrast = [
+  ['Llegas a casa reventado y todavía te quedan las facturas', 'Cierras la furgoneta a las 6 y no te queda nada pendiente'],
+  ['"Lo tengo apuntado en la libreta... en algún sitio"', 'Cada parte está en el móvil, firmado y con su factura'],
+  ['Cuando la gestoría pide los tickets, buscas fotos en el WhatsApp de hace tres meses', 'El trimestre es enviar un archivo a la gestoría'],
+  ['Los domingos se te van haciendo papeles', 'Los domingos son para tu familia'],
+  ['Tu pareja te lleva las facturas y ya no puede más', 'En casa ya no se habla de papeles'],
+]
+
+const beneficis = [
+  ['Cobras todo lo que trabajas', 'Cada aviso tiene su parte, y cada parte, su factura. Lo que haces ya no se queda en la libreta'],
+  ['Recuperas las tardes y los domingos', 'El papeleo se hace en la casa del cliente, en dos minutos, no en la mesa de la cocina'],
+  ['Sabes cada mañana quién te debe dinero', 'Abres el móvil y ves qué está cobrado y qué no. Sin buscar en el WhatsApp'],
+  ['El trimestre deja de ser un drama', 'Los modelos salen calculados y la gestoría recibe sus libros con un clic'],
+]
+
+const inclou = [
+  ['La forma más rápida de hacer un parte', 'sin escribir una sola palabra'],
+  ['El parte que el cliente firma en tu móvil', 'y que ya no te puede discutir'],
+  ['Haz una foto al ticket del almacén', 'y olvídate: se apunta solo'],
+  ['Tu 303 y tu 130 calculados solos,', 'para que la gestoría solo tenga que presentarlos'],
+  ['Presupuestos que se convierten en factura', 'cuando el cliente dice que sí'],
+  ['Archivo para la gestoría con un clic,', 'con los libros registro en el formato de Hacienda'],
+  ['Puesta en marcha:', 'te la dejamos montada en 48 horas con lo que ya tienes'],
+  ['WhatsApp y teléfono directos', 'con quien ha hecho la app'],
+]
+
+const faq = [
+  [
+    '¿Necesito saber de informática? ¿Y si no tengo tiempo de aprender otro programa?',
+    'No. Si sabes mandar un WhatsApp, sabes hacer un parte: lo dictas hablando. Te lo dejamos montado en 48 horas, el primer día hacemos juntos una llamada de 15 minutos y tienes vídeos de un minuto para cada cosa.',
+  ],
+  [
+    '¿Otra cuota más al mes?',
+    `Un aviso pequeño son 100 € como mínimo. Si en todo el año se te olvida facturar uno solo, ya has pagado 4 meses de PartePro. Con el precio de fundador, casi 7.`,
+  ],
+  [
+    'Ya probé un programa y lo dejé',
+    'Normal: la mayoría están hechos para empresas con oficina. PartePro es solo para instaladores, con menos botones. Y si te atascas, nos escribes por WhatsApp o nos llamas.',
+  ],
+  [
+    '¿Tendré que empezar de cero? ¿Y si ya uso otro programa?',
+    `No. Te pasamos los datos del año: clientes, facturas y gastos, cuadrados con lo que ya has presentado a Hacienda. Para los ${PREUS.placesFundador} fundadores, gratis.`,
+  ],
+  [
+    'Yo me apaño con la libreta y el WhatsApp',
+    'El WhatsApp sirve para hablar, no para llevar un negocio. A un electricista que conocemos, la libreta le ha costado dos años sin cobrar a un cliente.',
+  ],
+  [
+    '¿Qué pasa con mi gestoría?',
+    'Puedes seguir con ella. Le pasas los libros registro en el formato oficial de Hacienda, listos para cargar, y tus modelos ya calculados.',
+  ],
+  [
+    '¿El cliente tiene que instalar algo?',
+    'No. Firma con el dedo en tu móvil, o desde el suyo con el enlace que le mandas, y recibe el PDF por correo o por WhatsApp.',
+  ],
+  ['¿Funciona en iPhone y Android?', 'Sí, y en el ordenador. Se abre en el navegador, sin instalar nada.'],
+  [
+    '¿Y si trabajo con un ayudante?',
+    `Tiene su cuenta y ve en el móvil solo sus trabajos, nunca tus facturas ni la contabilidad. ${eur(COMPLEMENTS.tecnic.mensual)} al mes; el fichaje es opcional.`,
+  ],
+  ['¿Hay permanencia?', 'No. Te das de baja cuando quieras y te descargas los libros registro en formato de Hacienda.'],
+  [
+    '¿Tengo que poner la tarjeta? ¿Qué pasa después de los 30 días?',
+    `No hace falta tarjeta. Pruebas ${PREUS.diesProva} días gratis con todo. Después eliges plan y sigues con todo lo que has puesto; si no eliges, la cuenta queda parada y tus datos se guardan 60 días.`,
+  ],
+  [
+    '¿Gano algo si recomiendo PartePro?',
+    `Sí: cuando alguien se da de alta con tu enlace y paga su primera cuota, tú ganas ${RECOMANACIONS.recomanador} meses gratis y él, ${RECOMANACIONS.nou} (hasta ${RECOMANACIONS.maxim} meses acumulados).`,
+  ],
+]
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titol}</title>
+    <meta name="description" content={descripcio} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1E3A6E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ya sabes cuánto se te queda en la libreta. Ahora tápalo hablando" />
+    <meta property="og:description" content={descripcio} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content="es_ES" />
+  </head>
+  <body>
+    <header class="dalt"><Logo /></header>
+
+    <main>
+      <section class="hero">
+        <div class="ample">
+          <h1>Ya sabes cuánto se te queda en la libreta. Ahora tápalo hablando</h1>
+          <p class="arrossega">
+            Si te digo que puedes hacer el parte y la factura sin escribir una sola palabra, me dirás que es mentira. Pues pulsas <strong>«Dictar»</strong>,
+            cuentas lo que has hecho como si mandaras un audio por WhatsApp... y PartePro rellena el parte: horas, material y observaciones. Lo revisas, el
+            cliente lo firma en tu móvil y <strong>la factura sale antes de irte de su casa</strong>.
+          </p>
+          <div class="cta">
+            <a class="boto boto-principal gran" href={ALTA} data-alta="1">Empezar mis 30 días gratis</a>
+            <p class="sota">sin tarjeta · sin permanencia</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <div class="ample">
+          <h2>Lo que cambia</h2>
+          <div class="contrast">
+            <div class="cap no">❌ Ahora</div>
+            <div class="cap si">✅ Con PartePro</div>
+            {
+              contrast.map(([a, b]) => (
+                <>
+                  <div class="cel no">{a}</div>
+                  <div class="cel si">{b}</div>
+                </>
+              ))
+            }
+          </div>
+          <p class="somni">Deja la libreta en la guantera para siempre...</p>
+        </div>
+      </section>
+
+      <section class="bloc clar">
+        <div class="ample">
+          <h2>Lo que ganas</h2>
+          <div class="beneficis">
+            {
+              beneficis.map(([t, d]) => (
+                <div class="benefici">
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <div class="ample">
+          <h2>Qué incluye</h2>
+          <ul class="inclou">
+            {
+              inclou.map(([t, d]) => (
+                <li>
+                  <strong>{t}</strong> {d}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="preu">
+            <p class="pla">Plan Completo</p>
+            <p class="xifra">{eur(PREUS.complet.mensual)}<span>/mes</span></p>
+            <p class="fundador">
+              Para los {PREUS.placesFundador} primeros clientes, <strong>{eur(PREUS.complet.fundador)}/mes para siempre</strong>, en pago mensual.
+            </p>
+            <p class="iva">Precios sin IVA. Primero, {PREUS.diesProva} días gratis con todo.</p>
+            <a class="boto boto-principal gran" href={ALTA} data-alta="2">Empezar mis 30 días gratis</a>
+            <p class="sota">sin tarjeta · sin permanencia</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloc clar">
+        <div class="ample">
+          <h2>Preguntas frecuentes</h2>
+          <div class="faq">
+            {
+              faq.map(([p, r]) => (
+                <details>
+                  <summary>{p}</summary>
+                  <p>{r}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="ample">
+          <h2>Tu libreta ya ha cobrado bastante</h2>
+          <p>
+            Pruébalo 30 días con tus avisos de verdad. Si no te ahorra papeleo, te vas y no pagas nada. Y si te atascas, me escribes por WhatsApp... que
+            al otro lado estoy yo.
+          </p>
+          <a class="boto boto-principal gran" href={ALTA} data-alta="3">Empezar mis 30 días gratis</a>
+          <p class="sota">sin tarjeta · sin permanencia</p>
+          <p class="firma">Txemi, autónomo y creador de PartePro</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="peu">
+      <a href={ruta('avisLegal', 'es')}>Aviso legal</a>
+      <a href={ruta('privacitat', 'es')}>Privacidad</a>
+      <a href={ruta('condicions', 'es')}>Condiciones</a>
+      <a href={ruta('cookies', 'es')} data-configurar-cookies>Configurar cookies</a>
+    </footer>
+    <AvisCookies idioma="es" />
+  </body>
+</html>
+
+<script>
+  // Conversió per als anuncis (només si el visitant ha acceptat les galetes)
+  document.querySelectorAll<HTMLAnchorElement>('[data-alta]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void }
+      w.gtag?.('event', 'begin_trial', { event_category: 'pagina_ventas', event_label: `boton_${a.dataset.alta}` })
+    })
+  )
+</script>
+
+<style>
+  .dalt {
+    padding: 1.25rem var(--gutter);
+  }
+  .ample {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  h1,
+  h2 {
+    font-family: var(--f-titol);
+    font-stretch: 85%;
+    line-height: 1.08;
+    margin: 0 0 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 6.5vw, 3.4rem);
+  }
+  h2 {
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  }
+  .hero {
+    padding: 1.5rem 0 3rem;
+  }
+  .arrossega {
+    font-size: 1.2rem;
+    color: var(--grafit);
+    margin: 0 0 1.75rem;
+  }
+  .cta,
+  .preu,
+  .final .ample {
+    text-align: center;
+  }
+  .gran {
+    display: flex;
+    width: 100%;
+    max-width: 26rem;
+    margin: 0 auto;
+    min-height: 3.5rem;
+    font-size: 1.15rem;
+    justify-content: center;
+  }
+  .sota {
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+    color: var(--suau);
+  }
+  .bloc {
+    padding: 3rem 0;
+    border-top: 1px solid var(--linia);
+  }
+  .clar {
+    background: var(--blanc);
+  }
+  .contrast {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--linia);
+    border-radius: var(--radi);
+    overflow: hidden;
+    background: var(--blanc);
+  }
+  .cap {
+    padding: 0.8rem 1rem;
+    font-weight: 700;
+    font-family: var(--f-titol);
+  }
+  .cap.no {
+    background: #fde8e6;
+    color: #8c241b;
+  }
+  .cap.si {
+    background: #e3f7eb;
+    color: var(--verd-fosc);
+  }
+  .cel {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--linia);
+  }
+  .cel.no {
+    color: var(--grafit);
+  }
+  .cel.si {
+    font-weight: 600;
+    border-left: 1px solid var(--linia);
+  }
+  .somni {
+    margin: 1.75rem 0 0;
+    text-align: center;
+    font-family: var(--f-titol);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .beneficis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  .benefici {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--linia);
+    border-left: 5px solid var(--verd);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+  .benefici h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.1rem;
+  }
+  .benefici p {
+    margin: 0;
+    color: var(--grafit);
+  }
+  .inclou {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    display: grid;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+  }
+  .inclou li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .inclou li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 800;
+    color: var(--verd-fosc);
+  }
+  .preu {
+    padding: 1.75rem 1.25rem;
+    border: 2px solid var(--tinta);
+    border-radius: var(--radi);
+    background: var(--carbo);
+  }
+  .preu p {
+    margin: 0;
+  }
+  .pla {
+    font-family: var(--f-xifra);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+  }
+  .xifra {
+    font-family: var(--f-xifra);
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+  .xifra span {
+    font-size: 1.1rem;
+  }
+  .fundador {
+    margin: 0.5rem 0 !important;
+    font-size: 1.05rem;
+  }
+  .iva {
+    margin-bottom: 1.25rem !important;
+    font-size: 0.9rem;
+    color: var(--suau);
+  }
+  .faq {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .faq details {
+    border: 1px solid var(--linia);
+    border-radius: 12px;
+    background: var(--paper);
+    padding: 0 1.1rem;
+  }
+  .faq summary {
+    cursor: pointer;
+    padding: 1rem 0;
+    font-weight: 700;
+  }
+  .faq details p {
+    margin: 0 0 1rem;
+    color: var(--grafit);
+  }
+  .final {
+    padding: 3.5rem 0;
+    background: var(--tinta);
+    color: #fff;
+  }
+  .final h2 {
+    color: #fff;
+  }
+  .final p {
+    font-size: 1.1rem;
+    margin: 0 auto 1.75rem;
+    max-width: 34rem;
+  }
+  .final .sota {
+    color: #c9d3e6;
+    margin-bottom: 1.5rem;
+  }
+  .firma {
+    font-style: italic;
+    color: #c9d3e6;
+    margin-bottom: 0 !important;
+  }
+  .peu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.5rem var(--gutter) 2rem;
+    font-size: 0.9rem;
+  }
+  .peu a {
+    color: var(--suau);
+  }
+  @media (max-width: 560px) {
+    .contrast {
+      grid-template-columns: 1fr;
+    }
+    .cap.si {
+      display: none;
+    }
+    .cap.no {
+      display: none;
+    }
+    .cel.no {
+      border-top: 1px solid var(--linia-forta);
+      padding-bottom: 0.3rem;
+    }
+    .cel.no::before {
+      content: '❌ ';
+    }
+    .cel.si {
+      border-top: 0;
+      border-left: 0;
+      padding-top: 0.3rem;
+    }
+    .cel.si::before {
+      content: '✅ ';
+    }
+  }
+</style>
