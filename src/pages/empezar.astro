@@ -47,6 +47,7 @@ const faq = [
   [
     '¿Necesito saber de informática? ¿Y si no tengo tiempo de aprender otro programa?',
     'No. Si sabes mandar un WhatsApp, sabes hacer un parte: lo dictas hablando. Te lo dejamos montado en 48 horas, el primer día hacemos juntos una llamada de 15 minutos y tienes vídeos de un minuto para cada cosa.',
+    'Mira los vídeos aquí...',
   ],
   [
     '¿Otra cuota más al mes?',
@@ -191,10 +192,20 @@ const faq = [
           <h2>Preguntas frecuentes</h2>
           <div class="faq">
             {
-              faq.map(([p, r]) => (
+              faq.map(([p, r, enllac]) => (
                 <details>
                   <summary>{p}</summary>
-                  <p>{r}</p>
+                  <p>
+                    {r}
+                    {enllac && (
+                      <>
+                        {' '}
+                        <a href="/tutoriales/" target="_blank" rel="noopener">
+                          {enllac}
+                        </a>
+                      </>
+                    )}
+                  </p>
                 </details>
               ))
             }
