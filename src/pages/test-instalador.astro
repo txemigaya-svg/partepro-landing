@@ -216,6 +216,7 @@ const canonica = new URL('/test-instalador/', Astro.site ?? 'https://partepro.co
     const dades = new FormData(form)
     dades.set('respostes', respostes.join(','))
     dades.set('t', String(obert))
+    dades.set('campanya', new URLSearchParams(location.search).get('utm_campaign') ?? '')
     let enviat = false
     try {
       const resposta = await fetch(form.action, { method: 'POST', body: dades, headers: { Accept: 'application/json' } })

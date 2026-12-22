@@ -79,6 +79,10 @@ export const POST: APIRoute = async ({ request }) => {
   const obert = Number(dades.get('t'))
   if (obert && Date.now() - obert < 2000) return respon(true)
 
+  // D'on ve (utm_campaign de la URL del test): t1-partes = postal A
+  const campanyaRaw = String(dades.get('campanya') ?? '').trim().toLowerCase()
+  const campanya = /^[a-z0-9_-]{1,40}$/.test(campanyaRaw) ? campanyaRaw : ''
+
   const ip = (request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? '').trim()
   if (ip && massaEnviaments(ip)) return respon(false, 429)
 
@@ -137,6 +141,7 @@ export const POST: APIRoute = async ({ request }) => {
 <tr><td>Respostes (opció 1-4 de cada pregunta)</td><td>${llistaRespostes}</td></tr>
 <tr><td>Privacitat acceptada</td><td>sí</td></tr>
 <tr><td>Accepta correus comercials</td><td>${comercial ? '<strong>SÍ</strong>' : 'no'}</td></tr>
+<tr><td>Campanya</td><td>${campanya ? html(campanya) + (campanya.startsWith('t1-') ? ' (postal)' : '') : 'directe'}</td></tr>
 <tr><td>Data</td><td>${new Date().toISOString()}</td></tr>
 <tr><td>Seqüència de correus</td><td>${sequencia}</td></tr>
 <tr><td>Correu del resultat enviat</td><td>${alClient ? 'sí' : 'NO (error de Resend)'}</td></tr>

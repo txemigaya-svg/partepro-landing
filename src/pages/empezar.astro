@@ -180,6 +180,10 @@ const faq = [
             <p class="fundador">
               Para los {PREUS.placesFundador} primeros clientes, <strong>{eur(PREUS.complet.fundador)}/mes para siempre</strong>, en pago mensual.
             </p>
+            <p class="parts">
+              ¿Solo necesitas partes y facturas, sin la contabilidad? <strong>Plan Partes: {eur(PREUS.partepro.fundador)}/mes</strong> para fundadores.{' '}
+              <a href="/precios/" target="_blank" rel="noopener">Ver todos los planes...</a>
+            </p>
             <p class="iva">Precios sin IVA. Primero, {PREUS.diesProva} días gratis con todo.</p>
             <a class="boto boto-principal gran" href={ALTA} data-alta="2">Empezar mis 30 días gratis</a>
             <p class="sota">sin tarjeta · sin permanencia</p>
@@ -395,6 +399,12 @@ const faq = [
     top: 0;
     font-weight: 800;
     color: var(--verd-fosc);
+  }
+  .parts {
+    font-size: 0.95rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    background: rgb(46 204 113 / 0.08);
   }
   .preu {
     padding: 1.75rem 1.25rem;

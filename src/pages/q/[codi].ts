@@ -10,7 +10,8 @@ export const prerender = false
  */
 const DESTINS: Record<string, string> = {
   // Postals tanda 1 (desembre 2026)
-  a: '/?utm_source=postal&utm_medium=correo&utm_campaign=t1-partes',
+  // La A (partes) porta al test del instal·lador des del 22/12/2026; abans anava a la portada
+  a: '/test-instalador/?utm_source=postal&utm_medium=correo&utm_campaign=t1-partes',
   b: '/?utm_source=postal&utm_medium=correo&utm_campaign=t1-fichaje#fitxador',
 }
 
