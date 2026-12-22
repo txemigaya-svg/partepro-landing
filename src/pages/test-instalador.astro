@@ -80,13 +80,14 @@ const canonica = new URL('/test-instalador/', Astro.site ?? 'https://partepro.co
             <input type="checkbox" name="privacitat" required />
             <span>He leído y acepto la <a href={ruta('privacitat', 'es')} target="_blank">política de privacidad</a>.</span>
           </label>
+          <p class="ganxo">Tu cifra es solo el principio...</p>
           <label class="casella">
             <input type="checkbox" name="comercial" />
-            <span>Quiero recibir por correo consejos y novedades de PartePro. Puedes darte de baja en cada correo.</span>
+            <span><strong>Sí, quiero saber qué hice yo con la mía...</strong> Porque un 20 de abril presenté mis impuestos a las 23:58:32, y esa noche decidí que no me volvía a pasar. Te lo cuento en unos correos cortos durante dos semanas, junto a cómo te ayuda PartePro. Te das de baja cuando quieras.</span>
           </label>
           <p class="capa">
-            <strong>Responsable:</strong>
-            {TITULAR.nom}. <strong>Para qué:</strong> enviarte tu resultado y, solo si marcas la segunda casilla, correos sobre PartePro.
+            <strong>Responsable:</strong>{' '}
+            {TITULAR.nom}. <strong>Para qué:</strong> enviarte tu resultado y, solo si marcas la segunda casilla, correos sobre PartePro.{' '}
             <strong>Tus derechos:</strong> acceder, rectificar o borrar tus datos escribiendo a {TITULAR.email}.
           </p>
           <button class="boto boto-principal gran" type="submit">Ver mi cifra</button>
@@ -395,6 +396,11 @@ const canonica = new URL('/test-instalador/', Astro.site ?? 'https://partepro.co
     height: 1.25rem;
     margin-top: 0.15rem;
     accent-color: var(--verd-fosc);
+  }
+  .ganxo {
+    margin: 0.4rem 0 -0.4rem;
+    font-weight: 700;
+    color: var(--verd-fosc);
   }
   .capa {
     margin: 0;
