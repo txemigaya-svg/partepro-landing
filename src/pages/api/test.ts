@@ -115,7 +115,7 @@ export const POST: APIRoute = async ({ request }) => {
 <div>${forats}</div>
 <p>Casi todos se abren en el mismo momento... entre que terminas el trabajo y te sientas a hacer la factura.</p>
 <p>Es una estimación prudente hecha con tus respuestas, no una auditoría. Pero sirve para ver por dónde se te escapa el dinero.</p>
-<p>Txemi<br>PartePro</p>
+<p>Txemi<br>PartePro<br><span style="font-size:15px">873 615 027 · <a href="tel:+34873615027" style="color:#1e3a6e">llamada</a> o <a href="https://wa.me/34873615027?text=${encodeURIComponent('Hola Txemi, he hecho el test del instalador...')}" style="color:#1e8a4c;font-weight:700">WhatsApp</a></span></p>
 </div>`,
   })
 
