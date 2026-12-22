@@ -100,7 +100,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const forats = r.forats
-    .map((f, i) => `<li style="margin:0 0 12px"><strong>${i + 1}. ${html(f.nom)}: ${eur(f.euros)} al año</strong><br>${html(f.que)}</li>`)
+    .map((f, i) => `<p style="margin:0 0 12px"><strong>${i + 1}. ${html(f.nom)}: ${eur(f.euros)} al año</strong><br>${html(f.que)}</p>`)
     .join('')
 
   const alClient = await enviar({
@@ -112,7 +112,7 @@ export const POST: APIRoute = async ({ request }) => {
 <p>Hola,</p>
 <p>Este es tu resultado del test del instalador: cada año se te quedan en la libreta unos <strong>${eur(r.total)}</strong>.</p>
 <p>Por estos agujeros, del más grande al más pequeño:</p>
-<ol style="padding-left:0;list-style:none">${forats}</ol>
+<div>${forats}</div>
 <p>Casi todos se abren en el mismo momento... entre que terminas el trabajo y te sientas a hacer la factura.</p>
 <p>Es una estimación prudente hecha con tus respuestas, no una auditoría. Pero sirve para ver por dónde se te escapa el dinero.</p>
 <p>Txemi<br>PartePro</p>
