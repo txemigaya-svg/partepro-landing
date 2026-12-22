@@ -49,6 +49,26 @@ async function enviar(cos: Record<string, unknown>) {
   return r.ok
 }
 
+/** Dona d'alta el contacte a la seqüència de l'app (app.partepro.com/api/embut/contacte). No fa fallar el test. */
+async function apuntarASequencia(dades: Record<string, unknown>) {
+  const secret = process.env.EMBUT_SECRET
+  if (!secret) return 'NO: falta EMBUT_SECRET a la web'
+  try {
+    const r = await fetch(`${(process.env.PARTEPRO_APP_URL || 'https://app.partepro.com').replace(/\/+$/, '')}/api/embut/contacte`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...dades, comercial: true }),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!r.ok) return `NO: l'app ha respost ${r.status}`
+    const j = (await r.json()) as { nou?: boolean }
+    return j.nou ? 'sí, apuntat' : 'ja hi era (resultat actualitzat)'
+  } catch (e) {
+    console.error('Test del instalador: no s\'ha pogut apuntar a la seqüència', e)
+    return 'NO: error de connexió amb l\'app'
+  }
+}
+
 export const POST: APIRoute = async ({ request }) => {
   const respon = (ok: boolean, status = ok ? 200 : 400) => Response.json({ ok }, { status })
   if (!origenValid(request)) return respon(false, 403)
@@ -99,6 +119,10 @@ export const POST: APIRoute = async ({ request }) => {
 </div>`,
   })
 
+  // Seqüència de 13 correus (vendes/pla-embut.md, pas 6): només si ha acceptat les comunicacions comercials
+  let sequencia = 'no (sense consentiment)'
+  if (comercial) sequencia = await apuntarASequencia({ correu, cifra: r.total, forat1: r.forats[0].nom, forat2: r.forats[1].nom, respostes: respostes.join(','), ip })
+
   const llistaRespostes = respostes.map((x) => x + 1).join(', ')
   await enviar({
     from: de,
@@ -114,6 +138,7 @@ export const POST: APIRoute = async ({ request }) => {
 <tr><td>Privacitat acceptada</td><td>sí</td></tr>
 <tr><td>Accepta correus comercials</td><td>${comercial ? '<strong>SÍ</strong>' : 'no'}</td></tr>
 <tr><td>Data</td><td>${new Date().toISOString()}</td></tr>
+<tr><td>Seqüència de correus</td><td>${sequencia}</td></tr>
 <tr><td>Correu del resultat enviat</td><td>${alClient ? 'sí' : 'NO (error de Resend)'}</td></tr>
 </table>`,
   })
