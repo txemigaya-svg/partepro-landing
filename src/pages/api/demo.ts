@@ -85,7 +85,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#56667c">${k}</td><td style="padding:4px 0">${html(v).replace(/\n/g, '<br>')}</td></tr>`)
     .join('')
-  const r = await fetch('https://api.resend.com/emails', {
+  const r = await fetch(`${(process.env.RESEND_BASE_URL || 'https://api.resend.com').replace(/\/+$/, '')}/emails`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${clau}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
