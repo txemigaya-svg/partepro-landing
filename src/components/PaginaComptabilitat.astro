@@ -221,6 +221,23 @@ const articleLlei = '/blog/iva-autonomos-85000-euros-decreto-2026/'
     </div>
   </section>
 
+  <!-- ---------- Treballadors, gestoria i cobraments ---------- -->
+  <section class="seccio">
+    <div class="contenidor">
+      <span class="pretitol anim">{t.mes.pretitol}</span>
+      <h2 class="anim">{t.mes.titol}</h2>
+      <p class="entradeta anim">{t.mes.sub}</p>
+      <ul class="mes">
+        {t.mes.items.map((x, i) => (
+          <li class="anim" style={`--retard:${(i % 3) * 100}ms`}>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ---------- Calendari fiscal ---------- -->
   <section class="seccio calendari-seccio">
     <div class="contenidor">
@@ -261,6 +278,22 @@ const articleLlei = '/blog/iva-autonomos-85000-euros-decreto-2026/'
         <VideoDemo src="/video/comptabilitat.mp4" poster="/video/comptabilitat.jpg" amplada={1280} alcada={720} format="ordinador" descripcio={tt.videos.comptabilitat} />
         <p class="video-nota">{tt.videos.nota}</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ---------- Per a qui és i per a qui no ---------- -->
+  <section class="seccio" id="para-quien">
+    <div class="contenidor">
+      <h2 class="anim">{t.encaixa.titol}</h2>
+      <p class="entradeta anim">{t.encaixa.sub}</p>
+      <ul class="mes encaixa">
+        {t.encaixa.items.map((x, i) => (
+          <li class:list={['anim', x.to]} style={`--retard:${i * 100}ms`}>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -1103,6 +1136,30 @@ const articleLlei = '/blog/iva-autonomos-85000-euros-decreto-2026/'
   }
 
   /* ---------- Sense moviment: tot surt acabat ---------- */
+  /* ---------- Llistes de tres columnes: extres i per a qui és ---------- */
+  .mes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.75rem 2rem;
+    margin-top: 2.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .mes li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--verd-fosc);
+  }
+  .mes p {
+    margin-top: 0.4rem;
+    color: var(--suau);
+  }
+  .encaixa .mig {
+    border-top-color: var(--tinta);
+  }
+  .encaixa .no {
+    border-top-color: var(--linia);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .escaner {
       display: none;

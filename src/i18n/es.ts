@@ -159,6 +159,8 @@ export const es = {
     items: [
       { t: 'Gastos leídos con IA', d: 'Subes la factura del proveedor en PDF o foto y se apunta sola: proveedor, NIF, base e IVA.' },
       { t: '303, 130 y 349 calculados', d: 'Con comprobaciones, y un calendario con lo que toca presentar y los días que quedan.' },
+      { t: 'Nóminas y retenciones', d: 'Subes las nóminas que te hace la gestoría y las facturas con IRPF: el gasto se apunta y salen el 111 y el 190.' },
+      { t: 'Paquete para la gestoría', d: 'Un ZIP cada trimestre con los libros, las facturas y los justificantes. Se lo mandas y listo.' },
       { t: 'Banco conciliado', d: 'Subes el extracto y la app lo cuadra con tus facturas y gastos.' },
       { t: 'Empiezas con el año empezado', d: 'Importas los libros de Hacienda y los PDF de tus facturas y modelos, y la app los cuadra con lo que ya presentaste.' },
     ],
@@ -272,6 +274,28 @@ export const es = {
     video: {
       titol: 'Míralo en 50 segundos',
     },
+    mes: {
+      pretitol: 'También incluido',
+      titol: 'Trabajadores, gestoría y cobros',
+      sub: 'Lo que suele quedar fuera de la app y acaba en una carpeta aparte.',
+      items: [
+        { t: 'Nóminas, a su sitio', d: 'Arrastras las que te hace la gestoría y la IA lee el bruto, el IRPF y la Seguridad Social. El gasto queda apuntado y cuenta en el 130.' },
+        { t: 'Recibo de la Seguridad Social', d: 'Lo subes y el coste de la empresa pasa a ser el importe real, no el estimado.' },
+        { t: 'Facturas con retención', d: 'Si un profesional te factura con IRPF, la app lee la retención y la guarda con el gasto.' },
+        { t: '111 y 190 calculados', d: 'Trabajadores y profesionales juntos, para comparar con lo que presenta tu gestoría.' },
+        { t: 'Paquete para la gestoría', d: 'Un ZIP del trimestre con los libros registro, las facturas en PDF, los justificantes y el resumen de los modelos.' },
+        { t: 'Remesas SEPA', d: 'El fichero para que tu banco cobre los recibos domiciliados de tus clientes.' },
+      ],
+    },
+    encaixa: {
+      titol: '¿Es para ti?',
+      sub: 'Te lo decimos antes de que pruebes nada.',
+      items: [
+        { to: 'si', t: 'Sí', d: 'Eres autónomo en estimación directa: trabajas por tu cuenta, seas de oficio o no.' },
+        { to: 'mig', t: 'Sí, con tu gestoría', d: 'Tienes trabajadores. Las nóminas, los seguros sociales y la presentación del 111 y el 190 los hace la gestoría. PartePro lo contabiliza y te lo deja calculado para comprobar.' },
+        { to: 'no', t: 'La contabilidad, no', d: 'Tienes una sociedad que paga el Impuesto de Sociedades (SL, SA…). Necesitas contabilidad de partida doble. Sí puedes usar los partes, las facturas y el fichaje.' },
+      ],
+    },
     perQui: {
       titol: 'Elige cómo la quieres',
       desDe: 'desde',
@@ -280,7 +304,7 @@ export const es = {
         { pla: 'essencial', t: 'Solo la contabilidad', d: 'Para diseñadores, consultores, comercios o cualquier autónomo que lleva sus cuentas.', boto: 'Contabilidad Esencial' },
         { pla: 'complet', t: 'Partes y contabilidad', d: 'Para oficios: las facturas de tus partes entran solas en la contabilidad.', boto: 'Completo' },
       ],
-      gestoria: '¿Tienes gestoría? Puedes seguir con ella: le pasas los libros registro en el formato de Hacienda.',
+      gestoria: '¿Tienes gestoría? Puedes seguir con ella: cada trimestre le pasas un ZIP con los libros registro en el formato de Hacienda, las facturas y los justificantes.',
     },
   },
 
@@ -314,6 +338,8 @@ export const es = {
           'Banco conciliado',
           '303, 130 y 349 calculados',
           'Libros registro en formato de Hacienda',
+          'Nóminas y retenciones: 111 y 190',
+          'Paquete trimestral para la gestoría',
           'Calendario fiscal e informes',
         ],
       },
@@ -359,7 +385,10 @@ export const es = {
       { q: '¿El cliente tiene que instalar algo?', a: 'No. Firma con el dedo en tu móvil, o desde el suyo con el enlace que le mandas, y recibe el PDF por correo o por WhatsApp.' },
       { q: '¿Y si trabajo con técnicos?', a: 'Cada técnico tiene su cuenta y ve en el móvil solo sus trabajos: nunca tus facturas ni la contabilidad. Cuesta 6 € al mes por técnico activo, y el fichaje es opcional.' },
       { q: '¿Funciona en iPhone y Android?', a: 'Sí, y en el ordenador. Se abre en el navegador, sin instalar nada.' },
-      { q: '¿Qué pasa con mi gestoría?', a: 'Puedes seguir con ella. Le pasas los libros registro en el formato oficial de Hacienda, listos para cargar.' },
+      { q: '¿Qué pasa con mi gestoría?', a: 'Puedes seguir con ella. Cada trimestre descargas un ZIP con los libros registro en el formato oficial de Hacienda, las facturas, los justificantes y el resumen de los modelos, y se lo mandas.' },
+      { q: '¿Puedo llevar las nóminas de mis trabajadores?', a: 'PartePro no hace nóminas: eso es trabajo de tu gestoría. Tú subes las que te hace y el recibo de la Seguridad Social, y la app apunta el gasto y te calcula el 111 y el 190 para comprobarlos. Los técnicos nunca ven las nóminas.' },
+      { q: '¿Sirve para una SL?', a: 'Los partes, las facturas y el fichaje, sí. La contabilidad, no: está hecha para autónomos en estimación directa, y una sociedad necesita partida doble, Impuesto de Sociedades y cuentas anuales.' },
+      { q: '¿Y si estoy en el País Vasco o en Navarra?', a: 'De momento no es para ti: tenéis Hacienda propia, con otros modelos, y en el País Vasco las facturas van con TicketBAI. PartePro calcula los impuestos de la Agencia Tributaria estatal.' },
       { q: '¿Y si ya uso otro programa?', a: 'Te pasamos los datos del año: clientes, facturas y gastos, cuadrados con lo que ya has presentado a Hacienda.' },
       { q: '¿Gano algo si recomiendo PartePro?', a: 'Sí. Con tu enlace de la app, cuando alguien se da de alta y paga su primera cuota, tú ganas 2 meses gratis y él, 1. Hasta 12 meses acumulados, descontados de las cuotas siguientes.' },
       { q: '¿Hay permanencia?', a: 'No. Te das de baja cuando quieras y te descargas los libros registro en formato de Hacienda.' },

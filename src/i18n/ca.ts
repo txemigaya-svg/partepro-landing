@@ -158,6 +158,8 @@ export const ca: Textos = {
     items: [
       { t: 'Despeses llegides amb IA', d: 'Puges la factura del proveïdor en PDF o foto i s’apunta sola: proveïdor, NIF, base i IVA.' },
       { t: '303, 130 i 349 calculats', d: 'Amb comprovacions, i un calendari amb el que toca presentar i els dies que queden.' },
+      { t: 'Nòmines i retencions', d: 'Puges les nòmines que et fa la gestoria i les factures amb IRPF: la despesa s’apunta i surten el 111 i el 190.' },
+      { t: 'Paquet per a la gestoria', d: 'Un ZIP cada trimestre amb els llibres, les factures i els justificants. L’hi envies i llestos.' },
       { t: 'Banc conciliat', d: 'Puges l’extracte i l’app el quadra amb les teves factures i despeses.' },
       { t: 'Comences amb l’any començat', d: 'Importes els llibres d’Hisenda i els PDF de les teves factures i models, i l’app els quadra amb el que ja vas presentar.' },
     ],
@@ -270,6 +272,28 @@ export const ca: Textos = {
     video: {
       titol: 'Mira-ho en 50 segons',
     },
+    mes: {
+      pretitol: 'També inclòs',
+      titol: 'Treballadors, gestoria i cobraments',
+      sub: 'El que sol quedar fora de l’app i acaba en una carpeta a part.',
+      items: [
+        { t: 'Les nòmines, al seu lloc', d: 'Arrossegues les que et fa la gestoria i la IA llegeix el brut, l’IRPF i la Seguretat Social. La despesa queda apuntada i compta al 130.' },
+        { t: 'Rebut de la Seguretat Social', d: 'El puges i el cost de l’empresa passa a ser l’import real, no l’estimat.' },
+        { t: 'Factures amb retenció', d: 'Si un professional et factura amb IRPF, l’app llegeix la retenció i la desa amb la despesa.' },
+        { t: '111 i 190 calculats', d: 'Treballadors i professionals junts, per comparar amb el que presenta la teva gestoria.' },
+        { t: 'Paquet per a la gestoria', d: 'Un ZIP del trimestre amb els llibres registre, les factures en PDF, els justificants i el resum dels models.' },
+        { t: 'Remeses SEPA', d: 'El fitxer perquè el teu banc cobri els rebuts domiciliats dels teus clients.' },
+      ],
+    },
+    encaixa: {
+      titol: 'És per a tu?',
+      sub: 'T’ho diem abans que provis res.',
+      items: [
+        { to: 'si', t: 'Sí', d: 'Ets autònom en estimació directa: treballes pel teu compte, siguis d’ofici o no.' },
+        { to: 'mig', t: 'Sí, amb la teva gestoria', d: 'Tens treballadors. Les nòmines, les assegurances socials i la presentació del 111 i el 190 les fa la gestoria. PartePro ho comptabilitza i t’ho deixa calculat per comprovar.' },
+        { to: 'no', t: 'La comptabilitat, no', d: 'Tens una societat que paga l’Impost de Societats (SL, SA…). Necessites comptabilitat de partida doble. Sí que pots fer servir els partes, les factures i el fitxador.' },
+      ],
+    },
     perQui: {
       titol: 'Tria com la vols',
       desDe: 'des de',
@@ -278,7 +302,7 @@ export const ca: Textos = {
         { pla: 'essencial', t: 'Només la comptabilitat', d: 'Per a dissenyadors, consultors, comerços o qualsevol autònom que porta els seus comptes.', boto: 'Comptabilitat Essencial' },
         { pla: 'complet', t: 'Partes i comptabilitat', d: 'Per a oficis: les factures dels teus partes entren soles a la comptabilitat.', boto: 'Complet' },
       ],
-      gestoria: 'Tens gestoria? Pots continuar-hi: li passes els llibres registre en el format d’Hisenda.',
+      gestoria: 'Tens gestoria? Pots continuar-hi: cada trimestre li passes un ZIP amb els llibres registre en el format d’Hisenda, les factures i els justificants.',
     },
   },
 
@@ -312,6 +336,8 @@ export const ca: Textos = {
           'Banc conciliat',
           '303, 130 i 349 calculats',
           'Llibres registre en format d’Hisenda',
+          'Nòmines i retencions: 111 i 190',
+          'Paquet trimestral per a la gestoria',
           'Calendari fiscal i informes',
         ],
       },
@@ -357,7 +383,10 @@ export const ca: Textos = {
       { q: 'El client ha d’instal·lar res?', a: 'No. Firma amb el dit al teu mòbil, o des del seu amb l’enllaç que li envies, i rep el PDF per correu o per WhatsApp.' },
       { q: 'I si treballo amb tècnics?', a: 'Cada tècnic té el seu compte i veu al mòbil només les seves feines: mai les teves factures ni la comptabilitat. Costa 6 € al mes per tècnic actiu, i el fitxador és opcional.' },
       { q: 'Funciona a iPhone i Android?', a: 'Sí, i a l’ordinador. S’obre al navegador, sense instal·lar res.' },
-      { q: 'Què passa amb la meva gestoria?', a: 'Pots continuar amb ella. Li passes els llibres registre en el format oficial d’Hisenda, a punt per carregar.' },
+      { q: 'Què passa amb la meva gestoria?', a: 'Pots continuar amb ella. Cada trimestre descarregues un ZIP amb els llibres registre en el format oficial d’Hisenda, les factures, els justificants i el resum dels models, i l’hi envies.' },
+      { q: 'Puc portar les nòmines dels meus treballadors?', a: 'PartePro no fa nòmines: això és feina de la gestoria. Tu puges les que et fa i el rebut de la Seguretat Social, i l’app apunta la despesa i et calcula el 111 i el 190 per comprovar-los. Els tècnics no veuen mai les nòmines.' },
+      { q: 'Serveix per a una SL?', a: 'Els partes, les factures i el fitxador, sí. La comptabilitat, no: està feta per a autònoms en estimació directa, i una societat necessita partida doble, Impost de Societats i comptes anuals.' },
+      { q: 'I si soc al País Basc o a Navarra?', a: 'De moment no és per a tu: hi teniu Hisenda pròpia, amb altres models, i al País Basc les factures van amb TicketBAI. PartePro calcula els impostos de l’Agència Tributària estatal.' },
       { q: 'I si ja faig servir un altre programa?', a: 'Et passem les dades de l’any: clients, factures i despeses, quadrats amb el que ja has presentat a Hisenda.' },
       { q: 'Guanyo res si recomano PartePro?', a: 'Sí. Amb el teu enllaç de l’app, quan algú es dona d’alta i paga la primera quota, tu guanyes 2 mesos gratis i ell, 1. Fins a 12 mesos acumulats, descomptats de les quotes següents.' },
       { q: 'Hi ha permanència?', a: 'No. Et dones de baixa quan vulguis i et descarregues els llibres registre en format d’Hisenda.' },
