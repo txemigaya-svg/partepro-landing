@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 
-import { RUTES } from '../../i18n/rutes'
+import { IDIOMES, RUTES } from '../../i18n/rutes'
 
 export const prerender = false
 
@@ -43,7 +43,7 @@ function massaEnviaments(ip: string) {
  */
 export const POST: APIRoute = async ({ request, redirect }) => {
   const dades = await request.formData()
-  const idioma = dades.get('idioma') === 'ca' ? 'ca' : 'es'
+  const idioma = IDIOMES.find((i) => i === dades.get('idioma')) ?? 'es'
   const volJson = request.headers.get('accept')?.includes('application/json')
   const respon = (ok: boolean, status = ok ? 200 : 400) =>
     volJson ? Response.json({ ok }, { status }) : redirect(`${RUTES.demo[idioma]}?${ok ? 'enviat' : 'error'}=1`, 303)

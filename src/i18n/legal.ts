@@ -16,7 +16,9 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
   const proveidors =
     idioma === 'ca'
       ? 'Supabase (base de dades i autenticació, servidors a Irlanda), Vercel (allotjament de la web i de l’app, a Dublín), Anthropic (lectura de justificants amb IA, sense entrenar models amb les teves dades), Resend (enviament de correus), DonDominio (bústies de correu de partepro.com, on arriben les sol·licituds de demo), Google (Analytics i Ads, només si acceptes les galetes) i Stripe (cobrament amb targeta, si tries aquesta forma de pagament). Tots tenen contracte d’encarregat del tractament i, quan hi ha transferències fora de la UE, clàusules contractuals tipus o el Marc de Privadesa de Dades UE-EUA.'
-      : 'Supabase (base de datos y autenticación, servidores en Irlanda), Vercel (alojamiento de la web y de la app, en Dublín), Anthropic (lectura de justificantes con IA, sin entrenar modelos con tus datos), Resend (envío de correos), DonDominio (buzones de correo de partepro.com, donde llegan las solicitudes de demo), Google (Analytics y Ads, solo si aceptas las cookies) y Stripe (cobro con tarjeta, si eliges esta forma de pago). Todos tienen contrato de encargado del tratamiento y, cuando hay transferencias fuera de la UE, cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.'
+      : idioma === 'gl'
+        ? 'Supabase (base de datos e autenticación, servidores en Irlanda), Vercel (aloxamento da web e da app, en Dublín), Anthropic (lectura de xustificantes con IA, sen adestrar modelos cos teus datos), Resend (envío de correos), DonDominio (caixas de correo de partepro.com, onde chegan as solicitudes de demo), Google (Analytics e Ads, só se aceptas as cookies) e Stripe (cobramento con tarxeta, se elixes esta forma de pagamento). Todos teñen contrato de encargado do tratamento e, cando hai transferencias fóra da UE, cláusulas contractuais tipo ou o Marco de Privacidade de Datos UE-EUA.'
+        : 'Supabase (base de datos y autenticación, servidores en Irlanda), Vercel (alojamiento de la web y de la app, en Dublín), Anthropic (lectura de justificantes con IA, sin entrenar modelos con tus datos), Resend (envío de correos), DonDominio (buzones de correo de partepro.com, donde llegan las solicitudes de demo), Google (Analytics y Ads, solo si aceptas las cookies) y Stripe (cobro con tarjeta, si eliges esta forma de pago). Todos tienen contrato de encargado del tratamiento y, cuando hay transferencias fuera de la UE, cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU.'
 
   if (idioma === 'ca') {
     return {
@@ -49,6 +51,41 @@ export function textosLegals(idioma: Idioma, r: Titular, pendent: string): Recor
         { titol: 'Compte i seguretat', text: 'Has de mantenir la contrasenya en secret i avisar-nos de qualsevol accés no autoritzat.' },
         { titol: 'Dades de tercers', text: 'Per a les dades personals de tercers que hi introdueixis, actuem com a encarregats del tractament (article 28 del RGPD): només les tractem per prestar-te el servei, amb mesures de seguretat adequades i els proveïdors indicats a la política de privacitat, i te les retornem o les esborrem quan acabi.' },
         { titol: 'Llei aplicable', text: 'Llei espanyola. Per a qualsevol conflicte, els jutjats que corresponguin segons la normativa de consumidors o, si no s’hi aplica, els del domicili del titular.' },
+      ],
+    }
+  }
+
+  if (idioma === 'gl') {
+    return {
+      avisLegal: [
+        { titol: 'Titular', text: `Esta web (partepro.com) e o servizo PartePro son de ${r.nom}, NIF ${nif}, con domicilio en ${adreca}. Correo de contacto: ${r.email}. PartePro é un nome comercial rexistrado na Oficina Española de Patentes e Marcas.` },
+        { titol: 'Obxecto', text: 'A web informa sobre PartePro, un programa en liña de partes de traballo, facturación e contabilidade para autónomos, e permite pedir unha demo.' },
+        { titol: 'Propiedade intelectual', text: 'Os textos, o deseño, o logotipo e o código da web son do titular ou de quen lle cedeu o seu uso. Non se poden reproducir nin distribuír sen permiso.' },
+        { titol: 'Responsabilidade', text: 'Procuramos que a información sexa correcta e estea ao día, pero pode conter erros. Os prezos e condicións válidos son os da oferta que aceptes ao contratar.' },
+        { titol: 'Lei aplicable', text: 'Lei española. Para calquera conflito, os xulgados que correspondan segundo a normativa de consumidores ou, se non se aplica, os do domicilio do titular.' },
+      ],
+      privacitat: [
+        { titol: 'Responsable', text: `${r.nom}, NIF ${nif}, ${adreca}. Contacto para protección de datos: ${r.email}.` },
+        { titol: 'Formulario de demo', text: 'Se pides unha demo, usamos o nome, o oficio, o teléfono, a poboación e, se os indicas, o correo e a mensaxe, só para chamarte e ensinarche PartePro. A base legal é a túa petición (artigo 6.1.b do RXPD). Gardámolo un ano se non te fas cliente.' },
+        { titol: 'Usuarios da app', text: 'Se contratas PartePro, tratamos os datos da túa conta e os que introduces para prestarche o servizo, como detalla a política de privacidade da app. Dos datos dos teus clientes e provedores, ti es o responsable e nós os encargados do tratamento.' },
+        { titol: 'Test do instalador', text: 'Se fas o test de partepro.com/test-instalador, usamos o correo e as túas respostas para calcular o teu resultado e enviarcho (base legal: a túa petición, artigo 6.1.b do RXPD). Só se marcas a caixa de comunicacións, tamén che enviamos correos sobre PartePro (base legal: o teu consentimento, artigo 6.1.a do RXPD, e artigo 21 da LSSI); cada correo leva unha ligazón para darte de baixa. Gardámolo ata que te deas de baixa, e un ano como máximo se non marcas a caixa.' },
+        { titol: 'Provedores con acceso', text: proveidors },
+        { titol: 'Os teus dereitos', text: `Podes solicitar o acceso, a rectificación, a supresión, a oposición, a limitación e a portabilidade escribindo a ${r.email}. Se non estás conforme, podes reclamar ante a Axencia Española de Protección de Datos (www.aepd.es).` },
+      ],
+      cookies: [
+        { titol: 'Cookies de analítica e publicidade', text: 'Só se as aceptas no aviso, a web carga Google Analytics (cookies _ga e _ga_*, duración de ata 2 anos) para contar visitas e saber que páxinas se len, e Google Ads (cookie _gcl_au, 90 días) para saber se unha visita vén dun anuncio e se despois pide unha demo. O provedor é Google Ireland Ltd.; os datos poden ir aos Estados Unidos coas garantías do Marco de Privacidade de Datos UE-EUA. Se as rexeitas, non se carga nada de Google.' },
+        { titol: 'Como cambiar a túa elección', text: 'Coa ligazón «Configurar cookies» do pé de calquera páxina podes aceptalas ou retirar o consentimento cando queiras. Tamén podes borralas desde a configuración do navegador. A elección gárdase no teu navegador (localStorage, clave pp-cookies).' },
+        { titol: 'Na app', text: 'Cando entras na app, úsanse cookies técnicas para manter a sesión aberta e lembrar o idioma. Son imprescindibles para o servizo e non necesitan consentimento.' },
+        { titol: 'Cambios', text: 'Se engadimos outras cookies, explicarémolo aquí e volveremos pedirche permiso.' },
+      ],
+      condicions: [
+        { titol: 'Servizo', text: 'PartePro é un programa en liña para facer partes de traballo, orzamentos e facturas, controlar os cobramentos e, segundo o plan, levar a contabilidade e preparar os impostos de autónomos.' },
+        { titol: 'Proba e plans', text: 'Podes probar o plan Completo 30 días sen tarxeta. Despois elixes un plan (PartePro, Contabilidade Esencial ou Completo), con pagamento mensual ou anual. Se non elixes ningún, a conta queda parada e os datos gárdanse 60 días para que poidas descargalos.' },
+        { titol: 'Pagamento e baixa', text: 'O pagamento faise por transferencia, domiciliación ou tarxeta, segundo o que acordemos. Sen permanencia: podes darte de baixa cando queiras e o servizo segue ata o final do período pagado. Os cambios de plan aplícanse ao período seguinte. Todos os prezos son sen IVE.' },
+        { titol: 'Responsabilidade fiscal', text: 'A app calcula e propón; ti es responsable de revisar os datos e das declaracións que presentes. Non substitúe o asesoramento dunha xestoría ou dun asesor fiscal.' },
+        { titol: 'Conta e seguridade', text: 'Debes manter o contrasinal en segredo e avisarnos de calquera acceso non autorizado.' },
+        { titol: 'Datos de terceiros', text: 'Para os datos persoais de terceiros que introduzas, actuamos como encargados do tratamento (artigo 28 do RXPD): só os tratamos para prestarche o servizo, con medidas de seguridade adecuadas e os provedores indicados na política de privacidade, e devolvémoschos ou borrámolos ao rematar.' },
+        { titol: 'Lei aplicable', text: 'Lei española. Para calquera conflito, os xulgados que correspondan segundo a normativa de consumidores ou, se non se aplica, os do domicilio do titular.' },
       ],
     }
   }

@@ -88,7 +88,7 @@ const t = textos(idioma)
         <p class="entradeta">{t.oficis.sub}</p>
         <p class="altres">{t.oficis.altres}</p>
         <p class="enllacos-oficis">
-          <span>{idioma === 'ca' ? 'Més per al teu ofici:' : 'Más para tu oficio:'}</span>
+          <span>{{ es: 'Más para tu oficio:', ca: 'Més per al teu ofici:', gl: 'Máis para o teu oficio:' }[idioma]}</span>
           {OFICIS.map((o) => <a href={`/${o.slug}/`} hreflang="es">{o.nom}</a>)}
         </p>
       </div>

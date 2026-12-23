@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro'
 import { textos } from '../i18n'
-import { ruta, type Idioma, type Pagina } from '../i18n/rutes'
+import { IDIOMES, ruta, type Idioma, type Pagina } from '../i18n/rutes'
 
 interface Props {
   idioma: Idioma
@@ -9,7 +9,7 @@ interface Props {
 }
 const { idioma, pagina } = Astro.props
 const t = textos(idioma).nav
-const altre: Idioma = idioma === 'es' ? 'ca' : 'es'
+const altres = IDIOMES.filter((i) => i !== idioma)
 const inici = ruta('inici', idioma)
 const enllacos = [
   { href: `${inici}#passos`, text: t.partes },
@@ -38,7 +38,11 @@ const APP = 'https://app.partepro.com/login'
         ))}
       </ul>
       <div class="accions">
-        <a href={ruta(pagina, altre)} hreflang={altre} lang={altre} class="idioma">{textos(idioma).altreIdioma}</a>
+        <div class="idiomes">
+          {altres.map((i) => (
+            <a href={ruta(pagina, i)} hreflang={i} lang={i} class="idioma">{textos(i).nomIdioma}</a>
+          ))}
+        </div>
         <a href={APP} class="entrar">{t.entrar}</a>
         <a href={ruta('demo', idioma)} class="boto boto-principal">{t.demo}</a>
       </div>
@@ -109,11 +113,16 @@ const APP = 'https://app.partepro.com/login'
     align-items: center;
     gap: 1.1rem;
   }
+  .idiomes {
+    display: flex;
+    gap: 0.9rem;
+  }
   .idioma {
     font-size: 1.0625rem;
     color: var(--suau) !important;
   }
   .accions .boto {
+    white-space: nowrap;
     min-height: 2.6rem;
     padding: 0.5rem 1.1rem;
     font-size: 1.0625rem;
@@ -161,7 +170,7 @@ const APP = 'https://app.partepro.com/login'
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1120px) {
     .obrir {
       display: block;
     }

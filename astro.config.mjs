@@ -7,7 +7,7 @@ export default defineConfig({
   adapter: vercel(),
   i18n: {
     defaultLocale: 'es',
-    locales: ['es', 'ca'],
+    locales: ['es', 'ca', 'gl'],
     routing: { prefixDefaultLocale: false },
   },
 })

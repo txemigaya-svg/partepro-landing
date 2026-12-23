@@ -1,8 +1,7 @@
-/** Textos en castellano (idioma principal de la web). El catalán sigue exactamente las mismas claves. */
+/** Textos en castellano (idioma principal de la web). El catalán y el gallego siguen exactamente las mismas claves. */
 export const es = {
   lang: 'es-ES',
   nomIdioma: 'Castellano',
-  altreIdioma: 'Català',
 
   meta: {
     titolInici: 'PartePro · Partes de trabajo, facturas y contabilidad para autónomos',

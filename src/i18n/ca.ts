@@ -4,7 +4,6 @@ import type { Textos } from './es'
 export const ca: Textos = {
   lang: 'ca-ES',
   nomIdioma: 'Català',
-  altreIdioma: 'Castellano',
 
   meta: {
     titolInici: 'PartePro · Partes de treball, factures i comptabilitat per a autònoms',

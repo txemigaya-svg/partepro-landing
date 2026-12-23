@@ -10,6 +10,8 @@ interface Props {
 const { idioma } = Astro.props
 const t = textos(idioma)
 const inici = ruta('inici', idioma)
+const tutorials = { es: 'Tutoriales en vídeo', ca: 'Tutorials en vídeo', gl: 'Titoriais en vídeo' }[idioma]
+const recursos = { es: 'Recursos gratis', ca: 'Recursos gratuïts', gl: 'Recursos de balde' }[idioma]
 ---
 
 <footer class="peu">
@@ -26,12 +28,12 @@ const inici = ruta('inici', idioma)
         <li><a href={ruta('preus', idioma)}>{t.nav.preus}</a></li>
         <li><a href={ruta('demo', idioma)}>{t.nav.demo}</a></li>
         <li><a href="/app-partes-de-trabajo/" hreflang="es">App de partes de trabajo</a></li>
-        <li><a href="/tutoriales/" hreflang="es">{idioma === 'ca' ? 'Tutorials en vídeo' : 'Tutoriales en vídeo'}</a></li>
+        <li><a href="/tutoriales/" hreflang="es">{tutorials}</a></li>
         <li><a href="/blog/" hreflang="es">Blog</a></li>
       </ul>
     </nav>
-    <nav aria-label={idioma === 'ca' ? 'Recursos gratuïts' : 'Recursos gratis'}>
-      <h3>{idioma === 'ca' ? 'Recursos gratuïts' : 'Recursos gratis'}</h3>
+    <nav aria-label={recursos}>
+      <h3>{recursos}</h3>
       <ul>
         <li><a href="/generador-facturas/" hreflang="es">Generador de facturas</a></li>
         <li><a href="/generador-presupuestos/" hreflang="es">Generador de presupuestos</a></li>
