@@ -241,6 +241,8 @@ const canonica = new URL('/test-instalador/', Astro.site ?? 'https://partepro.co
     // Conversió per als anuncis (només si el visitant ha acceptat les galetes)
     const w = window as unknown as { gtag?: (...a: unknown[]) => void; ppMeta?: (e: string) => void }
     w.gtag?.('event', 'generate_lead', { event_category: 'test_instalador', value: r.total })
+    // Conversió de Google Ads «Test completat» (acció «Enviar un formulari de contactes»). Només amb galetes acceptades.
+    w.gtag?.('event', 'conversion', { send_to: 'AW-18084648074/yWcbCO_w-JocEIqpt69D', value: 1.0, currency: 'EUR' })
     w.ppMeta?.('Lead')
   })
 </script>
