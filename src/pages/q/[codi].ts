@@ -12,7 +12,8 @@ const DESTINS: Record<string, string> = {
   // Postals tanda 1 (desembre 2026)
   // La A (partes) porta al test del instal·lador des del 22/12/2026; abans anava a la portada
   a: '/test-instalador/?utm_source=postal&utm_medium=correo&utm_campaign=t1-partes',
-  b: '/?utm_source=postal&utm_medium=correo&utm_campaign=t1-fichaje#fitxador',
+  // La B (fitxatge, empreses) porta a la pàgina pròpia /fichaje/ des del 23/12/2026; abans anava a la portada
+  b: '/fichaje/?utm_source=postal&utm_medium=correo&utm_campaign=t1-fichaje',
 }
 
 /** Robots i previsualitzacions d'enllaços (WhatsApp, xarxes…) no són escanejos */
