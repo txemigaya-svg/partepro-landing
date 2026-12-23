@@ -63,7 +63,7 @@ export const gl: Textos = {
 
   passos: {
     titol: 'Do parte ao cobramento, sen pasar pola oficina',
-    sub: 'O que antes era unha libreta, unha noite co Excel e unha chamada incómoda para cobrar.',
+    sub: 'O que antes era un caderno, unha noite co Excel e unha chamada incómoda para cobrar.',
     items: [
       { t: 'Apuntas na obra', d: 'Horas, material do catálogo co seu prezo, desprazamento e fotos. Escribindo ou ditando coa voz, nun minuto.' },
       { t: 'Asina o cliente', d: 'Co dedo na túa pantalla, ou desde o seu móbil cunha ligazón se non está diante. Queda o nome, o DNI e a hora, e o parte xa non se pode tocar.' },
@@ -102,7 +102,7 @@ export const gl: Textos = {
     items: [
       { t: 'Ditado por voz', d: 'Explicas o traballo falando e o parte énchese só: horas, material e observacións. Ti repásalo e gardas.' },
       { t: 'Sinatura no móbil ou a distancia', d: 'O cliente asina co dedo na túa pantalla ou, se non está, mándaslle unha ligazón por WhatsApp e asina desde o seu móbil.' },
-      { t: 'Fotos do antes e o despois', d: 'Saen no PDF do parte, xunto ao traballo e a sinatura.' },
+      { t: 'Fotos do antes e do despois', d: 'Saen no PDF do parte, xunto co traballo e a sinatura.' },
       { t: 'Modelos e lista de comprobación', d: 'Para os traballos que se repiten: o parte sae co traballo, as horas, o material e a lista de comprobación.' },
       { t: 'Catálogo e tarifas', d: 'O teu material con prezo de venda e de custo, e tarifas por hora: normal, urxencia, festivo…' },
       { t: 'Copia ao cliente por correo', d: 'Cando asina, chégalle o PDF ao seu correo, coa túa marca.' },
@@ -316,7 +316,7 @@ export const gl: Textos = {
     anual: 'Anual',
     perMes: '/mes',
     anualNota: (total: string) => `${total} ao ano`,
-    recomanat: 'Teno todo',
+    recomanat: 'Inclúeo todo',
     plans: {
       partepro: {
         nom: 'Partes',
