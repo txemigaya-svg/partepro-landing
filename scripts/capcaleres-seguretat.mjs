@@ -8,7 +8,7 @@ const CSP = [
   "default-src 'self'",
   // Astro posa alguns scripts en línia; Google Analytics i Google Ads (gtag) es carreguen amb el consentiment de galetes
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.es https://www.googleadservices.com https://pagead2.googlesyndication.com",
+  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.es https://www.googleadservices.com https://pagead2.googlesyndication.com",
   // data: per al logo que es puja al generador de factures (no surt del navegador)
   "img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.es https://www.googleadservices.com",
   'frame-src https://td.doubleclick.net https://www.googletagmanager.com',
