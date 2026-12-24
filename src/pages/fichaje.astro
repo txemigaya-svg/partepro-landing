@@ -219,6 +219,17 @@ const faq = [
   })
   grans.forEach((g) => obs.observe(g))
 
+  // D'on ve la visita, dins l'enllaç d'alta (sense galetes ni cap dada personal): amb quin anunci o postal ha arribat.
+  // Google Ads marca els seus clics amb gclid, que no es passa: només es diu que ve de Google.
+  const arribada = new URLSearchParams(location.search)
+  const deGoogle = ['gclid', 'gbraid', 'wbraid'].some((k) => arribada.has(k))
+  const origen = new URLSearchParams({
+    utm_source: arribada.get('utm_source') || (deGoogle ? 'google' : 'web'),
+    utm_medium: arribada.get('utm_medium') || (deGoogle ? 'cpc' : 'enlace'),
+    utm_campaign: arribada.get('utm_campaign') || 'fichaje',
+  })
+  document.querySelectorAll<HTMLAnchorElement>('a[data-alta]').forEach((a) => (a.href = `${a.href.split('?')[0]}?${origen}`))
+
   // Conversió per als anuncis (només si el visitant ha acceptat les galetes)
   document.querySelectorAll<HTMLAnchorElement>('[data-alta]').forEach((a) =>
     a.addEventListener('click', () => {

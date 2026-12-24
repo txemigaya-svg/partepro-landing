@@ -125,7 +125,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Seqüència de 13 correus (vendes/pla-embut.md, pas 6): només si ha acceptat les comunicacions comercials
   let sequencia = 'no (sense consentiment)'
-  if (comercial) sequencia = await apuntarASequencia({ correu, cifra: r.total, forat1: r.forats[0].nom, forat2: r.forats[1].nom, respostes: respostes.join(','), ip })
+  if (comercial) sequencia = await apuntarASequencia({ correu, cifra: r.total, forat1: r.forats[0].nom, forat2: r.forats[1].nom, respostes: respostes.join(','), ip, campanya })
 
   const llistaRespostes = respostes.map((x) => x + 1).join(', ')
   await enviar({
